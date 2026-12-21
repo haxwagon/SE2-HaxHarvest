@@ -1,0 +1,22 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.WorldObjects.Items.ItemDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "eea5ea53-7e56-5f09-a17c-f100d3ec7806",
+    "DisplayName": "HaxHarvest_TomatoCartridgeName",
+    "Description": "HaxHarvest_TomatoCartridgeDescription",
+    "Icon": "{G}4ca45f81-f48c-5206-8c39-6ed22d8c1310",
+    "MassPerUnit": 0.15,
+    "Flags": "Stackable",
+    "Type": "Component",
+    "DefaultMetaData": null,
+    "IsRareLoot": false,
+    "ShouldAutoEquip": false,
+    "ShowDiscoveryFanfare": false,
+    "ExplosiveRisk": 0
+  }
+}

@@ -1,0 +1,398 @@
+{
+  "lettuce": [
+    [
+      {
+        "radius": 0.037,
+        "height": 0.031,
+        "vertices": 200,
+        "triangles": 392
+      },
+      {
+        "radius": 0.035189,
+        "height": 0.031,
+        "vertices": 88,
+        "triangles": 168
+      },
+      {
+        "radius": 0.037,
+        "height": 0.031,
+        "vertices": 42,
+        "triangles": 76
+      },
+      {
+        "radius": 0.032043,
+        "height": 0.031,
+        "vertices": 26,
+        "triangles": 44
+      }
+    ],
+    [
+      {
+        "radius": 0.056849,
+        "height": 0.093523,
+        "vertices": 1112,
+        "triangles": 2204
+      },
+      {
+        "radius": 0.05669,
+        "height": 0.093552,
+        "vertices": 372,
+        "triangles": 724
+      },
+      {
+        "radius": 0.056524,
+        "height": 0.093343,
+        "vertices": 160,
+        "triangles": 300
+      },
+      {
+        "radius": 0.056524,
+        "height": 0.093114,
+        "vertices": 112,
+        "triangles": 204
+      }
+    ],
+    [
+      {
+        "radius": 0.128622,
+        "height": 0.179059,
+        "vertices": 3394,
+        "triangles": 6740
+      },
+      {
+        "radius": 0.128622,
+        "height": 0.17886,
+        "vertices": 1086,
+        "triangles": 2124
+      },
+      {
+        "radius": 0.126509,
+        "height": 0.170302,
+        "vertices": 350,
+        "triangles": 660
+      },
+      {
+        "radius": 0.125795,
+        "height": 0.166431,
+        "vertices": 190,
+        "triangles": 348
+      }
+    ],
+    [
+      {
+        "radius": 0.206911,
+        "height": 0.262077,
+        "vertices": 5676,
+        "triangles": 11276
+      },
+      {
+        "radius": 0.206351,
+        "height": 0.262212,
+        "vertices": 1800,
+        "triangles": 3524
+      },
+      {
+        "radius": 0.20134,
+        "height": 0.258628,
+        "vertices": 502,
+        "triangles": 948
+      },
+      {
+        "radius": 0.197354,
+        "height": 0.250257,
+        "vertices": 242,
+        "triangles": 444
+      }
+    ],
+    [
+      {
+        "radius": 0.270979,
+        "height": 0.324566,
+        "vertices": 8610,
+        "triangles": 17108
+      },
+      {
+        "radius": 0.269904,
+        "height": 0.332468,
+        "vertices": 2310,
+        "triangles": 4524
+      },
+      {
+        "radius": 0.262374,
+        "height": 0.32849,
+        "vertices": 654,
+        "triangles": 1236
+      },
+      {
+        "radius": 0.257894,
+        "height": 0.332581,
+        "vertices": 320,
+        "triangles": 588
+      }
+    ]
+  ],
+  "tomato": [
+    [
+      {
+        "radius": 0.037,
+        "height": 0.029,
+        "vertices": 200,
+        "triangles": 392
+      },
+      {
+        "radius": 0.035189,
+        "height": 0.029,
+        "vertices": 88,
+        "triangles": 168
+      },
+      {
+        "radius": 0.037,
+        "height": 0.029,
+        "vertices": 42,
+        "triangles": 76
+      },
+      {
+        "radius": 0.032043,
+        "height": 0.029,
+        "vertices": 26,
+        "triangles": 44
+      }
+    ],
+    [
+      {
+        "radius": 0.073076,
+        "height": 0.132252,
+        "vertices": 970,
+        "triangles": 1916
+      },
+      {
+        "radius": 0.073076,
+        "height": 0.132341,
+        "vertices": 346,
+        "triangles": 668
+      },
+      {
+        "radius": 0.073076,
+        "height": 0.131419,
+        "vertices": 174,
+        "triangles": 324
+      },
+      {
+        "radius": 0.073076,
+        "height": 0.130958,
+        "vertices": 126,
+        "triangles": 228
+      }
+    ],
+    [
+      {
+        "radius": 0.137797,
+        "height": 0.417338,
+        "vertices": 3598,
+        "triangles": 7020
+      },
+      {
+        "radius": 0.137797,
+        "height": 0.417403,
+        "vertices": 1578,
+        "triangles": 2980
+      },
+      {
+        "radius": 0.138945,
+        "height": 0.407027,
+        "vertices": 648,
+        "triangles": 1192
+      },
+      {
+        "radius": 0.137476,
+        "height": 0.403101,
+        "vertices": 326,
+        "triangles": 584
+      }
+    ],
+    [
+      {
+        "radius": 0.206595,
+        "height": 0.626639,
+        "vertices": 10714,
+        "triangles": 20880
+      },
+      {
+        "radius": 0.206595,
+        "height": 0.627939,
+        "vertices": 4746,
+        "triangles": 8944
+      },
+      {
+        "radius": 0.208318,
+        "height": 0.636329,
+        "vertices": 2635,
+        "triangles": 4818
+      },
+      {
+        "radius": 0.206115,
+        "height": 0.625185,
+        "vertices": 712,
+        "triangles": 1240
+      }
+    ],
+    [
+      {
+        "radius": 0.255009,
+        "height": 0.769641,
+        "vertices": 11066,
+        "triangles": 21584
+      },
+      {
+        "radius": 0.255009,
+        "height": 0.771246,
+        "vertices": 4938,
+        "triangles": 9328
+      },
+      {
+        "radius": 0.257136,
+        "height": 0.781604,
+        "vertices": 2703,
+        "triangles": 4954
+      },
+      {
+        "radius": 0.254416,
+        "height": 0.767846,
+        "vertices": 720,
+        "triangles": 1256
+      }
+    ]
+  ],
+  "wheat": [
+    [
+      {
+        "radius": 0.037,
+        "height": 0.032,
+        "vertices": 200,
+        "triangles": 392
+      },
+      {
+        "radius": 0.035189,
+        "height": 0.032,
+        "vertices": 88,
+        "triangles": 168
+      },
+      {
+        "radius": 0.037,
+        "height": 0.032,
+        "vertices": 42,
+        "triangles": 76
+      },
+      {
+        "radius": 0.032043,
+        "height": 0.032,
+        "vertices": 26,
+        "triangles": 44
+      }
+    ],
+    [
+      {
+        "radius": 0.071275,
+        "height": 0.127734,
+        "vertices": 574,
+        "triangles": 1124
+      },
+      {
+        "radius": 0.071275,
+        "height": 0.127635,
+        "vertices": 198,
+        "triangles": 376
+      },
+      {
+        "radius": 0.071275,
+        "height": 0.127635,
+        "vertices": 104,
+        "triangles": 192
+      },
+      {
+        "radius": 0.071275,
+        "height": 0.127635,
+        "vertices": 54,
+        "triangles": 96
+      }
+    ],
+    [
+      {
+        "radius": 0.174493,
+        "height": 0.412276,
+        "vertices": 4569,
+        "triangles": 8914
+      },
+      {
+        "radius": 0.174256,
+        "height": 0.412276,
+        "vertices": 1360,
+        "triangles": 2572
+      },
+      {
+        "radius": 0.174343,
+        "height": 0.412276,
+        "vertices": 761,
+        "triangles": 1406
+      },
+      {
+        "radius": 0.174521,
+        "height": 0.412276,
+        "vertices": 324,
+        "triangles": 584
+      }
+    ],
+    [
+      {
+        "radius": 0.210429,
+        "height": 0.824635,
+        "vertices": 9684,
+        "triangles": 18044
+      },
+      {
+        "radius": 0.207525,
+        "height": 0.79221,
+        "vertices": 3655,
+        "triangles": 6622
+      },
+      {
+        "radius": 0.207727,
+        "height": 0.790002,
+        "vertices": 1860,
+        "triangles": 3296
+      },
+      {
+        "radius": 0.205123,
+        "height": 0.784849,
+        "vertices": 829,
+        "triangles": 1454
+      }
+    ],
+    [
+      {
+        "radius": 0.221992,
+        "height": 0.854666,
+        "vertices": 9684,
+        "triangles": 18044
+      },
+      {
+        "radius": 0.219132,
+        "height": 0.824079,
+        "vertices": 3655,
+        "triangles": 6622
+      },
+      {
+        "radius": 0.218559,
+        "height": 0.820891,
+        "vertices": 1860,
+        "triangles": 3296
+      },
+      {
+        "radius": 0.218475,
+        "height": 0.81345,
+        "vertices": 829,
+        "triangles": 1454
+      }
+    ]
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.WorldObjects.Items.ItemDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "6f64bae8-3159-54b2-be4f-b790c62bc055",
+    "DisplayName": "HaxHarvest_FirstHarvestSaladName",
+    "Description": "HaxHarvest_FirstHarvestSaladDescription",
+    "Icon": "{G}d2282e9b-682f-5078-ab6b-7fe89f82f04f",
+    "MassPerUnit": 0.15,
+    "Flags": "Stackable",
+    "Type": "Component",
+    "DefaultMetaData": null,
+    "IsRareLoot": false,
+    "ShouldAutoEquip": false,
+    "ShowDiscoveryFanfare": false,
+    "ExplosiveRisk": 0
+  }
+}

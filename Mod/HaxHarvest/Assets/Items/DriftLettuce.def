@@ -1,0 +1,22 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.WorldObjects.Items.ItemDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "6b78763c-7b6d-5568-9ae7-edbbb388ff46",
+    "DisplayName": "HaxHarvest_DriftLettuceName",
+    "Description": "HaxHarvest_DriftLettuceDescription",
+    "Icon": "{G}4b646f7d-2cd3-5cad-927e-6fce63352638",
+    "MassPerUnit": 0.075,
+    "Flags": "Stackable",
+    "Type": "Component",
+    "DefaultMetaData": null,
+    "IsRareLoot": false,
+    "ShouldAutoEquip": false,
+    "ShowDiscoveryFanfare": false,
+    "ExplosiveRisk": 0
+  }
+}

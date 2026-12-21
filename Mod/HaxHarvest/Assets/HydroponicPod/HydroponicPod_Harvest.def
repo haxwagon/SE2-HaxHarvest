@@ -1,0 +1,23 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.WorldObjects.Items.InventoryDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "8a593521-a241-5aac-b260-c40d8004bdb4",
+    "MaxStacks": 1,
+    "MaxMass": 4200,
+    "WhitelistedItems": [
+      "6b78763c-7b6d-5568-9ae7-edbbb388ff46",
+      "79ca9354-6145-5640-b4e1-59b11ad9402e",
+      "855719ab-5bab-56a1-816d-ae53a9c26ab6"
+    ],
+    "WhitelistedTypes": "Component",
+    "InventoryName": "HaxHarvest_HarvestName",
+    "PreventStockpilingFromRemovingItems": false,
+    "PreventStockpilingFromAddingItems": true,
+    "ExcludeFromCapacityStats": true
+  }
+}

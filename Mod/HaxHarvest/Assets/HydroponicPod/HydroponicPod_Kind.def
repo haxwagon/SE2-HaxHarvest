@@ -1,0 +1,20 @@
+{
+  "$Bundles": {
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97",
+    "Game2": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.StreamedUI.Categories.BlockKindDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "84410576-8135-5183-8f9f-d0ac78ef4099",
+    "Name": "HaxHarvest_HydroponicPodName",
+    "Description": "HaxHarvest_HydroponicPodDescription",
+    "OrderingPriority": 1,
+    "BlockGroups": [
+      {
+        "Key": "404e8937-afe1-5453-b2a4-9f13bb1399b0",
+        "Value": "52f0b307-d86d-5a80-bea5-d118a3028e03"
+      }
+    ]
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "$Bundles": {
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97",
+    "Game2": "4.1.1.97"
+  },
+  "$Type": "VRage:Keen.VRage.ContentPipeline.Definitions.PartialDefinitionDiff",
+  "$Value": {
+    "BaseDefinition": "6cb3447a-768d-4234-be3b-81a24c02ba2d",
+    "PartialDefinitionKind": "Copy",
+    "Manipulator": {
+      "Guid": "4cd8bf4a-b4e6-5207-83ed-f1b3e82e5528",
+      "Components": {
+        "$DeltaEncoded": true,
+        "Keys": [
+          "b7bf405c-71aa-46a1-a5ec-4c690f2ab7e3",
+          "e58b8f69-45da-40d4-82b0-f1a82564a53a",
+          "d358358e-30b3-484a-b8b8-2e5568c7298b",
+          "aab384a0-648b-4794-82e9-9fd84640778b",
+          "890eced6-417c-4097-a79b-a3a2f085713e",
+          "60e7c36a-2b7a-4a26-bf52-3bf6a5278d7e",
+          "031bbd45-f1a2-47fe-aaf3-18bb29545edf",
+          "91e12dcf-837b-4bec-8269-cf48c52a1e1f",
+          "2c96277d-19a3-545d-b1a9-9a83d0c903d8",
+          "7e3bc65b-9a74-5737-b2b9-5cd6067f30c5",
+          "4ef8573c-f1c1-5635-9bc1-ffb84ccc74e7",
+          "5aa2dde8-f700-4f7b-baee-b930367a3b36"
+        ],
+        "Changed": [
+          {
+            "Kind": "Update",
+            "Index": 2,
+            "Value": {
+              "Definition": "4e048b2a-0317-5d28-b244-0a90bbf4078e"
+            }
+          },
+          {
+            "Kind": "Update",
+            "Index": 4,
+            "Value": {
+              "Definition": "89484f23-be65-5214-92da-d507910e4aff"
+            }
+          },
+          {
+            "Kind": "Update",
+            "Index": 7,
+            "Value": {
+              "Definition": "b0d359ad-6e94-51ca-a389-f1cae589575e"
+            }
+          },
+          {
+            "Kind": "Insert",
+            "Index": 8,
+            "Value": {
+              "Definition": "c9c2d5a0-68e7-5deb-9d56-9e6bea481cfc",
+              "Type": "Game2:Keen.Game2.Simulation.WorldObjects.Items.InventoryComponent"
+            }
+          },
+          {
+            "Kind": "Insert",
+            "Index": 9,
+            "Value": {
+              "Definition": "32960fbf-ca4e-5216-b594-094338ae05d2",
+              "Type": "Game2:Keen.Game2.Simulation.WorldObjects.Items.InventoryComponent"
+            }
+          },
+          {
+            "Kind": "Insert",
+            "Index": 10,
+            "Value": {
+              "Definition": "1b341a51-5f2b-566e-8bc9-09a51c331bf9",
+              "Type": "Game2:Keen.Game2.Simulation.WorldObjects.Items.InventoryComponent"
+            }
+          },
+          {
+            "Kind": "Insert",
+            "Index": 11,
+            "Value": {
+              "Definition": "6ae4f37a-f06b-52d7-a9a2-67114bee682a",
+              "Type": "Game2:Keen.Game2.Simulation.WorldObjects.Items.InventoryComponent"
+            }
+          }
+        ],
+        "Removed": [
+          "bc5652a0-1296-4040-adc3-a2b9c35d5afc"
+        ]
+      },
+      "TagSlots": {
+        "$DeltaEncoded": true,
+        "RemovedKeys": [
+          "IBlockPhysicsColliderProvider",
+          "PhysicsColliderProvider",
+          "IMountPointModifier",
+          "IIntegrityModifier",
+          "BreakableBlockComponent"
+        ],
+        "ModifiedKeys": [
+          {
+            "$Key": "InventoryInput",
+            "$Value": "890eced6-417c-4097-a79b-a3a2f085713e"
+          },
+          {
+            "$Key": "InventoryInput2",
+            "$Value": "2c96277d-19a3-545d-b1a9-9a83d0c903d8"
+          },
+          {
+            "$Key": "InventoryInput3",
+            "$Value": "7e3bc65b-9a74-5737-b2b9-5cd6067f30c5"
+          },
+          {
+            "$Key": "InventoryInput4",
+            "$Value": "4ef8573c-f1c1-5635-9bc1-ffb84ccc74e7"
+          },
+          {
+            "$Key": "InventoryOutput",
+            "$Value": "5aa2dde8-f700-4f7b-baee-b930367a3b36"
+          }
+        ]
+      }
+    },
+    "DefinitionType": "VRage:Keen.VRage.DCS.Definitions.EntityCompositeDefinition",
+    "PriorityOverride": false
+  }
+}

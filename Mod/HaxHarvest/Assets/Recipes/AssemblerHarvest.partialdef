@@ -1,0 +1,52 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "VRage:Keen.VRage.ContentPipeline.Definitions.PartialDefinitionDiff",
+  "$Value": {
+    "BaseDefinition": "5a4d831d-5608-41ed-8a87-8bc54bd4e1fd",
+    "PartialDefinitionKind": "Override",
+    "Manipulator": {
+      "Recipes": {
+        "$DeltaEncoded": true,
+        "Keys": [
+          "9549cc60-ebf1-405a-aff6-666cdc11c535",
+          "2f2be174-6b3f-48a4-85e5-66256c0ffcff",
+          "af544218-411f-4788-90fc-6413a24d42ce",
+          "b2b32f10-1e55-4950-a168-b46e65864df0",
+          "79bdbc22-fc46-4c55-9385-fe906a66950c",
+          "3a814628-730b-4943-a5fe-0e2462af9807",
+          "4bbc9ccd-b1f2-4b25-99bc-086fa953bbf9",
+          "07135f54-d592-4491-a94e-c2c178abb287",
+          "1b0045a0-708d-4ddc-b58c-decd84cb7092",
+          "1af76576-06c4-41c9-a28a-13851711dcfa",
+          "781d4cc1-631e-583f-aae1-825cfa418b20",
+          "d442d670-e495-572f-beda-7713d6acd79a",
+          "25e8ecd4-d85a-507b-acc2-75b02065c136"
+        ],
+        "Changed": [
+          {
+            "Kind": "Insert",
+            "Index": 10,
+            "Value": "7ebab25f-01c7-582d-925d-b2f58df67828"
+          },
+          {
+            "Kind": "Insert",
+            "Index": 11,
+            "Value": "1c641fb2-daee-52c8-9396-ee5bfed8a62f"
+          },
+          {
+            "Kind": "Insert",
+            "Index": 12,
+            "Value": "1d37a96a-7887-54f9-843f-faa3c05287ea"
+          }
+        ],
+        "Removed": []
+      }
+    },
+    "DefinitionType": "Game2:Keen.Game2.Simulation.WorldObjects.CubeBlocks.Production.ItemConverters.ItemRecipesDefinition",
+    "PriorityOverride": false
+  }
+}

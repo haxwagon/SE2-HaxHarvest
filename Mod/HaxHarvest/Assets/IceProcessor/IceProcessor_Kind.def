@@ -1,0 +1,20 @@
+{
+  "$Bundles": {
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97",
+    "Game2": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.StreamedUI.Categories.BlockKindDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "c937765f-b1ba-505f-b840-1bf94f2410a6",
+    "Name": "HaxHarvest_IceProcessorName",
+    "Description": "HaxHarvest_IceProcessorDescription",
+    "OrderingPriority": 2,
+    "BlockGroups": [
+      {
+        "Key": "d26bb277-9bf9-5979-bbe4-a0e330bce5c2",
+        "Value": "52f0b307-d86d-5a80-bea5-d118a3028e03"
+      }
+    ]
+  }
+}

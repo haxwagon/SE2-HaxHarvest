@@ -1,0 +1,22 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.WorldObjects.Items.ItemDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "855719ab-5bab-56a1-816d-ae53a9c26ab6",
+    "DisplayName": "HaxHarvest_DeadPlantMatterName",
+    "Description": "HaxHarvest_DeadPlantMatterDescription",
+    "Icon": "{G}adcd2f15-dfda-5b81-8842-b3c0cc5d6877",
+    "MassPerUnit": 0.075,
+    "Flags": "Stackable",
+    "Type": "Component",
+    "DefaultMetaData": null,
+    "IsRareLoot": false,
+    "ShouldAutoEquip": false,
+    "ShowDiscoveryFanfare": false,
+    "ExplosiveRisk": 0
+  }
+}

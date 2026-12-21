@@ -1,0 +1,450 @@
+using Keen.Game2.Simulation.WorldObjects.CubeBlocks.Production.ItemConverters;
+using System.Diagnostics;
+using Keen.VRage.Voxels.Components;
+using Keen.Game2.Simulation.GameSystems.Sun;
+using Keen.VRage.Physics;
+using Keen.VRage.Physics.Components;
+using Keen.VRage.Physics.Queries;
+using Keen.VRage.Physics.Data;
+using Keen.VRage.Core.Game.GameSystems.Queries;
+using Keen.VRage.Core.Game.Data;
+using Keen.Game2.Simulation;
+using Keen.Game2.Simulation.GameSystems.Ownership;
+using Keen.Game2.Simulation.GameSystems.Identities;
+using Keen.VRage.Multiplayer;
+using Keen.Game2.Simulation.GameSystems.Permissions;
+using Keen.Game2.Simulation.WorldObjects.CubeBlocks;
+using Keen.Game2.Simulation.WorldObjects.CubeGrids;
+using Keen.Game2.Simulation.WorldObjects.CubeGrids.ResourceDistribution.Conveyors;
+using Keen.Game2.Simulation.WorldObjects.Items;
+using Keen.Game2.Simulation.Utils;
+using Keen.VRage.Core;
+using Keen.VRage.Core.Game.Components;
+using Keen.Game2.Simulation.WorldObjects.CubeGrids.ResourceDistribution.Resources;
+using Keen.VRage.Library.Utils;
+using Keen.VRage.Core.Game.Systems;
+using Keen.VRage.Core.Game.Utils;
+using Keen.VRage.DCS.Accessors;
+using Keen.VRage.DCS.Components;
+using Keen.VRage.Library.Mathematics;
+using Keen.VRage.Multiplayer.SecureIds;
+
+using SE2Core;
+
+using Keen.Game2.Simulation.GameSystems.Player;
+using Keen.VRage.Core.Game.GameSystems.GameTimes;
+using Keen.VRage.Core.Game.GameSystems.Gravity;
+using Keen.Game2.Simulation.GameSystems.RangedAffectGenerators.Gravity;
+using Keen.VRage.Library.Definitions;
+
+namespace HaxHarvest.Game;
+
+// Session-local trial. Reserve cartridges only in the block which holds them.
+// Never trust a client selection as an inventory or an authorization.
+internal sealed partial class FarmServer
+{
+    static bool Alive(Session session,Component? component) => component?.Entity is { } entity &&
+        ReferenceEquals(entity.Scene,session.Scene) && session.Scene.IsEntityAlive(entity.DEntity);
+    internal static bool Valid(Session session,CubeBlockComponent? block) => block!=null &&
+        Alive(session,block) && !block.IsDestroyed && Alive(session,block.Grid) && !block.Grid.GridClosing;
+    internal static bool Authorized(Session server,CubeGridComponent grid)
+    {
+        if(!server.SessionComponents.Components.OfType<SinglePlayerSecureEntityIdsSessionComponent>().Any())
+            return false;
+        var ids=server.SessionComponents.Components.OfType<IdentitiesSessionComponent>().SingleOrDefault();
+        var local=server.TryGet<IInProcessClientProvider>();
+        if(ids==null || local==null || ids.TryGetClientFromIdentity(ids.LocalIdentity)!=local.LocalClientId ||
+            ids.GetClientIds().Any(id=>id!=local.LocalClientId))return false;
+        var actor=ids.LocalIdentity;
+        var permissions=server.SessionComponents.Components.OfType<PermissionsSessionComponent>().FirstOrDefault();
+        return actor.IsValid() && permissions?.IsOwner(grid.Entity,actor)==true;
+    }
+
+
+    const string PowerOut="Power offline.",ConveyorOut="Conveyor offline.";
+    static string? Check(Session server,CubeBlockComponent b,out InventoryComponent inv)
+    {
+        inv=null!;
+        if(!Valid(server,b)||!Content.IsFarm(b.Definition.Guid))return "Block unavailable.";
+        if(b.BuildProgress<1||b is not FunctionalBlockComponent {Functional:true})return "Finish or repair this block.";
+        var ids=server.SessionComponents.Components.OfType<IdentitiesSessionComponent>().FirstOrDefault();
+        var permissions=server.SessionComponents.Components.OfType<PermissionsSessionComponent>().FirstOrDefault();
+        if(!Authorized(server,b.Grid)||ids==null||!b.Entity.Components.OfType<BlockPermissionsComponent>().Any()||
+           permissions?.CanUseBlockAction(b.Entity,b.Grid.Entity,ids.LocalIdentity,StringId.Get("Unrestricted"))!=true)
+            return "Use an owned block in single player.";
+        var distributor=b.Grid.Entity.TryGet<ResourceDistributorComponent>();
+        if(!b.Grid.GridIsTurnedOn|| distributor?.TryGetResourceStats(StringId.Get("ResourceElectricity")) is not {} stats ||
+           stats.AvailableResources<=0||b is PowerableBlockComponent {Enabled:false} or PowerableBlockComponent {Supplied:false})
+            return PowerOut;
+        var inventories=b.Entity.Components.OfType<InventoryComponent>();
+        InventoryComponent? bag;
+        if(Content.Bins.TryGetValue(b.Definition.Guid,out var idsForBlock)){
+            bag=inventories.FirstOrDefault(i=>i.Definition.Guid==idsForBlock.Feeds[0]);
+            if(bag==null||idsForBlock.Feeds.Any(id=>!inventories.Any(i=>i.Definition.Guid==id))||!inventories.Any(i=>i.Definition.Guid==idsForBlock.Harvest))
+                return "Missing seed or harvest storage. Place a new grower from the updated build.";
+        }else bag=inventories.FirstOrDefault();
+        if(bag?.ConveyorSystem is not {} system||!Alive(server,system)||system.Entity!=b.Grid.Entity||
+           !system.IsInventoryRegistered(bag))return ConveyorOut;
+        inv=bag;
+        return null;
+    }
+
+    // Match both directions. Forward-only sorters and adjacent disconnected
+    // cargo containers must never supply water.
+    static Group Pumps(Session server,InventoryComponent start,Dictionary<InventoryComponent,Group> cache,Stopwatch clock)
+    {
+        var incoming=new HashSet<InventoryComponent>();
+        var results=new HashSet<InventoryComponent>();
+        var mutual=new HashSet<InventoryComponent>{start};
+        foreach(bool forward in new[]{false,true}){
+            int count=0;
+            foreach(var i in ConveyorSystemComponent.IterateReachableInventories(start,null,forward,false)){
+                if(++count>1024)return new([],"Network exceeds 1,024 route visits");
+                if(count%16==0&&clock.ElapsedMilliseconds>=5)return new([],"Route scan timed out · retrying");
+                if(i.ConveyorSystem!=start.ConveyorSystem||!Alive(server,i))continue;
+                if(!forward){incoming.Add(i);continue;}
+                if(!incoming.Contains(i))continue;
+                mutual.Add(i);
+                if(i.Entity.TryGet<CubeBlockComponent>() is {} b&&Content.IsPump(b.Definition.Guid)&&
+                   Check(server,b,out var verified)==null&&verified==i)results.Add(i);
+            }
+        }
+        var group=new Group(results.ToList());
+        foreach(var i in mutual)cache[i]=group;
+        return group;
+    }
+
+    static decimal Count(InventoryComponent i,ItemDefinition d)=>(decimal)i.CountItem(d);
+    static bool Give(InventoryComponent i,ItemDefinition d,int amount){
+        decimal before=Count(i,d);
+        i.AddItemByDef(d,null,(FixedPoint)amount,allowPartial:false);
+        return Count(i,d)==before+amount;
+    }
+    static bool Take(InventoryComponent i,ItemDefinition d,decimal amount){
+        decimal before=Count(i,d);
+        if(amount<=0||before<amount)return false;
+        i.RemoveItemByDef(d,(FixedPoint)amount);
+        return Count(i,d)==before-amount;
+    }
+
+    sealed record Items(ItemDefinition Ice,ItemDefinition[] Meals,Dictionary<Species,ItemDefinition> Seeds,Dictionary<Species,ItemDefinition> Produce);
+    static Items? ContentItems(){
+        var defs=DefinitionManager.Instance;
+        if(!defs.TryGetDefinition<ItemDefinition>(Content.Ice,out var ice))return null;
+        var meals=new List<ItemDefinition>();
+        foreach(var dish in Dish.Book){
+            if(!defs.TryGetDefinition<ItemDefinition>(dish.Item,out var item))return null;
+            meals.Add(item);
+        }
+        var result=new Items(ice,meals.ToArray(),new(),new());
+        foreach(var c in Crops.All){
+            if(!defs.TryGetDefinition<ItemDefinition>(c.Seed,out var seed)||
+               !defs.TryGetDefinition<ItemDefinition>(c.Produce,out var produce))return null;
+            result.Seeds.Add(c.Id,seed);result.Produce.Add(c.Id,produce);
+        }
+        if(!defs.TryGetDefinition<ItemDefinition>(Content.DeadPlantMatter,out var waste))return null;
+        result.Produce.Add(Species.DeadMatter,waste);
+        return result;
+    }
+    void Allocate(Planting bed,CubeBlockComponent block){
+        var feeds=Content.Bins[block.Definition.Guid].Feeds;
+        Span<Species> inputs=stackalloc Species[feeds.Length];
+        inputs.Clear();
+        int mixed=0;
+        foreach(var inv in block.Entity.Components.OfType<InventoryComponent>()){
+            int index=Array.IndexOf(feeds,inv.Definition.Guid);
+            if(index<0||inv.Items.Length==0)continue;
+            // Legacy racks can have several stacks in the original input.
+            // Never silently move those items or pick a variety for the player.
+            if(inv.Items.Length!=1){mixed|=1<<index;continue;}
+            var stack=inv.Items[0];
+            if(stack.Amount<1)continue;
+            foreach(var crop in Crops.All)
+                if(stack.Definition.Guid==crop.Seed){inputs[index]=crop.Id;break;}
+        }
+        var attended=tending!=null&&bed.Slots.Contains(tending);
+        bed.Allocate(inputs);
+        if(attended&&(!bed.Slots.Contains(tending!)||!tending!.Supplied)){
+            tending=null;
+            notice="Tending stopped. Check the seed feed.";
+            revision++;
+        }
+        for(int i=0;i<feeds.Length;i++)
+            if((mixed&(1<<i))!=0&&!bed.Waiting(i))
+                bed.Slots[i].Status=$"Feed {i+1} has several stacks. Move each variety to its own feed.";
+    }
+    static void Publish(Channel link,CubeBlockComponent b,Planting bed)=>
+        Indicator.Publish(link,b,new(bed.Slots.Select(s=>(s.Current,s.Growth.Stage)).ToArray()));
+    readonly Dictionary<CubeBlockComponent,Planting> beds=new();
+    readonly Appetite hunger=new();
+    Items? items;
+    Selection? shown;
+    Slot? tending;
+    long revision,previous=long.MinValue;
+    int ticks,cursor;
+    long simulationSeconds;
+    string notice="";
+    readonly HashSet<CubeBlockComponent> processors=new();
+    readonly Queue<CubeBlockComponent> pendingGauges=new();
+
+    void RefreshGauges(Channel link,Items d){
+        // Sample after irrigation. Never touch inventories on the rendering thread.
+        int count=Math.Min(32,pendingGauges.Count);
+        for(int i=0;i<count;i++){
+            var b=pendingGauges.Dequeue();
+            if(!Valid(link.Server,b)){processors.Remove(b);continue;}
+            pendingGauges.Enqueue(b);
+            int bars=Check(link.Server,b,out var bag)==null
+                ? new WaterGauge(Count(bag,d.Ice),Content.PumpUnits(b.Definition.Guid)).Bars : -1;
+            Indicator.Publish(link,b,new LightState([],bars));
+        }
+    }
+
+    Planting? Register(CubeBlockComponent b){
+        if(Content.IsPump(b.Definition.Guid)&&processors.Add(b))pendingGauges.Enqueue(b);
+        if(!Content.IsGrower(b.Definition.Guid))return null;
+        if(!beds.TryGetValue(b,out var bed)){
+            if(beds.Count>=128)return null;
+            bed=FarmProfiles.Read(b.Entity,Content.SiteOf(b.Definition.Guid));
+            beds.Add(b,bed);
+        }
+        return bed;
+    }
+    internal void Tick(Channel link)
+    {
+        var server=link.Server;
+        var time=server.Get<IGameTime>();
+        if(server.TryGet<ILoadingPhase>()?.SyncLoading==true||time.DeltaTime!=UpdateTime.TIME_PER_FRAME||
+           time.FrameTime.Ticks==previous)return;
+        previous=time.FrameTime.Ticks;
+        for(int i=0;i<12&&FarmProfiles.Take(server.Scene) is {} entity;i++)
+            if(server.Scene.IsEntityAlive(entity.DEntity)&&entity.TryGet<CubeBlockComponent>() is {} b&&Valid(server,b))
+                Register(b);
+        var panel=Volatile.Read(ref link.Active);
+        long now=Environment.TickCount64;
+        if(panel!=null&&now-Interlocked.Read(ref panel.Seen)>500)panel=null;
+        bool changed=!ReferenceEquals(shown,panel);
+        if(changed){tending=null;shown=panel;notice="";revision++;}
+        bool second=++ticks>=60;
+        if(second)ticks=0;
+        var ticket=panel==null?null:Interlocked.Exchange(ref panel.Pending,null);
+        if(!second&&ticket==null&&!changed&&!(tending!=null&&ticks%6==0))return;
+        if(panel==null&&beds.Count==0&&processors.Count==0&&items==null)return;
+        if((items??=ContentItems()) is not {} d){
+            if(panel!=null)panel.Snapshot=new("Enable the latest HaxHarvest content mod.");
+            return;
+        }
+        if(second){
+            simulationSeconds++;
+            hunger.Second();
+            RunKitchens(server,d,panel);
+            if(beds.Count>0)Irrigate(link,d);
+            RefreshGauges(link,d);
+        }
+        if(panel==null)return;
+        var ids=server.SessionComponents.Components.OfType<SinglePlayerSecureEntityIdsSessionComponent>().SingleOrDefault();
+        if(ids?.TryGetEntity(panel.Id,null)?.TryGet<CubeBlockComponent>() is not {} block){
+            panel.Snapshot=new("Select a completed block.");revision++;return;
+        }
+        if(Check(server,block,out var bag) is {} fault){
+            if((fault==PowerOut||fault==ConveyorOut)&&beds.TryGetValue(block,out var offline)){
+                var affected=offline.Slots.Where(s=>s.Dry>0).OrderByDescending(s=>s.Dry).FirstOrDefault();
+                if(affected!=null)fault+="\n"+affected.Status;
+            }
+            panel.Snapshot=new(fault);revision++;return;
+        }
+        if(block.Definition.Guid==Content.KitchenId){
+            var current=ticket!=null&&ticket.Revision==revision&&now-ticket.At is >=0 and <=750&&
+                panel==Volatile.Read(ref link.Active)&&!link.Closed?ticket:null;
+            ShowKitchen(block,bag,panel,current,d);
+            return;
+        }
+        var bed=Register(block);
+        if(bed==null&&Content.IsGrower(block.Definition.Guid)){panel.Snapshot=new("128 growing blocks already active.");return;}
+        var output=bed==null?bag:block.Entity.Components.OfType<InventoryComponent>().First(i=>i.Definition.Guid==Content.Bins[block.Definition.Guid].Harvest);
+        if(bed!=null){
+            HarvestBins.Sync(output,bed,d.Produce);
+            Allocate(bed,block);
+            if(changed)Publish(link,block,bed);
+        }
+        if(ticket!=null&&ticket.Revision==revision&&now-ticket.At is >=0 and <=750&&
+           panel==Volatile.Read(ref link.Active)&&!link.Closed){
+            revision++;
+            notice=Act(ticket,bed,output,d);
+            if(bed!=null){
+                Allocate(bed,block);
+                FarmProfiles.Write(block.Entity,bed);
+                Publish(link,block,bed);
+            }
+        }
+        if(bed==null){
+            var gauge=new WaterGauge(Count(bag,d.Ice),Content.PumpUnits(block.Definition.Guid));
+            panel.Snapshot=new(gauge.Report()+"\nConnect a two-way conveyor route to the growers.",revision,Enabled:true,Bars:gauge.Bars);
+            return;
+        }
+        if(tending is {} target&&ticks%6==0&&ticket==null&&panel==Volatile.Read(ref link.Active)&&
+           !link.Closed&&bed.Slots.Contains(target)&&target.Supplied){
+            target.Care.Advance(hunger);
+            notice=$"Tending {target.Care.Percent}% · keep this block selected.";
+            if(target.Care.Complete){tending=null;notice="Tended · one extra at harvest.";revision++;}
+        }
+        var rows=bed.Slots.Select(s=>{
+            var id=s.Current;
+            string name=id==Species.Empty?"Empty":Crops.ById[id].Name;
+            string growth=s.Growth.Planted?$"   {s.Growth.Paid*100/s.Growth.Cycle}%":"";
+            return new SlotRow($"{name}{growth}\n{s.Status}"+(s.Care.Complete?"   +1":""),
+                s.CanHarvest&&!s.Dead&&s!=tending,s.Supplied&&!s.Dead&&!s.Care.Complete&&tending==null);
+        }).ToArray();
+        string info="Harvest   ·   "+string.Join("   ",Crops.All.Where(c=>c.Fits(bed.Site)).Select(c=>$"{c.Id} {Count(output,d.Produce[c.Id]):0}"))+"\n";
+        decimal waste=Count(output,d.Produce[Species.DeadMatter]);
+        if(waste>0)info+=$"Dead plant matter   {waste:0} · empty Harvest to replant\n";
+        if(hunger.Buff>0)info+=$"{hunger.Active} {hunger.Buff/60}:{hunger.Buff%60:00}\n";
+        panel.Snapshot=new(info+notice,revision,bed.Site,rows,true);
+    }
+    string Act(CommandTicket req,Planting? bed,InventoryComponent output,Items d){
+        if(bed==null||req.Slot< -1||req.Slot>=bed.Slots.Length)return "Select a growing slot.";
+        var selected=req.Slot==-1?null:bed.Slots[req.Slot];
+
+        switch(req.Action){
+            case ActionId.Harvest:
+                if(!bed.Slots.Any(s=>s.CanHarvest&&!s.Dead&&(selected==null||selected==s)))return "No ripe crops.";
+                if(tending is {CanHarvest:true}&&(selected==null||selected==tending))return "Finish tending before picking.";
+                if(!bed.Harvest(req.Slot,(id,n)=>HarvestBins.Append(output,d.Produce[id],n)))
+                    return "Make space in Harvest and pick again.";
+                return bed.Slots.Any(s=>s.Growth.Ripe&&(selected==null||selected==s))
+                    ?"Some crops still ripe. Make space and pick again.":"Picked. Empty each stack to free its plot.";
+            case ActionId.Tend:
+                if(selected==null||selected.Dead||!selected.Supplied||selected.Care.Complete||tending!=null)return "Check the cartridge and planting.";
+                selected.Care.Start();tending=selected;
+                return "Tending · keep this block selected.";
+            default:return "Unknown action.";
+        }
+    }
+    sealed class Group(List<InventoryComponent> sources,string? error=null)
+    {
+        internal readonly List<InventoryComponent> Sources=sources;
+        internal readonly string? Error=error;
+        internal readonly List<(Slot Slot,decimal Need,int Elapsed)> Requests=new();
+    }
+
+    // A short ray per row is enough for construction shadows. The local
+    // gravity normal also prevents inverted beds and below-horizon growth.
+    static string? BedLight(Session server,MatrixD pose,int row){
+        var sun=server.SessionComponents.Components.OfType<SunSessionComponent>().FirstOrDefault();
+        var space=server.SessionComponents.Components.OfType<IPhysics>().FirstOrDefault();
+        if(sun==null||space==null)return "Waiting for sunlight data";
+        var (az,el)=sun.GetSunDirection();
+        var dir=-(Vector3D)Vector3.CreateFromAzimuthAndElevation(MathHelper.ToRadians(az),MathHelper.ToRadians(el));
+        if(!(Vector3D.Dot(dir,pose.Up)>.01))return "Waiting for daylight";
+        var start=Vector3D.Transform(new Vector3D(.125-(row-1.5)*.56,.39,.125),pose);
+        using var hits=Keen.VRage.Library.Memory.Buffer.Inline1<SweepQueryHit>("HaxHarvest sunlight");
+        using var ray=RayCastArgs.CreateFromTo(start,start+dir*200);
+        space.CastRay(hits,in ray,CollisionPreset.Closest);
+        return hits.Count>0?"Row in shade":null;
+    }
+    void Irrigate(Channel link,Items d)
+    {
+        var groups=new Dictionary<InventoryComponent,Group>();
+        var server=link.Server;
+        var work=beds.ToArray();
+        var refreshed=new List<(CubeBlockComponent Block,Planting Bed,InventoryComponent Output)>();
+        var budget=Stopwatch.StartNew();
+        for(int n=0;n<work.Length;n++){
+            if(n>0&&budget.ElapsedMilliseconds>=5)break;
+            cursor%=work.Length;
+            var (block,bed)=work[cursor++];
+            if(!Valid(server,block)){beds.Remove(block);continue;}
+            int elapsed=bed.Sample(simulationSeconds);
+            var fault=Check(server,block,out var bag);
+            bool outage=fault is PowerOut or ConveyorOut;
+            if(fault!=null&&!outage){
+                foreach(var slot in bed.Slots){slot.Growth.Blocked();slot.Status=fault;}
+                continue;
+            }
+            var output=block.Entity.Components.OfType<InventoryComponent>().FirstOrDefault(i=>i.Definition.Guid==Content.Bins[block.Definition.Guid].Harvest);
+            if(output==null)continue;
+            HarvestBins.Sync(output,bed,d.Produce);
+            if(outage){
+                foreach(var slot in bed.Slots)slot.Outage(fault==PowerOut?"No power":"No water",elapsed);
+                refreshed.Add((block,bed,output));
+                continue;
+            }
+            Allocate(bed,block);
+            if(bed.Slots.All(s=>s.Current==Species.Empty)){Publish(link,block,bed);continue;}
+            var pose=(MatrixD)block.Data.GetWorldTransform();
+            bool known=block.Grid.Data.TryGet<GravityEffectData>(out var effect);
+            Vector3D acceleration=known?(Vector3D)effect.GravitySum:default;
+            // Space has no GravityEffectData. Static planetary grids can also
+            // lack the body component, so sample the planet at the grower.
+            if(!known&&server.SessionComponents.Components.OfType<PlanetTrackerSessionComponent>().FirstOrDefault() is {} tracker){
+                foreach(var world in tracker.Planets){
+                    if(world.Lifetime.IsInvalidOrExpired)continue;
+                    if(world.Component.Entity.TryGet<GravityGeneratorComponent>() is {GravityShape:GravityShapeType.Spherical} field&&
+                       (world.Transform.Position-pose.Translation).Length()<=field.AffectDistance)
+                        acceleration+=(Vector3D)field.GetGravityAtPoint(pose.Translation).GravitySum;
+                }
+                known=true;
+            }
+            double gravity=acceleration.Length()/9.81;
+            double down=-Vector3D.Dot(pose.Up,acceleration)/9.81;
+            Group? group=null;
+            for(int index=0;index<bed.Slots.Length;index++){
+                var slot=bed.Slots[index];
+                if(slot.Current==Species.Empty||slot.Dead)continue;
+                void Pause(string reason){slot.Growth.Blocked();slot.Status=reason;}
+                if(group==null&&!groups.TryGetValue(bag,out group))group=Pumps(server,bag,groups,budget);
+                if(group.Error!=null){Pause(group.Error);continue;}
+                if(group.Sources.Count==0){slot.Outage("Connect ice processor",elapsed);continue;}
+                if(!slot.Supplied||slot.Growth.Ripe||bed.Site==Site.Bed){
+                    if(!group.Sources.Any(p=>Count(p,d.Ice)>=.001m)){slot.Outage("Load ice in processor",elapsed);continue;}
+                    slot.Recover();
+                    if(slot.Growth.Ripe)continue;
+                    if(!slot.Supplied){slot.Growth.Blocked();continue;}
+                    if(!known){Pause("Waiting for gravity reading");continue;}
+                    if(!(down>=.3)){Pause("Needs ≥0.30 g into soil");continue;}
+                    if(BedLight(server,pose,index) is {} issue){Pause(issue);continue;}
+                    gravity=down;
+                }
+                var spec=Crops.ById[slot.Current];
+                int seconds=spec.Seconds(bed.Site,gravity);
+                double left=(1-slot.Growth.Paid/(double)slot.Growth.Cycle)*seconds;
+                slot.Status=left<=60?$"Growing · {Math.Ceiling(left)} s left":$"Growing · {Math.Ceiling(left/60)} min left";
+                decimal need=slot.Growth.Rate(seconds);
+                group.Requests.Add((slot,need,elapsed));
+            }
+            refreshed.Add((block,bed,output));
+        }
+        foreach(var group in groups.Values.Distinct()){
+            var pumps=group.Sources.Where(p=>Count(p,d.Ice)>=.001m).ToList();
+            int stock=pumps.Sum(p=>(int)Math.Min(65536,Count(p,d.Ice)*1000));
+            int capacity=pumps.Sum(p=>Content.PumpUnits(p.Entity.TryGet<CubeBlockComponent>()!.Definition.Guid));
+            int Charge(int grams){
+                int paid=0;
+                foreach(var pump in pumps){
+                    if(paid==grams)break;
+                    int debit=(int)Math.Min(grams-paid,Count(pump,d.Ice)*1000);
+                    if(debit>0&&Take(pump,d.Ice,debit/1000m))paid+=debit;
+                }
+                return paid;
+            }
+            decimal ratio=Circulation.Feed(group.Requests.Select(x=>(x.Slot.Growth,x.Need)).ToList(),capacity,stock,Charge);
+            foreach(var (slot,_,elapsed) in group.Requests){
+                if(ratio==0){slot.Outage("Load ice in processor",elapsed);continue;}
+                slot.Recover();
+                if(ratio<1)slot.Status="Limited water flow";
+            }
+        }
+        foreach(var (block,bed,output) in refreshed){
+            if(bed.Slots.Any(s=>s.CanHarvest)){
+                if(tending is {Dead:true}&&bed.Slots.Contains(tending)){
+                    tending=null;revision++;notice="Crop finished.";
+                }
+                foreach(var slot in bed.Slots)
+                    if(slot.Growth.Ripe&&slot.Dry==0)slot.Status=$"Ripe · {slot.Output} units · waiting for Harvest";
+                if(bed.DeliverWaste((id,n)=>HarvestBins.Append(output,d.Produce[id],n)))
+                    FarmProfiles.Write(block.Entity,bed);
+            }
+            Publish(link,block,bed);
+        }
+    }
+}

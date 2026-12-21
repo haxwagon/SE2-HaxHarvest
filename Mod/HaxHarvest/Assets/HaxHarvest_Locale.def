@@ -1,0 +1,21 @@
+{
+  "$Bundles": {
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97",
+    "Game2": "4.1.1.97"
+  },
+  "$Type": "VRage:Keen.VRage.Library.Localization.CultureInfoAssetDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "1d357faa-f219-5f19-8630-9dae2406e0f1",
+    "CultureId": "f59b9226-51d4-4fe7-9479-dfd24c60a387",
+    "Resources": [
+      {
+        "Key": "7b175454-5c18-547a-b1b6-9dba66b11ef2",
+        "Value": {
+          "ContentId": "HaxHarvestLabels",
+          "Asset": "{G}7344ca7e-21d0-5ec6-8238-fbdc80a13da6"
+        }
+      }
+    ]
+  }
+}

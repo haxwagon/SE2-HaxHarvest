@@ -1,0 +1,22 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.WorldObjects.Items.ItemDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "2173d47b-5685-537e-b780-a957d7d5c190",
+    "DisplayName": "HaxHarvest_TomatoFlatbreadName",
+    "Description": "HaxHarvest_TomatoFlatbreadDescription",
+    "Icon": "{G}f50191f4-e4b4-5098-9613-e65283b0dab8",
+    "MassPerUnit": 0.325,
+    "Flags": "Stackable",
+    "Type": "Component",
+    "DefaultMetaData": null,
+    "IsRareLoot": false,
+    "ShouldAutoEquip": false,
+    "ShowDiscoveryFanfare": false,
+    "ExplosiveRisk": 0
+  }
+}

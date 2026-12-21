@@ -1,0 +1,22 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.WorldObjects.Items.ItemDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "93044a9e-8675-5424-99e5-3ce707d418f7",
+    "DisplayName": "HaxHarvest_LettuceCartridgeName",
+    "Description": "HaxHarvest_LettuceCartridgeDescription",
+    "Icon": "{G}d1e3a3e4-22a5-5651-ae1f-5ebf6c7aeea8",
+    "MassPerUnit": 0.15,
+    "Flags": "Stackable",
+    "Type": "Component",
+    "DefaultMetaData": null,
+    "IsRareLoot": false,
+    "ShouldAutoEquip": false,
+    "ShowDiscoveryFanfare": false,
+    "ExplosiveRisk": 0
+  }
+}
