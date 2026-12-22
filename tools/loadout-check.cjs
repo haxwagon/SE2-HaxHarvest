@@ -1,7 +1,9 @@
 // Optional cross-mod check. Neither plugin references the other at build or runtime.
 const fs=require('node:fs'), path=require('node:path'),{execFileSync}=require('node:child_process')
 const root=path.resolve(__dirname,'..'), work=path.join(root,'bin','logistics-check')
-const other=path.resolve(process.argv[2]||path.join(root,'../HaxInventory'))
+const sibling=path.join(root,'../SE2-HaxInventory')
+const other=path.resolve(process.argv[2]||(fs.existsSync(path.join(sibling,'Plugin/HaxInventory.csproj'))
+    ? sibling : path.join(root,'../HaxInventory')))
 const xml=p=>p.replaceAll('&','&amp;').replaceAll('"','&quot;')
 const core=path.join(other,'native','HaxInventory.Core','HaxInventory.Core.csproj')
 if(!fs.existsSync(core))throw Error('Pass the HaxInventory source directory to run the optional combined check.')

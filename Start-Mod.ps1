@@ -85,7 +85,14 @@ if ($WithPlugin) {
 if ($ResumeTrial -and (Test-Path -LiteralPath "$PSScriptRoot/bin/$ResumeTrial/with-inventory.txt")) { $WithInventory=$true }
 if ($WithInventory) {
     if (!$WithPlugin) { throw 'Use -WithPlugin with -WithInventory.' }
-    $inventoryRoot = Join-Path (Split-Path $PSScriptRoot -Parent) 'HaxInventory'
+    $parent = Split-Path $PSScriptRoot -Parent
+    $inventoryRoot = Join-Path $parent 'SE2-HaxInventory'
+    if (!(Test-Path -LiteralPath "$inventoryRoot/Plugin/HaxInventory.csproj" -PathType Leaf)) {
+        $inventoryRoot = Join-Path $parent 'HaxInventory'
+    }
+    if (!(Test-Path -LiteralPath "$inventoryRoot/bin" -PathType Container)) {
+        throw 'Build SE2-HaxInventory in a sibling folder before using -WithInventory.'
+    }
     $invBuild = Get-ChildItem -LiteralPath "$inventoryRoot/bin" -Directory -Filter 'build-*' | Sort-Object Name -Descending | Select-Object -First 1
     if (!$invBuild) { throw 'Build HaxInventory before using -WithInventory.' }
     $invProject = Join-Path $invBuild.FullName 'HaxInventory/HaxInventory.vrgproj'
