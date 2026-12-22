@@ -14,3 +14,4 @@ Mod/*/.*cache*
 Mod/*/*.bak
 Mod/*/*.user*
 Thumbs.db
+/HaxHarvest.xml

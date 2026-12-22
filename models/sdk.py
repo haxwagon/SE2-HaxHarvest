@@ -95,6 +95,11 @@ def geometry(folder,key,vertices,faces,slots):
     return {'AssetReference':metadata(fbx),'UsedMaterials':used,
             'Transformations':{'Translation':zero,'Rotation':zero,'Scale':1}}
 
+def assignment(key,s):
+    if key in ('CompactGardenBed_Assembly','CompactGardenBed_Foundation') and s=='PaintedMetalGrey':
+        return materials['PaintedMetalColorable']
+    return materials[s]
+
 def build(folder,key,variants,boxes,shared_collider=None):
     levels=[geometry(folder,key+(f'_LOD{i}' if i else ''),*data) for i,data in enumerate(variants)]
     used=sorted({m for level in levels for m in level['UsedMaterials']})
@@ -107,7 +112,7 @@ def build(folder,key,variants,boxes,shared_collider=None):
         collider=collision(folder/(key+'_collision.gltf'),boxes)
     model=folder/(key+'.model')
     write(model,{'$Bundles':{'System.Runtime':'1.0.0.0','VRage':'4.1.1.97'},'$Type':'VRage:Keen.VRage.ContentPipeline.Models.ModelAssetData','$Value':{
-      'MaterialAssignments':[{'MaterialName':s,'MaterialReference':materials[s]} for s in used],
+      'MaterialAssignments':[{'MaterialName':s,'MaterialReference':assignment(key,s)} for s in used],
       'MaterialStateOverrides':[],'GeometryAssets':levels,
       'SuggestedModelSize':None,'CollisionShapesAsset':{'AssetReference':collider,'GroupsByFracture':[]}}})
     print(key,metadata(model),'shared collider' if shared_collider else f'{len(boxes)} colliders')

@@ -40,7 +40,12 @@ internal sealed partial class FarmServer
             var job=kitchens[block];
             if(!Valid(server,block)){kitchens.Remove(block);cooling.Remove(block);labs.Remove(block);continue;}
             stationQueue.Enqueue(block);
-            void Show(LampSignal signal)=>Indicator.Publish(link,block,new([],Signal:signal));
+            void Show(LampSignal signal){
+                // Spoiled stock can light the warning lamp without a blocked recipe.
+                bool queued=job.Count!=0||labs.TryGetValue(block,out var pending)&&pending.Jobs.Count!=0;
+                BlockEvents.Publish(block.Entity,queued,signal.Mode);
+                Indicator.Publish(link,block,new([],Signal:signal));
+            }
             var station=Content.Stations[block.Definition.Guid];
             var fault=Check(server,block,out var bag);
             if(cooling.TryGetValue(block,out int hold)){

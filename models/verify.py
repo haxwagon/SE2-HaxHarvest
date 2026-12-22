@@ -47,7 +47,7 @@ def verify(key,stage):
         origin=points[a]
         assert (points[b]-origin).cross(points[c]-origin).dot(origin)>0
     for material in model['MaterialAssignments']:
-        assert sdk.materials[material['MaterialName']]==material['MaterialReference']
+        assert sdk.assignment(meshname,material['MaterialName'])==material['MaterialReference']
     assembly=json.loads((folder.parent/(key+'_Model.partialdef')).read_text())['$Value']['Manipulator']
     check_id(folder/(key+'.model'),assembly['Model'])
     progress={v['Value']['BuildRatioLowerBound']:v['Value']['Model'] for v in assembly['BuildProgressModels']}
