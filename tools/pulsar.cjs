@@ -24,7 +24,7 @@ const put = (file,data)=>{
 const esc = t=>t.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const read = file=>fs.readFileSync(path.join(work,file),'utf8')
 const project = read('Plugin/'+name+'.csproj')
-const dirs = ['Plugin','Pulsar']
+const dirs = ['Plugin','Pulsar','botany/runtime']
 const files = dir=>fs.readdirSync(path.join(work,dir)).filter(f=>f.endsWith('.cs'))
 const assets=[]
 const imports=['System','System.Collections.Generic','System.IO','System.Linq','System.Net.Http','System.Threading','System.Threading.Tasks']
