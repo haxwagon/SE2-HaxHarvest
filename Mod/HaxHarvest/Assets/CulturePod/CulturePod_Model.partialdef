@@ -1,0 +1,233 @@
+{
+  "$Bundles": {
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97",
+    "Game2": "4.1.1.97"
+  },
+  "$Type": "VRage:Keen.VRage.ContentPipeline.Definitions.PartialDefinitionDiff",
+  "$Value": {
+    "BaseDefinition": "f104e970-bdcc-4a09-892d-8cc96e039998",
+    "PartialDefinitionKind": "Copy",
+    "Manipulator": {
+      "Guid": "85de5b8b-103f-59a7-bf8f-487b8cde5d57",
+      "Model": "{G}186c62c7-fb5d-5d6b-869e-6c20cc6225b6",
+      "Dummies": {
+        "$DeltaEncoded": true,
+        "Keys": [
+          "23bdd30d-5863-5fd4-9e1b-b49d93f57e4b",
+          "20cd254f-c0ec-5b1d-898b-532ad74c182d",
+          "05f7cafc-8efd-555e-910b-5d729de5991f",
+          "12a6c97f-2fa2-5646-95c1-45e870e85f5c",
+          "487d1991-83c1-5408-b9a7-ee83a90008e4"
+        ],
+        "Changed": [
+          {
+            "Kind": "Insert",
+            "Index": 0,
+            "Value": {
+              "Name": "TerminalFront",
+              "Transform": {
+                "Transform": {
+                  "Position": {
+                    "X": 0.125,
+                    "Y": -0.375,
+                    "Z": -0.107
+                  },
+                  "Orientation": {
+                    "X": 0,
+                    "Y": 0,
+                    "Z": 0,
+                    "W": 1
+                  }
+                },
+                "EulerHint": {
+                  "X": 0,
+                  "Y": 0,
+                  "Z": 0
+                }
+              },
+              "Scale": {
+                "X": 0.42,
+                "Y": 0.21,
+                "Z": 0.055
+              },
+              "Type": "b15d441f-88d0-4722-a377-7adfd75579e7",
+              "SupportingFracture": null
+            }
+          },
+          {
+            "Kind": "Insert",
+            "Index": 1,
+            "Value": {
+              "Name": "ConveyorLeft",
+              "Transform": {
+                "Transform": {
+                  "Position": {
+                    "X": -0.125,
+                    "Y": -0.375,
+                    "Z": 0.125
+                  },
+                  "Orientation": {
+                    "X": 0,
+                    "Y": 0.70710677,
+                    "Z": 0,
+                    "W": 0.70710677
+                  }
+                },
+                "EulerHint": {
+                  "X": 0,
+                  "Y": 90,
+                  "Z": 0
+                }
+              },
+              "Scale": {
+                "X": 0.5,
+                "Y": 0.5,
+                "Z": 0.05
+              },
+              "Type": "29d45e5b-2ddf-4ba5-9031-885260550947",
+              "SupportingFracture": null
+            }
+          },
+          {
+            "Kind": "Insert",
+            "Index": 2,
+            "Value": {
+              "Name": "ConveyorRight",
+              "Transform": {
+                "Transform": {
+                  "Position": {
+                    "X": 0.375,
+                    "Y": -0.375,
+                    "Z": 0.125
+                  },
+                  "Orientation": {
+                    "X": 0,
+                    "Y": -0.70710677,
+                    "Z": 0,
+                    "W": 0.70710677
+                  }
+                },
+                "EulerHint": {
+                  "X": 0,
+                  "Y": -90,
+                  "Z": 0
+                }
+              },
+              "Scale": {
+                "X": 0.5,
+                "Y": 0.5,
+                "Z": 0.05
+              },
+              "Type": "29d45e5b-2ddf-4ba5-9031-885260550947",
+              "SupportingFracture": null
+            }
+          },
+          {
+            "Kind": "Insert",
+            "Index": 3,
+            "Value": {
+              "Name": "ConveyorBottom",
+              "Transform": {
+                "Transform": {
+                  "Position": {
+                    "X": 0.125,
+                    "Y": -0.625,
+                    "Z": 0.125
+                  },
+                  "Orientation": {
+                    "X": -0.70710677,
+                    "Y": 0,
+                    "Z": 0,
+                    "W": 0.70710677
+                  }
+                },
+                "EulerHint": {
+                  "X": -90,
+                  "Y": 0,
+                  "Z": 0
+                }
+              },
+              "Scale": {
+                "X": 0.5,
+                "Y": 0.5,
+                "Z": 0.05
+              },
+              "Type": "29d45e5b-2ddf-4ba5-9031-885260550947",
+              "SupportingFracture": null
+            }
+          },
+          {
+            "Kind": "Insert",
+            "Index": 4,
+            "Value": {
+              "Name": "Particles",
+              "Transform": {
+                "Transform": {
+                  "Position": {
+                    "X": 0.125,
+                    "Y": 0.125,
+                    "Z": 0.125
+                  },
+                  "Orientation": {
+                    "X": 0,
+                    "Y": 0,
+                    "Z": 0,
+                    "W": 1
+                  }
+                },
+                "EulerHint": {
+                  "X": 0,
+                  "Y": 0,
+                  "Z": 0
+                }
+              },
+              "Scale": {
+                "X": 0.1,
+                "Y": 0.1,
+                "Z": 0.1
+              },
+              "Type": "e9f28118-a0cf-4c6c-b6ad-2e0719e6cf5a",
+              "SupportingFracture": null
+            }
+          }
+        ],
+        "Removed": []
+      },
+      "BuildProgressModels": [
+        {
+          "Key": "6615a6a6-ed26-5951-b46d-5883fcb2497a",
+          "Value": {
+            "BuildRatioLowerBound": 0,
+            "Model": "{G}bab3a887-275c-57ac-b538-16b02467a885",
+            "PartChanges": {
+              "_data": []
+            }
+          }
+        },
+        {
+          "Key": "416fedf2-b586-5369-9ed9-6b806548759b",
+          "Value": {
+            "BuildRatioLowerBound": 0.5333,
+            "Model": "{G}d3d0ff82-ce6a-5e8e-936c-c3906da865a3",
+            "PartChanges": {
+              "_data": []
+            }
+          }
+        },
+        {
+          "Key": "87f34c1c-d8d8-58e8-b2ec-40d9fab33fd1",
+          "Value": {
+            "BuildRatioLowerBound": 1,
+            "Model": "{G}186c62c7-fb5d-5d6b-869e-6c20cc6225b6",
+            "PartChanges": {
+              "_data": []
+            }
+          }
+        }
+      ]
+    },
+    "DefinitionType": "Game2:Keen.Game2.Simulation.WorldObjects.CubeBlocks.Models.BlockModelComponentDefinition",
+    "PriorityOverride": false
+  }
+}

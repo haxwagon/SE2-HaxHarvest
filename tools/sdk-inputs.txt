@@ -25,6 +25,8 @@ Vanilla/Assets/Templates/BasePrefab_ServerComposition.def
 Vanilla/Assets/Templates/Blocks/BaseDefinitions/BlockModelDefinition.def
 Vanilla/Assets/Templates/Blocks/BaseDefinitions/CargoContainersFunctionalBlockDefinition.partialdef
 Vanilla/Assets/Templates/Blocks/BaseDefinitions/FunctionalBlockDefinition.def
+Vanilla/Assets/Templates/Blocks/BaseDefinitions/PowerableBlockDefinition.def
+Vanilla/Assets/System/ResourceTypes/Electricity.def
 Vanilla/Assets/Templates/Blocks/Breakable/CargoContainers.partialdef
 Vanilla/Assets/Templates/Blocks/Breakable/CargoContainers_Client.partialdef
 Vanilla/Assets/Templates/Blocks/Breakable/CargoContainers_ClientComposition.partialdef

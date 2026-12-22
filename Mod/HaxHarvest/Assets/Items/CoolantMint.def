@@ -1,0 +1,22 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.WorldObjects.Items.ItemDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "b8226821-a336-533c-9010-23e0f0d3ae3e",
+    "DisplayName": "HaxHarvest_CoolantMintName",
+    "Description": "HaxHarvest_CoolantMintDescription",
+    "Icon": "{G}25ec3676-691d-52c6-983f-ad683069d073",
+    "MassPerUnit": 0.04,
+    "Flags": "Stackable",
+    "Type": "Component",
+    "DefaultMetaData": null,
+    "IsRareLoot": false,
+    "ShouldAutoEquip": false,
+    "ShowDiscoveryFanfare": false,
+    "ExplosiveRisk": 0
+  }
+}

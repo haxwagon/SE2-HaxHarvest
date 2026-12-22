@@ -1,0 +1,22 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.WorldObjects.Items.ItemDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "802c7aac-60ff-5cd2-b976-d5af17c9cf6d",
+    "DisplayName": "HaxHarvest_BurrowNutName",
+    "Description": "HaxHarvest_BurrowNutDescription",
+    "Icon": "{G}f64020b6-b37a-5741-a1ae-a52f81bc5640",
+    "MassPerUnit": 0.1,
+    "Flags": "Stackable",
+    "Type": "Component",
+    "DefaultMetaData": null,
+    "IsRareLoot": false,
+    "ShouldAutoEquip": false,
+    "ShowDiscoveryFanfare": false,
+    "ExplosiveRisk": 0
+  }
+}

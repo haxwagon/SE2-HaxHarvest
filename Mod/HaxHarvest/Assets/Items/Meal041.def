@@ -1,0 +1,22 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.WorldObjects.Items.ItemDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "8e0a5ada-31e5-5ce8-85ac-28fee9b5fba2",
+    "DisplayName": "HaxHarvest_Meal041Name",
+    "Description": "HaxHarvest_Meal041Description",
+    "Icon": "{G}3f1a7c76-4ed3-5036-8057-95a9573df1ed",
+    "MassPerUnit": 0.5,
+    "Flags": "Stackable",
+    "Type": "Component",
+    "DefaultMetaData": null,
+    "IsRareLoot": false,
+    "ShouldAutoEquip": false,
+    "ShowDiscoveryFanfare": false,
+    "ExplosiveRisk": 0
+  }
+}

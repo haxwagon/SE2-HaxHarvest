@@ -1,0 +1,22 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.WorldObjects.Items.ItemDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "92e99f85-bf76-583f-9e18-3fb520130dba",
+    "DisplayName": "HaxHarvest_PrepCreamName",
+    "Description": "HaxHarvest_PrepCreamDescription",
+    "Icon": "{G}9dc8cda1-dfeb-593d-b125-e3da5f4f4cb3",
+    "MassPerUnit": 0.5,
+    "Flags": "Stackable",
+    "Type": "Component",
+    "DefaultMetaData": null,
+    "IsRareLoot": false,
+    "ShouldAutoEquip": false,
+    "ShowDiscoveryFanfare": false,
+    "ExplosiveRisk": 0
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.WorldObjects.Items.ItemDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "0b6860fd-21dd-542b-a5fa-fcef6be7d7d0",
+    "DisplayName": "HaxHarvest_EnginePepperName",
+    "Description": "HaxHarvest_EnginePepperDescription",
+    "Icon": "{G}aa8ec1e1-5f7f-5743-8b35-18481bfe43c8",
+    "MassPerUnit": 0.125,
+    "Flags": "Stackable",
+    "Type": "Component",
+    "DefaultMetaData": null,
+    "IsRareLoot": false,
+    "ShouldAutoEquip": false,
+    "ShowDiscoveryFanfare": false,
+    "ExplosiveRisk": 0
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.WorldObjects.Items.ItemDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "0640f74c-96bf-56a9-9d4d-3f852a398cef",
+    "DisplayName": "HaxHarvest_HaloAlgaeName",
+    "Description": "HaxHarvest_HaloAlgaeDescription",
+    "Icon": "{G}2acc321c-71ae-5ca7-b1cd-5320bb80f5da",
+    "MassPerUnit": 0.1,
+    "Flags": "Stackable",
+    "Type": "Component",
+    "DefaultMetaData": null,
+    "IsRareLoot": false,
+    "ShouldAutoEquip": false,
+    "ShowDiscoveryFanfare": false,
+    "ExplosiveRisk": 0
+  }
+}

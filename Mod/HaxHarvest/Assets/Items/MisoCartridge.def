@@ -1,0 +1,22 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.WorldObjects.Items.ItemDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "85bcf1e7-8266-50b9-b8e1-9ba684597ca1",
+    "DisplayName": "HaxHarvest_MisoCartridgeName",
+    "Description": "HaxHarvest_MisoCartridgeDescription",
+    "Icon": "{G}e2153e6e-097f-5913-a48e-e48fd34ef4ea",
+    "MassPerUnit": 0.15,
+    "Flags": "Stackable",
+    "Type": "Component",
+    "DefaultMetaData": null,
+    "IsRareLoot": false,
+    "ShouldAutoEquip": false,
+    "ShowDiscoveryFanfare": false,
+    "ExplosiveRisk": 0
+  }
+}

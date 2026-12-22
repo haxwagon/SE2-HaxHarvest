@@ -1,0 +1,22 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.WorldObjects.Items.ItemDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "a9e9fb07-8390-5ff5-9bfe-d62f1ea66b9d",
+    "DisplayName": "HaxHarvest_EclipseSaffronName",
+    "Description": "HaxHarvest_EclipseSaffronDescription",
+    "Icon": "{G}42da15ba-9b46-5fba-bcb4-f8b3f191b77e",
+    "MassPerUnit": 0.025,
+    "Flags": "Stackable",
+    "Type": "Component",
+    "DefaultMetaData": null,
+    "IsRareLoot": false,
+    "ShouldAutoEquip": false,
+    "ShowDiscoveryFanfare": false,
+    "ExplosiveRisk": 0
+  }
+}

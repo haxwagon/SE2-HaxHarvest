@@ -1,0 +1,85 @@
+{
+  "$Bundles": {
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97",
+    "Game2": "4.1.1.97"
+  },
+  "$Type": "VRage:Keen.VRage.ContentPipeline.Definitions.PartialDefinitionDiff",
+  "$Value": {
+    "BaseDefinition": "6cb3447a-768d-4234-be3b-81a24c02ba2d",
+    "PartialDefinitionKind": "Copy",
+    "Manipulator": {
+      "Guid": "5074a343-01b7-57e8-9ac5-dd11d9b75f20",
+      "Components": {
+        "$DeltaEncoded": true,
+        "Keys": [
+          "b7bf405c-71aa-46a1-a5ec-4c690f2ab7e3",
+          "e58b8f69-45da-40d4-82b0-f1a82564a53a",
+          "d358358e-30b3-484a-b8b8-2e5568c7298b",
+          "aab384a0-648b-4794-82e9-9fd84640778b",
+          "890eced6-417c-4097-a79b-a3a2f085713e",
+          "60e7c36a-2b7a-4a26-bf52-3bf6a5278d7e",
+          "031bbd45-f1a2-47fe-aaf3-18bb29545edf",
+          "91e12dcf-837b-4bec-8269-cf48c52a1e1f",
+          "5aa2dde8-f700-4f7b-baee-b930367a3b36"
+        ],
+        "Changed": [
+          {
+            "Kind": "Update",
+            "Index": 2,
+            "Value": {
+              "Definition": "85de5b8b-103f-59a7-bf8f-487b8cde5d57"
+            }
+          },
+          {
+            "Kind": "Update",
+            "Index": 4,
+            "Value": {
+              "Definition": "b40836c5-47bd-5d19-ab35-bdda19ed4594"
+            }
+          },
+          {
+            "Kind": "Update",
+            "Index": 7,
+            "Value": {
+              "Definition": "80877fd1-20b3-56ec-b562-b05f4177faab"
+            }
+          },
+          {
+            "Kind": "Insert",
+            "Index": 8,
+            "Value": {
+              "Definition": "730c60de-2492-5790-bddf-ff10d3394736",
+              "Type": "Game2:Keen.Game2.Simulation.WorldObjects.Items.InventoryComponent"
+            }
+          }
+        ],
+        "Removed": [
+          "bc5652a0-1296-4040-adc3-a2b9c35d5afc"
+        ]
+      },
+      "TagSlots": {
+        "$DeltaEncoded": true,
+        "RemovedKeys": [
+          "IBlockPhysicsColliderProvider",
+          "PhysicsColliderProvider",
+          "IMountPointModifier",
+          "IIntegrityModifier",
+          "BreakableBlockComponent"
+        ],
+        "ModifiedKeys": [
+          {
+            "$Key": "InventoryInput",
+            "$Value": "890eced6-417c-4097-a79b-a3a2f085713e"
+          },
+          {
+            "$Key": "InventoryOutput",
+            "$Value": "5aa2dde8-f700-4f7b-baee-b930367a3b36"
+          }
+        ]
+      }
+    },
+    "DefinitionType": "VRage:Keen.VRage.DCS.Definitions.EntityCompositeDefinition",
+    "PriorityOverride": false
+  }
+}

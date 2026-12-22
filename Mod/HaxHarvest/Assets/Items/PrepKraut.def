@@ -1,0 +1,22 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.WorldObjects.Items.ItemDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "d26bcd0b-dd15-546c-a24e-1d7524df1b3f",
+    "DisplayName": "HaxHarvest_PrepKrautName",
+    "Description": "HaxHarvest_PrepKrautDescription",
+    "Icon": "{G}a1138fe7-a025-54f9-b933-7a60ff7e9f68",
+    "MassPerUnit": 0.225,
+    "Flags": "Stackable",
+    "Type": "Component",
+    "DefaultMetaData": null,
+    "IsRareLoot": false,
+    "ShouldAutoEquip": false,
+    "ShowDiscoveryFanfare": false,
+    "ExplosiveRisk": 0
+  }
+}

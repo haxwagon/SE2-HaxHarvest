@@ -1,0 +1,22 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.WorldObjects.Items.ItemDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "8cae49c6-daa3-5437-89f6-c78a551ad9e8",
+    "DisplayName": "HaxHarvest_ChiveCartridgeName",
+    "Description": "HaxHarvest_ChiveCartridgeDescription",
+    "Icon": "{G}a0d3f4c6-e0bd-55e0-9331-ae9edb7f21f5",
+    "MassPerUnit": 0.15,
+    "Flags": "Stackable",
+    "Type": "Component",
+    "DefaultMetaData": null,
+    "IsRareLoot": false,
+    "ShouldAutoEquip": false,
+    "ShowDiscoveryFanfare": false,
+    "ExplosiveRisk": 0
+  }
+}

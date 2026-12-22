@@ -53,6 +53,28 @@ if (compat?.GetMethod("RunOffline") is not MethodInfo run)
 }
 try
 {
+    // This separate process never calls a scene, opens an app, or writes to
+    // the installation. Let Harmony generate its real wrappers, then exit.
+    if (args.Contains("--patch-check"))
+    {
+        var feature = asm.GetType("SE2Core.Feature", true)!;
+        var install = feature.GetMethod("InstallAll")!;
+        object harmony = Activator.CreateInstance(install.GetParameters()[0].ParameterType, "haxharvest.offlinecheck")!;
+        install.Invoke(null, new[] { harmony });
+        int total = 0, failures = 0;
+        foreach (object item in (System.Collections.IEnumerable)feature.GetProperty("All")!.GetValue(null)!)
+        {
+            bool ok = (bool)feature.GetProperty("On")!.GetValue(item)!;
+            if (!ok) failures++;
+            total++;
+            Console.WriteLine($"{(ok ? "PATCH" : "OFF")}|{feature.GetProperty("Name")!.GetValue(item)} {feature.GetProperty("OffReason")!.GetValue(item)}");
+        }
+        // Trigger generated registry construction even if no live session exists.
+        var shelf=asm.GetType("HaxHarvest.Game.FarmServer",true)!.GetField("Shelf",BindingFlags.NonPublic|BindingFlags.Static)!;
+        var items=(System.Collections.IDictionary)shelf.GetValue(null)!;
+        Console.WriteLine($"SHELF|{items.Count} unique entries");
+        return total==0 || failures!=0 || items.Count!=303 ? 5 : 0;
+    }
     Console.Write((string)run.Invoke(null, null)!);
     return 0;
 }

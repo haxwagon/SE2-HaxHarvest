@@ -137,6 +137,7 @@ internal sealed partial class FarmServer
             meals.Add(item);
         }
         var result=new Items(ice,meals.ToArray(),new(),new());
+        for(int i=0;i<meals.Count;i++)if(!Dish.Book[i].Meal)result.Produce.Add(Dish.Book[i].Product,meals[i]);
         foreach(var c in Crops.All){
             if(!defs.TryGetDefinition<ItemDefinition>(c.Seed,out var seed)||
                !defs.TryGetDefinition<ItemDefinition>(c.Produce,out var produce))return null;
@@ -151,6 +152,7 @@ internal sealed partial class FarmServer
         Span<Species> inputs=stackalloc Species[feeds.Length];
         inputs.Clear();
         int mixed=0;
+        var lines=new Lineage[feeds.Length];
         foreach(var inv in block.Entity.Components.OfType<InventoryComponent>()){
             int index=Array.IndexOf(feeds,inv.Definition.Guid);
             if(index<0||inv.Items.Length==0)continue;
@@ -159,11 +161,13 @@ internal sealed partial class FarmServer
             if(inv.Items.Length!=1){mixed|=1<<index;continue;}
             var stack=inv.Items[0];
             if(stack.Amount<1)continue;
-            foreach(var crop in Crops.All)
-                if(stack.Definition.Guid==crop.Seed){inputs[index]=crop.Id;break;}
+            if(Crops.BySeed.TryGetValue(stack.Definition.Guid,out var seed)){
+                inputs[index]=seed;
+                lines[index]=Lots(inv,stack.Definition).FirstOrDefault()?.Seed??default;
+            }
         }
         var attended=tending!=null&&bed.Slots.Contains(tending);
-        bed.Allocate(inputs);
+        bed.Allocate(inputs,lines);
         if(attended&&(!bed.Slots.Contains(tending!)||!tending!.Supplied)){
             tending=null;
             notice="Tending stopped. Check the seed feed.";
@@ -173,8 +177,9 @@ internal sealed partial class FarmServer
             if((mixed&(1<<i))!=0&&!bed.Waiting(i))
                 bed.Slots[i].Status=$"Feed {i+1} has several stacks. Move each variety to its own feed.";
     }
-    static void Publish(Channel link,CubeBlockComponent b,Planting bed)=>
-        Indicator.Publish(link,b,new(bed.Slots.Select(s=>(s.Current,s.Growth.Stage)).ToArray()));
+    static void Publish(Channel link,CubeBlockComponent b,Planting bed,bool powered=true)=>
+        Indicator.Publish(link,b,new(bed.Slots.Select(s=>(s.Current,s.Growth.Stage)).ToArray(),
+            Signal:powered?LampSignal.Grower(bed):default));
     readonly Dictionary<CubeBlockComponent,Planting> beds=new();
     readonly Appetite hunger=new();
     Items? items;
@@ -202,10 +207,23 @@ internal sealed partial class FarmServer
 
     Planting? Register(CubeBlockComponent b){
         if(Content.IsPump(b.Definition.Guid)&&processors.Add(b))pendingGauges.Enqueue(b);
+        if(Content.Stations.TryGetValue(b.Definition.Guid,out var station)&&!kitchens.ContainsKey(b)){
+            var state=FarmProfiles.State(b.Entity);
+            if(station==Station.Genetics){
+                var lab=new Laboratory(Content.Compact.Contains(b.Definition.Guid));
+                lab.Restore(state.Lab,known);
+                labs.Add(b,lab);
+            }
+            var job=new Kitchen();
+            if(state.Work is {} work)job.Restore(work,station);
+            kitchens.Add(b,job);
+            stationQueue.Enqueue(b);
+            if(station==Station.Locker)cooling[b]=Math.Clamp(state.Cold,0,Kitchen.Backup(Content.Compact.Contains(b.Definition.Guid)));
+        }
         if(!Content.IsGrower(b.Definition.Guid))return null;
         if(!beds.TryGetValue(b,out var bed)){
             if(beds.Count>=128)return null;
-            bed=FarmProfiles.Read(b.Entity,Content.SiteOf(b.Definition.Guid));
+            bed=FarmProfiles.Read(b.Entity,Content.SiteOf(b.Definition.Guid),Content.Bins[b.Definition.Guid].Feeds.Length);
             beds.Add(b,bed);
         }
         return bed;
@@ -217,6 +235,7 @@ internal sealed partial class FarmServer
         if(server.TryGet<ILoadingPhase>()?.SyncLoading==true||time.DeltaTime!=UpdateTime.TIME_PER_FRAME||
            time.FrameTime.Ticks==previous)return;
         previous=time.FrameTime.Ticks;
+        Movement(server);
         for(int i=0;i<12&&FarmProfiles.Take(server.Scene) is {} entity;i++)
             if(server.Scene.IsEntityAlive(entity.DEntity)&&entity.TryGet<CubeBlockComponent>() is {} b&&Valid(server,b))
                 Register(b);
@@ -228,19 +247,28 @@ internal sealed partial class FarmServer
         bool second=++ticks>=60;
         if(second)ticks=0;
         var ticket=panel==null?null:Interlocked.Exchange(ref panel.Pending,null);
-        if(!second&&ticket==null&&!changed&&!(tending!=null&&ticks%6==0))return;
-        if(panel==null&&beds.Count==0&&processors.Count==0&&items==null)return;
+        var suit=Volatile.Read(ref link.Suit);
+        if(suit!=null&&now-Interlocked.Read(ref suit.Seen)>700)suit=null;
+        var suitRequest=suit==null?null:Interlocked.Exchange(ref suit.Pending,null);
+        if(ticks==30&&beds.Count>0&&Solo(server))SampleEnvironment(server,simulationSeconds*2+1);
+        if(!second&&pendingStations==0&&ticket==null&&suitRequest==null&&!changed&&!(tending!=null&&ticks%6==0))return;
+        link.LocalOnly=Solo(server);
+        if(!link.LocalOnly){if(panel!=null)panel.Snapshot=new("Single-player only.");Player=null;return;}
         if((items??=ContentItems()) is not {} d){
             if(panel!=null)panel.Snapshot=new("Enable the latest HaxHarvest content mod.");
             return;
         }
         if(second){
             simulationSeconds++;
-            hunger.Second();
-            RunKitchens(server,d,panel);
-            if(beds.Count>0)Irrigate(link,d);
+            UpdatePlayer(server);
+            SaveCook(server);
+            link.Sensors.Publish(link);
+            if(beds.Count>0){SampleEnvironment(server,simulationSeconds*2);Irrigate(link,d);}
             RefreshGauges(link,d);
         }
+        RunKitchens(link,d,panel,second);
+        if(!second&&ticket==null&&suitRequest==null&&!changed&&!(tending!=null&&ticks%6==0))return;
+        if(suit!=null&&(second||suitRequest!=null))ShowSuit(link,suit,suitRequest,d,now);
         if(panel==null)return;
         var ids=server.SessionComponents.Components.OfType<SinglePlayerSecureEntityIdsSessionComponent>().SingleOrDefault();
         if(ids?.TryGetEntity(panel.Id,null)?.TryGet<CubeBlockComponent>() is not {} block){
@@ -253,10 +281,14 @@ internal sealed partial class FarmServer
             }
             panel.Snapshot=new(fault);revision++;return;
         }
-        if(block.Definition.Guid==Content.KitchenId){
+        Register(block);
+        if(Content.Stations.ContainsKey(block.Definition.Guid)){
+            if(Player==null&&!FindPlayer(server)){panel.Snapshot=new("Waiting for local engineer.");return;}
             var current=ticket!=null&&ticket.Revision==revision&&now-ticket.At is >=0 and <=750&&
                 panel==Volatile.Read(ref link.Active)&&!link.Closed?ticket:null;
-            ShowKitchen(block,bag,panel,current,d);
+            if(labs.TryGetValue(block,out var lab))ShowLaboratory(block,bag,lab,panel,current,d);
+            else ShowKitchen(block,bag,panel,current,d);
+            if(current!=null)SaveCook(server);
             return;
         }
         var bed=Register(block);
@@ -264,8 +296,9 @@ internal sealed partial class FarmServer
         var output=bed==null?bag:block.Entity.Components.OfType<InventoryComponent>().First(i=>i.Definition.Guid==Content.Bins[block.Definition.Guid].Harvest);
         if(bed!=null){
             HarvestBins.Sync(output,bed,d.Produce);
+            bed.Picked=(i,s)=>Picked(block,output,i,s,d);
             Allocate(bed,block);
-            if(changed)Publish(link,block,bed);
+            if(changed){Publish(link,block,bed);FarmProfiles.Write(block.Entity,bed);}
         }
         if(ticket!=null&&ticket.Revision==revision&&now-ticket.At is >=0 and <=750&&
            panel==Volatile.Read(ref link.Active)&&!link.Closed){
@@ -286,19 +319,21 @@ internal sealed partial class FarmServer
            !link.Closed&&bed.Slots.Contains(target)&&target.Supplied){
             target.Care.Advance(hunger);
             notice=$"Tending {target.Care.Percent}% · keep this block selected.";
+            FarmProfiles.Write(block.Entity,bed);
             if(target.Care.Complete){tending=null;notice="Tended · one extra at harvest.";revision++;}
         }
         var rows=bed.Slots.Select(s=>{
             var id=s.Current;
             string name=id==Species.Empty?"Empty":Crops.ById[id].Name;
             string growth=s.Growth.Planted?$"   {s.Growth.Paid*100/s.Growth.Cycle}%":"";
-            return new SlotRow($"{name}{growth}\n{s.Status}"+(s.Care.Complete?"   +1":""),
+            return new SlotRow($"{name}{growth}"+(id==Species.Empty?"":$"   ·   {s.Line.Name}   ·   grade {s.Grade}")+$"\n{s.Status}"+(s.Care.Complete?"   +1":""),
                 s.CanHarvest&&!s.Dead&&s!=tending,s.Supplied&&!s.Dead&&!s.Care.Complete&&tending==null);
         }).ToArray();
-        string info="Harvest   ·   "+string.Join("   ",Crops.All.Where(c=>c.Fits(bed.Site)).Select(c=>$"{c.Id} {Count(output,d.Produce[c.Id]):0}"))+"\n";
+        string info=hunger.Summary+"\n"+(bed.Site==Site.Culture?"":bed.Weight.Status+"\n");
+        var held=Crops.All.Where(c=>c.Fits(bed.Site)&&Count(output,d.Produce[c.Id])>0).Select(c=>$"{c.Name} {Count(output,d.Produce[c.Id]):0}").ToArray();
+        if(held.Length!=0)info+="Harvest · "+string.Join("   ",held)+"\n";
         decimal waste=Count(output,d.Produce[Species.DeadMatter]);
         if(waste>0)info+=$"Dead plant matter   {waste:0} · empty Harvest to replant\n";
-        if(hunger.Buff>0)info+=$"{hunger.Active} {hunger.Buff/60}:{hunger.Buff%60:00}\n";
         panel.Snapshot=new(info+notice,revision,bed.Site,rows,true);
     }
     string Act(CommandTicket req,Planting? bed,InventoryComponent output,Items d){
@@ -329,7 +364,7 @@ internal sealed partial class FarmServer
 
     // A short ray per row is enough for construction shadows. The local
     // gravity normal also prevents inverted beds and below-horizon growth.
-    static string? BedLight(Session server,MatrixD pose,int row){
+    static string? BedLight(Session server,MatrixD pose,double row){
         var sun=server.SessionComponents.Components.OfType<SunSessionComponent>().FirstOrDefault();
         var space=server.SessionComponents.Components.OfType<IPhysics>().FirstOrDefault();
         if(sun==null||space==null)return "Waiting for sunlight data";
@@ -347,18 +382,20 @@ internal sealed partial class FarmServer
         var groups=new Dictionary<InventoryComponent,Group>();
         var server=link.Server;
         var work=beds.ToArray();
-        var refreshed=new List<(CubeBlockComponent Block,Planting Bed,InventoryComponent Output)>();
+        var refreshed=new List<(CubeBlockComponent Block,Planting Bed,InventoryComponent Output,bool Powered)>();
         var budget=Stopwatch.StartNew();
         for(int n=0;n<work.Length;n++){
             if(n>0&&budget.ElapsedMilliseconds>=5)break;
             cursor%=work.Length;
             var (block,bed)=work[cursor++];
-            if(!Valid(server,block)){beds.Remove(block);continue;}
+            if(!Valid(server,block)){beds.Remove(block);lastPositions.Remove(block);continue;}
             int elapsed=bed.Sample(simulationSeconds);
             var fault=Check(server,block,out var bag);
+            foreach(var slot in bed.Slots)slot.Flowing=false;
             bool outage=fault is PowerOut or ConveyorOut;
             if(fault!=null&&!outage){
                 foreach(var slot in bed.Slots){slot.Growth.Blocked();slot.Status=fault;}
+                Publish(link,block,bed,false);
                 continue;
             }
             var output=block.Entity.Components.OfType<InventoryComponent>().FirstOrDefault(i=>i.Definition.Guid==Content.Bins[block.Definition.Guid].Harvest);
@@ -366,27 +403,14 @@ internal sealed partial class FarmServer
             HarvestBins.Sync(output,bed,d.Produce);
             if(outage){
                 foreach(var slot in bed.Slots)slot.Outage(fault==PowerOut?"No power":"No water",elapsed);
-                refreshed.Add((block,bed,output));
+                refreshed.Add((block,bed,output,fault!=PowerOut));
                 continue;
             }
             Allocate(bed,block);
-            if(bed.Slots.All(s=>s.Current==Species.Empty)){Publish(link,block,bed);continue;}
+            if(bed.Slots.All(s=>s.Current==Species.Empty)){FarmProfiles.Write(block.Entity,bed);Publish(link,block,bed);continue;}
             var pose=(MatrixD)block.Data.GetWorldTransform();
-            bool known=block.Grid.Data.TryGet<GravityEffectData>(out var effect);
-            Vector3D acceleration=known?(Vector3D)effect.GravitySum:default;
-            // Space has no GravityEffectData. Static planetary grids can also
-            // lack the body component, so sample the planet at the grower.
-            if(!known&&server.SessionComponents.Components.OfType<PlanetTrackerSessionComponent>().FirstOrDefault() is {} tracker){
-                foreach(var world in tracker.Planets){
-                    if(world.Lifetime.IsInvalidOrExpired)continue;
-                    if(world.Component.Entity.TryGet<GravityGeneratorComponent>() is {GravityShape:GravityShapeType.Spherical} field&&
-                       (world.Transform.Position-pose.Translation).Length()<=field.AffectDistance)
-                        acceleration+=(Vector3D)field.GetGravityAtPoint(pose.Translation).GravitySum;
-                }
-                known=true;
-            }
-            double gravity=acceleration.Length()/9.81;
-            double down=-Vector3D.Dot(pose.Up,acceleration)/9.81;
+            var weight=bed.Weight;
+            double gravity=bed.Site==Site.Culture?0:weight.RateGravity;
             Group? group=null;
             for(int index=0;index<bed.Slots.Length;index++){
                 var slot=bed.Slots[index];
@@ -400,19 +424,21 @@ internal sealed partial class FarmServer
                     slot.Recover();
                     if(slot.Growth.Ripe)continue;
                     if(!slot.Supplied){slot.Growth.Blocked();continue;}
-                    if(!known){Pause("Waiting for gravity reading");continue;}
-                    if(!(down>=.3)){Pause("Needs ≥0.30 g into soil");continue;}
-                    if(BedLight(server,pose,index) is {} issue){Pause(issue);continue;}
-                    gravity=down;
+                    if(!weight.Settled){Pause(weight.Status);continue;}
+                    if(!weight.BedOk){Pause("Needs ≥0.30 g into soil and ≤30° tilt");continue;}
+                    if(BedLight(server,pose,bed.Slots.Length==1?1.5:index) is {} issue){Pause(issue);continue;}
                 }
                 var spec=Crops.ById[slot.Current];
-                int seconds=spec.Seconds(bed.Site,gravity);
+                if(bed.Site!=Site.Culture&&!weight.Ready){Pause("Measuring gravity");continue;}
+                if(spec.Orbit&&!weight.OrbitOk){Pause("Needs 0.10 g or less");continue;}
+                slot.Evaluate(gravity);
+                int seconds=slot.Period(spec,gravity);
                 double left=(1-slot.Growth.Paid/(double)slot.Growth.Cycle)*seconds;
                 slot.Status=left<=60?$"Growing · {Math.Ceiling(left)} s left":$"Growing · {Math.Ceiling(left/60)} min left";
                 decimal need=slot.Growth.Rate(seconds);
                 group.Requests.Add((slot,need,elapsed));
             }
-            refreshed.Add((block,bed,output));
+            refreshed.Add((block,bed,output,fault!=PowerOut));
         }
         foreach(var group in groups.Values.Distinct()){
             var pumps=group.Sources.Where(p=>Count(p,d.Ice)>=.001m).ToList();
@@ -431,10 +457,11 @@ internal sealed partial class FarmServer
             foreach(var (slot,_,elapsed) in group.Requests){
                 if(ratio==0){slot.Outage("Load ice in processor",elapsed);continue;}
                 slot.Recover();
+                slot.Flowing=true;
                 if(ratio<1)slot.Status="Limited water flow";
             }
         }
-        foreach(var (block,bed,output) in refreshed){
+        foreach(var (block,bed,output,powered) in refreshed){
             if(bed.Slots.Any(s=>s.CanHarvest)){
                 if(tending is {Dead:true}&&bed.Slots.Contains(tending)){
                     tending=null;revision++;notice="Crop finished.";
@@ -444,7 +471,8 @@ internal sealed partial class FarmServer
                 if(bed.DeliverWaste((id,n)=>HarvestBins.Append(output,d.Produce[id],n)))
                     FarmProfiles.Write(block.Entity,bed);
             }
-            Publish(link,block,bed);
+            FarmProfiles.Write(block.Entity,bed);
+            Publish(link,block,bed,powered);
         }
     }
 }

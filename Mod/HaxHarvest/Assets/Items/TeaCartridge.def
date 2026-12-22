@@ -1,0 +1,22 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.WorldObjects.Items.ItemDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "e73e1ef5-c589-5c80-bec5-2dca9f4879e3",
+    "DisplayName": "HaxHarvest_TeaCartridgeName",
+    "Description": "HaxHarvest_TeaCartridgeDescription",
+    "Icon": "{G}5d849d3f-53c8-5276-9e5f-cad88331ec0e",
+    "MassPerUnit": 0.15,
+    "Flags": "Stackable",
+    "Type": "Component",
+    "DefaultMetaData": null,
+    "IsRareLoot": false,
+    "ShouldAutoEquip": false,
+    "ShowDiscoveryFanfare": false,
+    "ExplosiveRisk": 0
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.WorldObjects.Items.ItemDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "f06cd2fa-48a6-5993-89ed-6fae1a2d04bb",
+    "DisplayName": "HaxHarvest_SpirulinaCartridgeName",
+    "Description": "HaxHarvest_SpirulinaCartridgeDescription",
+    "Icon": "{G}3cbb54a7-5db9-5fcc-afcb-c7bfd08a5f54",
+    "MassPerUnit": 0.15,
+    "Flags": "Stackable",
+    "Type": "Component",
+    "DefaultMetaData": null,
+    "IsRareLoot": false,
+    "ShouldAutoEquip": false,
+    "ShowDiscoveryFanfare": false,
+    "ExplosiveRisk": 0
+  }
+}

@@ -45,7 +45,9 @@ def linear(hex):
 def crop_object(crop,stage,lod):
     v,f,c=crops.make(crop,stage,lod)
     mesh=bpy.data.meshes.new('Fracture_01')
-    mesh.from_pydata(v,[],f)
+    # Generate the tangent basis in millimetres so polygon area thresholds
+    # cannot flatten sub-millimetre petal edges during normal calculation.
+    mesh.from_pydata([(x*1000,y*1000,z*1000) for x,y,z in v],[],f)
     mesh.update()
     assert not mesh.validate()
     used=sorted(set(c))
@@ -57,10 +59,25 @@ def crop_object(crop,stage,lod):
         axis=max(range(3),key=lambda j:abs(face.normal[j]))
         for j in face.loop_indices:
             q=mesh.vertices[mesh.loops[j].vertex_index].co
-            uv.data[j].uv=(q[(axis+1)%3]+.5,q[(axis+2)%3]+.5)
+            uv.data[j].uv=(q[(axis+1)%3]/1000+.5,q[(axis+2)%3]/1000+.5)
     mesh.calc_tangents()
-    assert all(loop.tangent.length>.99 for loop in mesh.loops)
+    # On tightly folded tips an interpolated smooth normal may run exactly
+    # along the UV axis. Isolate these triangles with a local planar chart.
+    for iteration in range(8):
+        bad={loop.index//3 for loop in mesh.loops if loop.tangent.length<.99}
+        if not bad:break
+        mesh.free_tangents()
+        for j in bad:
+            face=mesh.polygons[j]
+            face.use_smooth=False
+            for idx,coord in zip(face.loop_indices,((0,0),(1,0),(0,1))):
+                uv.data[idx].uv=coord
+        mesh.update()
+        mesh.calc_tangents()
+    assert all(loop.tangent.length>.99 for loop in mesh.loops),(crop,stage,lod,min(loop.tangent.length for loop in mesh.loops))
     mesh.free_tangents()
+    for point in mesh.vertices: point.co*=.001
+    mesh.update()
     ob=bpy.data.objects.new('Fracture_01',mesh)
     bpy.context.scene.collection.objects.link(ob)
     return ob
@@ -143,7 +160,7 @@ def render(crop):
         ob=bpy.data.objects.new("Softbox",light)
         sc.collection.objects.link(ob);ob.location=xyz
         ob.rotation_euler=(target-ob.location).to_track_quat('-Z','Y').to_euler()
-    scale={'lettuce':1.,'tomato':.57,'wheat':.49}[crop]
+    scale=min(1.,.443/max(v[2] for v in crops.make(crop,4,0)[0]))
     at=[-1.,-.56,-.1,.395,.97]
     stems=[]
     for i,x in enumerate(at):
@@ -168,5 +185,80 @@ def render(crop):
         sc.render.filepath=str(ROOT/(crop+'-close.png'))
         bpy.ops.render.render(write_still=True)
 
-for item in sys.argv[sys.argv.index('--')+1:]:
+def atlas():
+    """Orthographic studio contact sheet built directly from the 3D library."""
+    import flora
+    global palette, cam
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    sc=bpy.context.scene
+    sc.world=bpy.data.worlds.new('Studio')
+    sc.world.color=(.17,.19,.23)
+    cam=bpy.data.objects.new('Camera',bpy.data.cameras.new('Camera'))
+    sc.collection.objects.link(cam)
+    sc.camera=cam
+    cam.location=Vector((0,-15,6))
+    cam.rotation_euler=(-cam.location).to_track_quat('-Z','Y').to_euler()
+    cam.data.type='ORTHO'
+    cam.data.ortho_scale=8.26
+    view=cam.rotation_euler.to_matrix()
+    def at(x,y,z=0):
+        return view@Vector((x,y,z))
+    palette={name:material(name,linear(hexc),rough=.47,organic=True) for name,hexc in crops.COLORS.items()}
+    def ink(name,hexcode):
+        mat=bpy.data.materials.new(name)
+        mat.use_nodes=True
+        nodes=mat.node_tree.nodes
+        emit=nodes.new('ShaderNodeEmission')
+        emit.inputs[0].default_value=(*linear(hexcode),1)
+        mat.node_tree.links.new(emit.outputs[0],nodes.get('Material Output').inputs[0])
+        return mat
+    def panel(x,y,w,h,mat,z=-1):
+        bpy.ops.mesh.primitive_plane_add(size=1,location=at(x,y,z))
+        ob=bpy.context.object
+        ob.rotation_euler=cam.rotation_euler
+        ob.scale=(w,h,1)
+        ob.data.materials.append(mat)
+        ob.visible_shadow=False
+        ob.visible_diffuse=False
+    paper=ink('Frame','081919')
+    slate=ink('Tile','142D30')
+    white=ink('White','F3F7EE')
+    grey=ink('Grey','B0CCCF')
+    tints={s:ink(s,c) for s,c in [('Bed','EFBC73'),('Hybrid','B2E07C'),('Flow','55D4DB'),('Orbit','9BAAFA'),('Dark','E6B7EA')]}
+    panel(0,0,9,9,paper,-1.2)
+    label('HAXHARVEST    /    CROP LIBRARY',at(0,3.83,.3),.158,white)
+    label('56 species      /      harvest stage      /      individual scale',at(0,3.666,.3),.083,grey)
+    for i,medium in enumerate(tints):
+        label({'Bed':'Garden bed','Hybrid':'Hybrid','Flow':'Hydroponics','Orbit':'Low gravity','Dark':'Culture cabinet'}[medium],
+              at((i-2)*1.36,3.48,.3),.092,tints[medium])
+    keys=sorted(flora.MEDIA,key=lambda k:list(tints).index(flora.MEDIA[k]))
+    for i,key in enumerate(keys):
+        x,y=(i%8-3.5)*1.008,2.874-i//8*1.032
+        panel(x,y,.986,1.004,slate)
+        panel(x,y-.491,.986,.014,tints[flora.MEDIA[key]])
+        plant=crop_object(key,4,1)
+        pts=[view.transposed()@v.co for v in plant.data.vertices]
+        lo=Vector(tuple(min(p[a] for p in pts) for a in range(3)))
+        hi=Vector(tuple(max(p[a] for p in pts) for a in range(3)))
+        size=min(.82/(hi.x-lo.x),.732/(hi.y-lo.y))
+        plant.scale=(size,)*3
+        plant.location=at(x-size*(hi.x+lo.x)*.5,y-.297-size*lo.y)
+        label(flora.NAMES[key],at(x,y-.397,.65),.076,white)
+    for xyz,en,color in [((-3.5,-6,7),1080,(1,.96,.80)),((4,-4,3),680,(.8,.94,1)),((0,3,4),1220,(.7,1,.93))]:
+        light=bpy.data.lights.new('Softbox','AREA')
+        light.energy=en;light.shape='DISK';light.size=6;light.color=color
+        ob=bpy.data.objects.new('Softbox',light);ob.location=xyz
+        sc.collection.objects.link(ob)
+        ob.rotation_euler=(-Vector(xyz)).to_track_quat('-Z','Y').to_euler()
+    sc.render.engine='CYCLES'
+    sc.cycles.samples=8;sc.cycles.use_denoising=True;sc.cycles.max_bounces=3
+    sc.render.resolution_percentage=100
+    sc.render.resolution_x=2720;sc.render.resolution_y=2720
+    sc.render.image_settings.file_format='PNG'
+    sc.render.filepath=str(ROOT/'crop-atlas.png')
+    bpy.ops.render.render(write_still=True)
+
+args=sys.argv[sys.argv.index('--')+1:]
+if '--atlas' in args:atlas()
+for item in args:
     if not item.startswith('--'):render(item)

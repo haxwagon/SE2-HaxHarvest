@@ -1,0 +1,22 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.WorldObjects.Items.ItemDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "d7c69f41-c8d3-5034-8a23-0392c4325047",
+    "DisplayName": "HaxHarvest_PearlGarlicName",
+    "Description": "HaxHarvest_PearlGarlicDescription",
+    "Icon": "{G}f766cb07-10e7-5a35-bb0d-c68c50e483b6",
+    "MassPerUnit": 0.12,
+    "Flags": "Stackable",
+    "Type": "Component",
+    "DefaultMetaData": null,
+    "IsRareLoot": false,
+    "ShouldAutoEquip": false,
+    "ShowDiscoveryFanfare": false,
+    "ExplosiveRisk": 0
+  }
+}

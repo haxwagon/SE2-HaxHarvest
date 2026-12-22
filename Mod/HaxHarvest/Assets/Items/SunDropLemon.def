@@ -1,0 +1,22 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.WorldObjects.Items.ItemDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "d078cc69-1ab4-5a32-9afd-a5a5225a5e9d",
+    "DisplayName": "HaxHarvest_SunDropLemonName",
+    "Description": "HaxHarvest_SunDropLemonDescription",
+    "Icon": "{G}cd011d45-d6b9-59ba-8e7c-28bd79b9a236",
+    "MassPerUnit": 0.125,
+    "Flags": "Stackable",
+    "Type": "Component",
+    "DefaultMetaData": null,
+    "IsRareLoot": false,
+    "ShouldAutoEquip": false,
+    "ShowDiscoveryFanfare": false,
+    "ExplosiveRisk": 0
+  }
+}

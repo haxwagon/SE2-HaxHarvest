@@ -1,43 +1,51 @@
-# Crop geometry
+# HaxHarvest crop models
 
-Every plant grows in block-local metres along +Z. Place the origin at the centre of the seed sleeve on the planting surface. The tray in each review render is a display stand. The exported plant contains the small coir plug, the crop and its seed or fruit.
+[Open the 56-species harvest sheet](crop-atlas.png). Each specimen is scaled individually to show its shape. The original studies below also show the five growth stages.
 
-| Crop | Growth studies | Detail | Intended clearance |
+| Plant | Stages | Close-up |
+|---|---|---|
+| Drift lettuce | [Seed to harvest](lettuce.png) | [Mature head](lettuce-close.png) |
+| Orbit tomato | [Seed to harvest](tomato.png) | [Mature vine](tomato-close.png) |
+| Sun wheat | [Seed to harvest](wheat.png) | [Mature grain](wheat-close.png) |
+
+## Planting space
+
+The pod and rack each support 38 crops, including 12 that need low gravity. Garden beds support 29 crops. Fifteen varieties grow in both hydroponics and garden beds. The culture cabinet has two shelves for the four dark cultures.
+
+| Planter | Width × height × depth in metres | Deck above floor | Number of plots |
 |---|---|---|---|
-| Drift lettuce | [Stages](lettuce.png) | [Mature](lettuce-close.png) | Ø 550 mm × 460 mm |
-| Orbit tomato | [Stages](tomato.png) | [Mature](tomato-close.png) | Ø 550 mm × 1 m |
-| Sun wheat | [Stages](wheat.png) | [Mature](wheat-close.png) | Ø 550 mm × 1 m |
+| Hydroponic pod | 0.5 × 1.5 × 0.5 | 600 mm | 1 |
+| Hydroponic rack | 2.5 × 1.5 × 0.5 | 600 mm | 4 |
+| Garden bed | 2.5 × 0.5 × 0.5 | 470 mm | 4 |
+| Culture cabinet | 1.5 × 2 × 1 | 750 and 1,400 mm | 4 |
 
-The study sheets scale each species independently. The pod and rack share the same planting height and hydroponic crops.
+[PlantLayout](runtime/PlantLayout.cs) converts the root from the authoring frame (+Z up) into the block frame (+Y up). The centre of each block is 125 mm from its origin on each axis. The hydroponic rack has 567.5 mm spacing. Garden spots have 560 mm spacing. Culture plots sit 250 mm toward the front from the block centre and 330 mm to either side. Feeds 1 and 2 supply the lower shelf.
+
+The pod keeps each plant at full height and uses 78% of its width and depth. The rack and bed keep the full width and use 78% depth. Garden plants alternate by half a turn. Wheat gets four clumps per plot, each at 50% width and depth and 95% height. Cultures use their original dimensions.
 
 ## Rebuild
 
-Run from this directory with Python 3, Blender 5 and .NET 10.
+From this directory, use Python 3, Blender 5 and .NET 10.
 
 ```powershell
 python bake.py
 dotnet run --project checks/Botany.Checks.csproj
-blender --background --factory-startup --python-exit-code 1 --python render.py -- lettuce tomato wheat --export --close
+blender --background --factory-startup --python-exit-code 1 --python render.py -- --atlas
+blender --background --factory-startup --python-exit-code 1 --python render.py -- barley oyster --export --close
 ```
 
-The Python generator validates four levels of detail at five growth stages for each crop. [report.json](report.json) records bounds and mesh sizes. Blender validates the mesh, planar UV projections and tangents before writing 60 FBX files to the ignored `bin/` folder. Add `--no-render` for export-only builds. FBXs use the same axis, unit and tangent conventions as HaxInventory. The material names identify the botanical palette. The live renderer uses the game's FabricColorable material, tinted separately for each of eight botanical colours.
+The last command accepts any space-separated plant IDs from [catalog.js](../catalog.js). Add `--no-render` for exports alone. Each export writes 20 FBX files per species to the ignored `bin/` folder. Blender prepares smooth shading, planar UVs and tangents for each mesh. The tray in each stage study is a display stand.
 
-## Runtime contract
+## Runtime rendering
 
-The generated [PlantMesh](runtime/PlantMesh.cs) contains 30 meshes. Use `PlantMesh.Get(stage, far, kind)` with stages 0 through 4 and a `PlantKind`. Near uses LOD 1 for lettuce and LOD 2 for tomato and wheat. Far uses LOD 3. Each colour byte belongs to one triangle. Treat all returned arrays as read-only. Each plant uses local metres with unsigned height and signed horizontal coordinates.
+[crops.py](crops.py) and [flora.py](flora.py) define the leaf, flower, grain, fruit, mushroom and stem geometry. [bake.py](bake.py) produces the C# data and [geometry report](report.json) for all 56 crops at five stages and four levels of detail. Use `--pack-only` to regenerate C# alone or `--validate-only` to check source geometry.
 
-[PlantLayout](runtime/PlantLayout.cs) places the plants in the block frame. The up axis in this frame is +Y. All three growers are 500 mm deep. The block centre lies 125 mm from the origin on each axis. Positions below are in metres, with i from 0 to 3.
+The renderer reads [PlantMesh](runtime/PlantMesh.cs) through `PlantMesh.Get(stage, far, kind)`. The three original plants use individually packed meshes. The remaining 53 share a library of 26 closed shapes. Each part stores colour IDs and a local transform. The renderer expands a model on first use and caches the result. Treat its returned arrays as immutable. Edit [PlantMesh.template](PlantMesh.template) to change decoding.
 
-| Planter | Width × height × depth | Deck above floor | Root (X, Y, Z) | Planting |
-|---|---|---|---|---|
-| Pod | 0.5 × 1.5 × 0.5 | 0.6 | (0.125, −0.025, 0.125) | One lettuce or tomato |
-| Rack | 2.5 × 1.5 × 0.5 | 0.6 | (0.125 − (i − 1.5) × 0.5675, −0.025, 0.125) | Lettuce or tomato in each socket |
-| Garden bed | 2.5 × 0.5 × 0.5 | 0.47 | (0.125 − (i − 1.5) × 0.56, 0.345, 0.125) | One tomato or four wheat clumps per spot |
+Near models use LOD 2, except for lettuce which uses LOD 1. Far models use LOD 3. A 6.5–7.5 m transition band prevents repeated replacements near the boundary. Geometry is grouped by tint using the game's FabricColorable material. Dense groups split across batches to keep every draw within 16-bit index limits. Temporary grid-relative models use third-person render flags and deferred disposal. Plant meshes have no collision.
 
-The compact pod keeps both hydroponic crops at full height and scales its width and depth to 78%. The rack and garden bed keep the original width of lettuce and tomatoes and use 78% depth. The tomato plants in the bed alternate by half a turn. Wheat clumps sit at offsets of ±100 mm in X and ±94 mm in Z. The renderer varies their rotation and uses 50% width and depth and 95% height. Each half of the bed has its own colour batches to keep a full stand of wheat within 16-bit indices.
+## Checks before sharing
 
-The Python and C# checks reject invalid indices, zero-area triangles, open edges and positions outside the planting space. The generator also rejects duplicate triangles and enforces a 16-bit index budget even after splitting every triangle corner. The leaves have thickness. Organic layers may intersect, particularly inside a leaf rosette.
+Source and runtime checks cover topology, normals, finite positions, paired edges, winding, triangle budgets, catalog keys, growth stages and both runtime viewing distances. Individual plots are tested against the four SDK colliders, planting surfaces, cabinet shelves, pane clearances and overhead fixtures. The tests include the 2 mm render margin.
 
-The C# layout checks exercise all species combinations across five stages and both viewing distances. A second pass reads the three SDK collision models and tests each socket separately against the planting surface, overhead fixtures and a 218 mm depth allowance on either side of the centre. The pod also has a 218 mm radial limit to clear all four corner posts. The test includes the 2 mm render margin and checks neighboring rows spaced 500 mm apart.
-
-The renderer tracks the eight nearest planted blocks within 22 m and updates at most one block's geometry per frame. It uses grid-relative temporary models, third-person render flags, deferred disposal and a 6.5–7.5 m transition band. Plant meshes have no collision. Test camera turns, moving grids, repeated harvesting, LOD crossings, alt-tab and reload for black triangles. Geometry validation alone cannot verify the renderer.
+In a test world, check mixed plantings and full rows, both culture shelves, moving grids, rotated pods, repeated harvesting, camera turns, alt-tab, distance changes and reloads. Look for flickering, black triangles and stale displays. Offline tests cannot verify the live game renderer.

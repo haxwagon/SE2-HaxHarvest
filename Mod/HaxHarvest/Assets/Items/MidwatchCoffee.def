@@ -1,0 +1,22 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.WorldObjects.Items.ItemDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "f34f748b-892d-500b-8a1b-4502d982ada0",
+    "DisplayName": "HaxHarvest_MidwatchCoffeeName",
+    "Description": "HaxHarvest_MidwatchCoffeeDescription",
+    "Icon": "{G}3a17b825-594c-5193-8293-31edf277f3f3",
+    "MassPerUnit": 0.125,
+    "Flags": "Stackable",
+    "Type": "Component",
+    "DefaultMetaData": null,
+    "IsRareLoot": false,
+    "ShouldAutoEquip": false,
+    "ShowDiscoveryFanfare": false,
+    "ExplosiveRisk": 0
+  }
+}

@@ -42,9 +42,9 @@ Require(group.Sum(x=>x.Paid)<=2000&&group.All(x=>x.Paid==41),"fair pump throttli
 var appetite=new Appetite();
 for(int i=0;i<1200;i++)appetite.Second();
 Require(appetite.Remaining==80&&!appetite.Eat(()=>false)&&appetite.Remaining==80,"failed meal");
-Require(appetite.Eat(()=>true)&&appetite.Remaining==98&&appetite.Buff==480,"salad");
-for(int i=0;i<480;i++)appetite.Second();
-Require(appetite.Buff==0&&appetite.Remaining==90,"expiry");
+Require(appetite.Eat(()=>true)&&appetite.Remaining==100&&appetite.Buff==1320,"salad");
+for(int i=0;i<1320;i++)appetite.Second();
+Require(appetite.Buff==0&&appetite.Remaining==78,"expiry");
 Console.WriteLine("Flow, pause, delivery and hunger checks passed.");
 var drip=Enumerable.Range(0,3).Select(_=>new Plot()).ToList();
 drip.ForEach(x=>x.Sow());
@@ -70,14 +70,14 @@ foreach(string line in examples){
     Require(plate.Strength*100==decimal.Parse(v[3],System.Globalization.CultureInfo.InvariantCulture)&&
             plate.Seconds==int.Parse(v[4]),line);
 }
-Plate Master(Benefit role)=>Menu.Dishes.First(d=>d.Role==role).Prepare(70,5);
+Plate Master(Benefit role)=>Menu.Dishes.Where(d=>d.Role==role).Select(d=>d.Prepare(70,5)).MaxBy(p=>p.Strength);
 var effect=new MealEffect();
 effect.Replace(Master(Benefit.Boarder));
 Require(effect.ReloadTime(3)==2&&effect.RecoilTime(3)==3,"reload affects reload only");
 effect.Replace(Master(Benefit.Sentinel));
 Require(effect.ReloadTime(3)==3&&effect.RecoilTime(3)==2,"replace");
 effect.Replace(Master(Benefit.Skirmisher));
-Require(effect.DrawTime(3)==2,"switch weapon");
+Require(effect.DrawTime(2.8m)==2,"switch weapon");
 effect.Replace(Master(Benefit.Vanguard));
 Require(effect.Damage(100,Impact.SmallArms)==80&&effect.Damage(100,Impact.Blast)==100,"projectiles");
 effect.Replace(Master(Benefit.Bulwark));
@@ -100,7 +100,7 @@ Require(effect.SprintSpeed==1.2m,"re-arm");
 Console.WriteLine("4,000 cookbook checks and six combat rule tests passed.");
 // Both hydroponic blocks must accept the same cartridges and produce the
 // same items. Compare the game definitions to the actual playable crops.
-foreach(var (site,block,slots) in new[]{(Site.Pod,"HydroponicPod",1),(Site.Rack,"HydroponicRack",4),(Site.Bed,"GardenBed",4)}){
+foreach(var (site,block,slots) in new[]{(Site.Pod,"HydroponicPod",1),(Site.Rack,"HydroponicRack",4),(Site.Bed,"GardenBed",4),(Site.Culture,"CultureCabinet",4)}){
     foreach(var filter in Enumerable.Range(1,slots).Select(i=>i==1?"Seeds":"Seeds"+i).Append("Harvest")){
         string path=Path.Combine(AppContext.BaseDirectory,"Filters",$"{block}_{filter}.def");
         using var file=System.Text.Json.JsonDocument.Parse(File.ReadAllText(path));
@@ -237,3 +237,88 @@ Require(diner.Eat(()=>true,Dish.Book[2].Recipe)&&diner.CookRate==1,"replace cook
 for(int i=0;i<300;i++)diner.Second();
 Require(diner.Seconds==5760,"Keeper slower hunger");
 Console.WriteLine("Kitchen batches, stock, blocked output, cancellation, rollback and three effects passed.");
+GeneticsChecks.Run();
+Expansion.Run();
+var simple=Dish.Book.Where(d=>d.CanMake(Station.Galley)).ToArray();
+using var galleyBin=System.Text.Json.JsonDocument.Parse(File.ReadAllText(Path.Combine(AppContext.BaseDirectory,"Filters","CompactGalley_Inventory.def")));
+var itemsAllowed=galleyBin.RootElement.GetProperty("$Value").GetProperty("WhitelistedItems")
+    .EnumerateArray().Select(v=>v.GetGuid()).ToHashSet();
+Require(Dish.Book.Where(d=>d.Meal&&itemsAllowed.Contains(d.Item)).SequenceEqual(simple),"galley native filter matches playable recipes");
+Require(simple.Length==33 && simple.Contains(Dish.Book[0]) && simple.Contains(Dish.Book[2]),"galley menu");
+Require(simple.All(d=>d.Meal&&d.Recipe.Type!=MealType.Gourmet&&d.Cost.All(c=>Crops.ById.ContainsKey(c.Id))),"raw galley ingredients");
+foreach(var station in new[]{Station.Galley,Station.Mill,Station.Fermenter,Station.Dryer,Station.Recycler}){
+    int index=Array.FindIndex(Dish.Book,d=>d.CanMake(station));
+    var machine=new Kitchen();
+    Require(machine.Add(index,1),"compact order");
+    int completed=0;
+    void Tick()=>machine.Second(Kitchen.Rate(true),_=>100,i=>{completed++;return i==index;},100);
+    for(int t=1;t<2*Dish.Book[index].Work;t++)Tick();
+    var snapshot=machine.Capture();
+    machine=new Kitchen();
+    Require(completed==0&&machine.Restore(snapshot,station),"half-speed work survives save");
+    Tick();
+    Require(completed==1&&machine.Count==0,"half-speed work completes once");
+}
+Require(Kitchen.Backup(true)==120&&Kitchen.Backup(false)==600,"cooling reserve");
+foreach(var medium in new[]{Site.Bed,Site.Culture}){
+    var plot=new Planting(medium,1);
+    var compatible=Crops.All.First(c=>c.Fits(medium));
+    plot.Allocate([compatible.Id]);
+    var restored=new Planting(medium,1);
+    Require(restored.Restore(plot.Encode())&&restored.Slots.Single().Current==compatible.Id,"one-cell save");
+}
+Console.WriteLine("Compact stations, 33 galley meals and single-plot saves passed.");
+var litJob=new Kitchen();
+Require(litJob.Signal.Mode==Lamp.Idle&&litJob.Add(0,1),"standby lamp");
+litJob.Second(1,_=>0,_=>false);
+Require(litJob.Signal.Mode==Lamp.Blocked,"missing input lamp");
+litJob.Second(Dish.Book[0].Work/2m,_=>99,_=>false);
+Require(litJob.Signal==new LampSignal(Lamp.Working,4),"working strip");
+litJob.Second(Dish.Book[0].Work/2m,_=>99,_=>false);
+Require(litJob.Signal.Mode==Lamp.Blocked,"full output lamp");
+litJob.Clear();
+Require(litJob.Signal.Mode==Lamp.Idle,"cancel clears error");
+Require(LampSignal.Cooling(120,120,true).Mode==Lamp.Ready&&LampSignal.Cooling(40,120,false)==new LampSignal(Lamp.Reserve,3)&&
+        LampSignal.Cooling(0,120,false).Mode==Lamp.Off,"backup drains to dark");
+var litBed=new Planting(Site.Pod);
+litBed.Allocate([Species.Lettuce]);
+var growing=litBed.Slots[0];
+growing.Flowing=true;
+Require(LampSignal.Grower(litBed).Mode==Lamp.Working,"growth strip");
+growing.Outage("dry");
+Require(LampSignal.Grower(litBed).Mode==Lamp.Blocked,"dry warning");
+growing.Recover();
+for(int i=0;i<growing.Growth.Cycle;i++)growing.Growth.Meter(growing.Growth.Demand(1));
+Require(LampSignal.Grower(litBed).Mode==Lamp.Ready,"harvest lamp");
+Console.WriteLine("PASS processing, blocked input/output, idle, refrigeration and crop status transitions");
+var groups=HaxHarvest.Game.Content.ToolbarGroups;
+var ids=groups.SelectMany(g=>g.SelectMany(p=>p)).ToArray();
+Require(groups.Length==4&&ids.Length==25&&ids.Distinct().Count()==25&&HaxHarvest.Game.Content.Compositions.SetEquals(ids),"all toolbar blocks");
+foreach(var tileGroup in groups)
+for(int i=0;i<tileGroup.Length;i++){
+    var type=tileGroup[i];
+    var following=tileGroup[(i+1)%tileGroup.Length];
+    foreach(var id in type){
+        var sizes=ToolbarOrder.Candidates(tileGroup,id,true).ToArray();
+        Require(sizes.SequenceEqual(type.Where(item=>item!=id)),"only paired sizes");
+        var cycle=ToolbarOrder.Candidates(tileGroup,id,false).ToArray();
+        Require(cycle.First()==following[Math.Min(following.Length-1,Array.IndexOf(type,id))],"type and size");
+        Require(cycle.ToHashSet().SetEquals(tileGroup.SelectMany(pair=>pair).Except(type)),"skip locked machines");
+    }
+}
+Require(EquipmentGuide.Cookbook.Length==162,"complete meal list");
+foreach(var station in Enum.GetValues<Station>()){
+    var index=EquipmentGuide.Products[station];
+    Require(index.Distinct().Count()==index.Length,"duplicate products");
+    Require(EquipmentGuide.FinishesMeals(station)==(station is Station.Cooker or Station.Galley or Station.Dryer or Station.Prep),"meal station");
+    foreach(var dish in Dish.Book){
+        Require(index.Contains(Array.IndexOf(Dish.Book,dish))==dish.CanMake(station),"local recipes");
+        if(!dish.CanMake(station))continue;
+        Require(dish.Ingredients.Length>0&&EquipmentGuide.Sources(dish).Length>0&&EquipmentGuide.Makers(dish).Contains(EquipmentGuide.Name(station)),"equipment guide");
+    }
+}
+foreach(var site in Enum.GetValues<Site>()){
+    var eligible=EquipmentGuide.CropsFor(site);
+    Require(eligible.Length>0&&eligible.All(c=>c.Fits(site)&&EquipmentGuide.Inputs(c,site).Contains(c.Name)),"seed guide");
+}
+Console.WriteLine("PASS four toolbar groups, 25 size/type transitions, 191 process inputs, all meal stations and cartridge lists");

@@ -52,7 +52,12 @@ internal sealed partial class BlockSection
         timer.Tick+=(_,_)=>Guard(Update);
         view.AttachedToVisualTree+=(_,_)=>timer.Start();
         view.Loaded+=(_,_)=>timer.Start();
-        view.DetachedFromVisualTree+=(_,_)=>{timer.Stop();Guard(Clear);};
+        // Avalonia walks child lists by index during detachment. Removing a lab
+        // workspace or clearing slot.Child in that traversal can crash the terminal.
+        view.DetachedFromVisualTree+=(_,_)=>{
+            timer.Stop();
+            Dispatcher.UIThread.Post(()=>Guard(Clear),DispatcherPriority.Send);
+        };
         if(view.IsLoaded)timer.Start();
     }
     List<ControlPanelEntityViewModel>? Read()
@@ -89,7 +94,7 @@ internal sealed partial class BlockSection
             if(scroll.Content is not StackPanel {Tag:"Hax.BlockControls"} host)return;
             if(!host.Children.Contains(slot))host.Children.Insert(0,slot);
             selected=item.ToArray();
-            slot.Child=Create(selected[0].Model.EntityId);
+            slot.Child=Create(selected[0].Model.EntityId,selected[0].VisualsDetailModel!.BlockDefinition!.Guid);
             slot.IsVisible=true;
             scroll.Offset=default;
             Log.Write($"Control Panel opened for {selected.Length} blocks");

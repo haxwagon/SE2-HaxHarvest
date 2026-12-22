@@ -1,6 +1,6 @@
 #requires -Version 7.0
 [CmdletBinding()]
-param([switch]$WithPlugin, [switch]$CheckOnly, [switch]$FreshTest,
+param([switch]$WithPlugin, [switch]$WithInventory, [switch]$NativePower, [switch]$CheckOnly, [switch]$FreshTest,
       [ValidatePattern('^trial-[0-9]{8}-[0-9]{6}-[0-9]{3}$')][string]$ResumeTrial)
 $ErrorActionPreference = 'Stop'
 $finder = Join-Path $PSScriptRoot 'Plugin/tools/find-game.ps1'
@@ -11,7 +11,11 @@ if ($found[0] -ne 'Steam' -or $found[2] -ne '4.1.1.97') {
 $game = $found[1]
 $root = Split-Path $game -Parent
 $name = (Get-Item "$PSScriptRoot/Mod/*/*.vrgproj").BaseName
-$latest = Get-ChildItem "$PSScriptRoot/bin" -Directory -Filter 'build-*' | Sort-Object Name -Descending | Select-Object -First 1
+$buildFilter = if ($NativePower) { 'power-build-*' } else { 'build-*' }
+if ($ResumeTrial -and (Test-Path -LiteralPath "$PSScriptRoot/bin/$ResumeTrial/native-power.txt") -ne [bool]$NativePower) {
+    throw 'Use the same power profile as the saved trial.'
+}
+$latest = Get-ChildItem "$PSScriptRoot/bin" -Directory -Filter $buildFilter | Sort-Object Name -Descending | Select-Object -First 1
 if (!$latest) { throw 'Run Build-Mod.ps1 first.' }
 $mod = Join-Path $latest.FullName $name
 $project = Join-Path $mod "$name.vrgproj"
@@ -26,18 +30,19 @@ Assert-File "$mod/Content/definitionsets.vrb"
 Assert-File "$mod/Content/contentcache.vrb"
 Assert-File "$root/GameData/Vanilla/Vanilla.vrgproj"
 Assert-File "$root/VRage/GameData/Engine/Engine.vrgproj"
-foreach ($key in 'GardenBed','HydroponicPod','HydroponicRack','IceProcessor','IceProcessorLarge','Kitchen') {
+$definitions=(Get-Content -Raw "$PSScriptRoot/tools/sdk-ids.json" | ConvertFrom-Json -AsHashtable).blocks
+foreach ($key in $definitions.Keys) {
     Assert-File "$mod/Content/$key/$($key)_Block.def"
     Assert-File "$mod/Content/$key/Geometry/$key.vrm"
-    if ($key -in 'GardenBed','HydroponicPod','HydroponicRack') {
+    if ($definitions[$key].feeds.Count -gt 0) {
         Assert-File "$mod/Content/$key/$($key)_Seeds.def"
-        if ($key -ne 'HydroponicPod') {
-            foreach ($feed in 2..4) { Assert-File "$mod/Content/$key/$($key)_Seeds$feed.def" }
+        if ($definitions[$key].feeds.Count -gt 1) {
+            foreach ($feed in 2..($definitions[$key].feeds.Count)) { Assert-File "$mod/Content/$key/$($key)_Seeds$feed.def" }
         }
         Assert-File "$mod/Content/$key/$($key)_Harvest.def"
     }
 }
-foreach ($key in 'LettuceCartridge','DriftLettuce','FirstHarvestSalad','TomatoCartridge','WheatCartridge','OrbitTomato','SunWheat','TomatoSalad','TomatoFlatbread','DeadPlantMatter') {
+foreach ($key in 'LettuceCartridge','DriftLettuce','FirstHarvestSalad','TomatoCartridge','WheatCartridge','OrbitTomato','SunWheat','TomatoSalad','TomatoFlatbread','DeadPlantMatter','EmptyCartridge') {
     Assert-File "$mod/Content/Items/$key.def"
 }
 $options = @(
@@ -49,6 +54,7 @@ if ($FreshTest -and $ResumeTrial) { throw 'Choose FreshTest or ResumeTrial.' }
 if (!$CheckOnly -and (Get-Process -Name SpaceEngineers2 -ErrorAction SilentlyContinue)) { throw 'Close SE2 before launching.' }
 $trialPath = Join-Path $PSScriptRoot ('bin/trial-' + (Get-Date -Format 'yyyyMMdd-HHmmss-fff'))
 if (!$CheckOnly) { $null = New-Item -ItemType Directory -Path $trialPath -ErrorAction Stop }
+if ($NativePower -and !$CheckOnly) { Set-Content -LiteralPath "$trialPath/native-power.txt" -Value 'Native rated load' }
 $options += "-appData:$trialPath"
 if ($ResumeTrial) {
     $sourceData = Join-Path $PSScriptRoot "bin/$ResumeTrial/AppData"
@@ -75,6 +81,25 @@ if ($WithPlugin) {
     Assert-File (Join-Path (Split-Path $plugin) '0Harmony.dll')
     Assert-File $plugin
     $options += "-plugins:$plugin"
+}
+if ($ResumeTrial -and (Test-Path -LiteralPath "$PSScriptRoot/bin/$ResumeTrial/with-inventory.txt")) { $WithInventory=$true }
+if ($WithInventory) {
+    if (!$WithPlugin) { throw 'Use -WithPlugin with -WithInventory.' }
+    $inventoryRoot = Join-Path (Split-Path $PSScriptRoot -Parent) 'HaxInventory'
+    $invBuild = Get-ChildItem -LiteralPath "$inventoryRoot/bin" -Directory -Filter 'build-*' | Sort-Object Name -Descending | Select-Object -First 1
+    if (!$invBuild) { throw 'Build HaxInventory before using -WithInventory.' }
+    $invProject = Join-Path $invBuild.FullName 'HaxInventory/HaxInventory.vrgproj'
+    $invDll = "$inventoryRoot/Plugin/bin/Debug/HaxInventory.dll"
+    Assert-File $invProject
+    Assert-File $invDll
+    foreach ($dep in '0Harmony','HaxInventory.Core','HaxInventory.Production') { Assert-File "$inventoryRoot/Plugin/bin/Debug/$dep.dll" }
+    foreach ($data in 'definitionsets','contentcache') { Assert-File (Join-Path (Split-Path $invProject) "Content/$data.vrb") }
+    $options = foreach ($entry in $options) {
+        if ($entry.StartsWith('-projectPaths:')) { "$entry;$invProject" }
+        elseif ($entry.StartsWith('-plugins:')) { "$entry;$invDll" }
+        else { $entry }
+    }
+    if (!$CheckOnly) { Set-Content -LiteralPath "$trialPath/with-inventory.txt" -Value 'HaxInventory' }
 }
 if ($CheckOnly) {
     Write-Output "Local files verified for $name. Plugin requested = $WithPlugin"

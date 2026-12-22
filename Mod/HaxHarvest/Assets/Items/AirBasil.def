@@ -1,0 +1,22 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.WorldObjects.Items.ItemDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "28560ab4-8fdd-5591-8629-0371aaaf38a4",
+    "DisplayName": "HaxHarvest_AirBasilName",
+    "Description": "HaxHarvest_AirBasilDescription",
+    "Icon": "{G}e9ca494b-db6b-5f61-9c1f-62d0df6e86f6",
+    "MassPerUnit": 0.04,
+    "Flags": "Stackable",
+    "Type": "Component",
+    "DefaultMetaData": null,
+    "IsRareLoot": false,
+    "ShouldAutoEquip": false,
+    "ShowDiscoveryFanfare": false,
+    "ExplosiveRisk": 0
+  }
+}

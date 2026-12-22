@@ -6,13 +6,24 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="../../Plugin/Genetics.cs" Link="Genetics.cs" />
+    <Compile Include="../../Plugin/FeltWeight.cs" Link="FeltWeight.cs" />
+    <Compile Include="../../Plugin/Pantry.cs" Link="Pantry.cs" />
+    <Compile Include="../../Plugin/Progress.cs" Link="Progress.cs" />
     <Compile Include="../../Plugin/FirstHarvest.cs" Link="FirstHarvest.cs" />
+    <Compile Include="../../Plugin/Catalog.g.cs" Link="Catalog.g.cs" />
     <Compile Include="../../Plugin/Meals.g.cs" Link="Meals.g.cs" />
     <Compile Include="../../Plugin/Plate.cs" Link="Plate.cs" />
     <Compile Include="../../Plugin/Harvest.cs" Link="Harvest.cs" />
     <Compile Include="../../Plugin/Planting.cs" Link="Planting.cs" />
+    <Compile Include="../../Plugin/ToolbarOrder.cs" Link="ToolbarOrder.cs" />
+    <Compile Include="../../Plugin/Game/LogisticsOffers.cs" Link="LogisticsOffers.cs" />
+    <Compile Include="../../Plugin/Game/Content.g.cs" Link="Content.g.cs" />
+    <Compile Include="../../Plugin/EquipmentGuide.cs" Link="EquipmentGuide.cs" />
+    <Compile Include="../../Plugin/LampSignal.cs" Link="LampSignal.cs" />
     <Compile Include="../../Plugin/Kitchen.cs" Link="Kitchen.cs" />
-    <None Include="../../Mod/HaxHarvest/Assets/Hydroponic*/*_Seeds*.def;../../Mod/HaxHarvest/Assets/GardenBed/*_Seeds*.def;../../Mod/HaxHarvest/Assets/GardenBed/*_Harvest.def;../../Mod/HaxHarvest/Assets/Hydroponic*/*_Harvest.def"
+    <None Include="../../Mod/HaxHarvest/Assets/CompactGalley/CompactGalley_Inventory.def" Link="Filters/CompactGalley_Inventory.def" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../Mod/HaxHarvest/Assets/CultureCabinet/*_Seeds*.def;../../Mod/HaxHarvest/Assets/CultureCabinet/*_Harvest.def;../../Mod/HaxHarvest/Assets/Hydroponic*/*_Seeds*.def;../../Mod/HaxHarvest/Assets/GardenBed/*_Seeds*.def;../../Mod/HaxHarvest/Assets/GardenBed/*_Harvest.def;../../Mod/HaxHarvest/Assets/Hydroponic*/*_Harvest.def"
           Link="Filters/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

@@ -1,0 +1,40 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.WorldObjects.CubeBlocks.Production.ItemConverters.ItemRecipeDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "72990b5c-6139-5fc3-be2b-728b5ca24e15",
+    "DisplayNameOverride": null,
+    "DescriptionOverride": null,
+    "TimeToConvert": 40000000,
+    "IconOverride": null,
+    "Inputs": [
+      {
+        "Key": "6c2bb3ce-d6a2-5ff3-87a3-2f2f85de9467",
+        "Value": {
+          "Item": "e1f56096-b043-4f8e-aca0-40423c54b603",
+          "Amount": 1
+        }
+      },
+      {
+        "Key": "ac9dc99e-6b32-5f55-97bf-267654f2817a",
+        "Value": {
+          "Item": "f882a509-434f-4d05-ad2d-41491f6591b5",
+          "Amount": 1
+        }
+      }
+    ],
+    "Outputs": [
+      {
+        "Key": "5c9fe47f-ce76-576a-a15d-99cd7827c63a",
+        "Value": {
+          "Item": "85bcf1e7-8266-50b9-b8e1-9ba684597ca1",
+          "Amount": 4
+        }
+      }
+    ]
+  }
+}

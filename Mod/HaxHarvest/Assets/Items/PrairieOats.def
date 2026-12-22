@@ -1,0 +1,22 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.WorldObjects.Items.ItemDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "4e47e96c-f6d9-5e44-81f2-f0772572a6f1",
+    "DisplayName": "HaxHarvest_PrairieOatsName",
+    "Description": "HaxHarvest_PrairieOatsDescription",
+    "Icon": "{G}973aff41-112a-5feb-9d82-be831097c937",
+    "MassPerUnit": 0.1,
+    "Flags": "Stackable",
+    "Type": "Component",
+    "DefaultMetaData": null,
+    "IsRareLoot": false,
+    "ShouldAutoEquip": false,
+    "ShowDiscoveryFanfare": false,
+    "ExplosiveRisk": 0
+  }
+}

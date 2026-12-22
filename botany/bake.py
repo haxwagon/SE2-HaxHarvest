@@ -6,7 +6,8 @@ from pathlib import Path
 from struct import pack
 from textwrap import wrap
 import json
-import crops
+import colorsys, gzip, sys
+import crops, flora
 
 HERE=Path(__file__).resolve().parent
 
@@ -34,87 +35,73 @@ def validate(vertices,faces,colors,radius=.275,height=.46):
     assert all(abs(hypot(*n)-1)<.00001 for n in crops.normals(vertices,faces))
     return dict(radius=round(r,6),height=round(hi,6),vertices=len(vertices),triangles=len(faces))
 
-def encode(mesh,radius,height):
-    vertices,faces,colors=mesh
-    palette=list(crops.COLORS)
-    normals=crops.normals(vertices,faces)
-    data=bytearray(pack('<HH',len(vertices),len(faces)))
-    quantized=[]
-    for p,n in zip(vertices,normals):
-        pos=[round(a*65535) for a in p]
-        quantized.append(tuple(a/65535 for a in pos))
-        # Horizontal axes are centred. Height is unsigned so wheat can exceed 0.5 m.
-        data.extend(pack('<hhH3h',*pos,*(round(a*32767) for a in n)))
-    validate(quantized,faces,colors,radius,height)
-    for face,material in zip(faces,colors):
-        assert palette.index(material)<8
-        data.extend(pack('<3HB',*face,palette.index(material)))
-    return ' +\n        '.join('"'+s+'"' for s in wrap(b64encode(data).decode(),128))
+def encoded(data):
+    return ' +\n        '.join('"'+s+'"' for s in wrap(b64encode(gzip.compress(data,compresslevel=7,mtime=0)).decode(),144))
 
-def run():
-    catalogue={}
-    for crop,radius,height in CROPS:
-        catalogue[crop]=[]
+def pack_mesh(mesh,original):
+    vertices,faces,colors=mesh
+    palette=list(crops.COLORS) if original else ['A','B']
+    data=bytearray(pack('<HH',len(vertices),len(faces)))
+    factor=65535 if original else 24576
+    for p,n in zip(vertices,crops.normals(vertices,faces)):
+        data.extend(pack('<hhH3h' if original else '<hhh3h',*(round(a*factor) for a in p),*(round(a*32767) for a in n)))
+    for face,material in zip(faces,colors):
+        data.extend(pack('<3HB',*face,palette.index(material)))
+    return encoded(data)
+
+def recipe(key,stage):
+    palette=list(crops.COLORS)
+    parts=flora.assembly(key,stage)
+    data=bytearray(pack('<H',len(parts)))
+    for shape,body,trim,detail,frame in parts:
+        data.extend(pack('<BBB12h',flora.SHAPES.index(shape)+(128 if detail else 0),palette.index(body),palette.index(trim),
+                         *(round(x*32767) for p in frame for x in p)))
+    return encoded(data)
+
+def generate():
+    kinds=[*flora.ORIGINAL,*flora.NEW]
+    masks={'Bed':2,'Hybrid':3,'Flow':1,'Orbit':1,'Dark':4}
+    assert len(set(kinds))==len(kinds)==len(flora.MEDIA)
+    palette=[]
+    for name,hexcode in crops.COLORS.items():
+        hsv=colorsys.rgb_to_hsv(*(int(hexcode[i:i+2],16)/255 for i in (0,2,4)))
+        palette.append('('+','.join(f'{v:.5f}f' for v in hsv)+'), // '+name)
+    replacements={
+        'KINDS':', '.join(k.capitalize() for k in kinds),
+        'COUNT':str(len(palette)), 'COLORS':'\n        '.join(palette),
+        'SIZE':str(10*len(kinds)), 'SHAPES':str(2*len(flora.SHAPES)),
+        'MEDIA':', '.join(str(masks[flora.MEDIA[k]]) for k in kinds),
+        'ORIGINALS':',\n        '.join(pack_mesh(crops.make(key,stage,lod),True)
+                      for key in flora.ORIGINAL for stage in range(5) for lod in ((1 if key=='lettuce' else 2),3)),
+        'TEMPLATES':',\n        '.join(pack_mesh(flora.solid(shape,lod),False) for shape in flora.SHAPES for lod in (2,3)),
+        'RECIPES':',\n        '.join(recipe(key,stage) for key in flora.NEW for stage in range(5))
+    }
+    source=(HERE/'PlantMesh.template').read_text('utf8')
+    for key,value in replacements.items():source=source.replace('/*'+key+'*/',value)
+    dest=HERE/'runtime'/'PlantMesh.cs'
+    dest.parent.mkdir(exist_ok=True)
+    dest.write_text(source,encoding='utf8')
+    print(f'{len(kinds)} crops, {len(kinds)*10} runtime models, {dest.stat().st_size:,} bytes of C#.')
+
+def check():
+    report={}
+    for key in flora.MEDIA:
+        report[key]=[]
         for stage in range(5):
             levels=[]
             for lod in range(4):
-                m=crops.make(crop,stage,lod)
-                stats=validate(*m,radius,height)
-                if lod: assert stats['triangles']<levels[-1]['triangles']
-                levels.append(stats)
-            catalogue[crop].append(levels)
-    data=',\n        '.join(encode(crops.make(crop,s,l),r,h) for crop,r,h in CROPS
-                            for s in range(5) for l in ((1 if crop=='lettuce' else 2),3))
-    (HERE/'runtime').mkdir(exist_ok=True)
-    (HERE/'runtime'/'PlantMesh.cs').write_text(TEMPLATE.replace('/*DATA*/',data),encoding='utf8')
-    (HERE/'report.json').write_text(json.dumps(catalogue,indent=2)+'\n',encoding='utf8')
-    print(f"{len(CROPS)*20} validated crop meshes and {len(CROPS)*10} quantized runtime meshes.")
+                try:
+                    radius,height=(.194,.40) if flora.MEDIA[key]=='Dark' else (.275,1. if flora.MEDIA[key]=='Bed' else .785)
+                    stats=validate(*crops.make(key,stage,lod),radius,height)
+                    if lod:assert stats['triangles']<levels[-1]['triangles']
+                    levels.append(stats)
+                except Exception:
+                    print(f'Error in {key}, stage {stage}, LOD {lod}',flush=True)
+                    raise
+            report[key].append(levels)
+        print('Validated',key,flush=True)
+    (HERE/'report.json').write_text('{\n'+',\n'.join(f'  "{key}": {json.dumps(value,separators=(",",":"))}' for key,value in report.items())+'\n}\n',encoding='utf8')
 
-CROPS=[('lettuce',.275,.46),('tomato',.275,1.),('wheat',.275,1.)]
-TEMPLATE='''// Generated by botany/bake.py. Metres, +Z up. Treat returned arrays as immutable.
-// Triangle colors: 0 coir 754425, 1 pith CCD967, 2 forest 397927, 3 leaf 71AF34, 4 heart B4D942,
-// 5 fruit DF3518, 6 straw E5AE41, 7 grain F9D883.
-namespace HaxHarvest.Botany;
-
-internal enum PlantKind { Lettuce, Tomato, Wheat }
-
-internal static class PlantMesh
-{
-    internal static (float[] Positions, float[] Normals, byte[] Colors, int[] Indices) Get(int stage, bool far, PlantKind kind=PlantKind.Lettuce)
-    {
-        if (stage is <0 or >=5) throw new System.ArgumentOutOfRangeException(nameof(stage));
-        if (kind is <PlantKind.Lettuce or >PlantKind.Wheat) throw new System.ArgumentOutOfRangeException(nameof(kind));
-        return Meshes[(int)kind * 10 + stage * 2 + (far ? 1 : 0)];
-    }
-
-    static (float[], float[], byte[], int[]) Decode(string encoded)
-    {
-        byte[] data = System.Convert.FromBase64String(encoded);
-        int cursor = 0;
-        int Read() { int v = data[cursor] | data[cursor+1] << 8; cursor += 2; return v; }
-        int vertices = Read(), triangles = Read();
-        var p = new float[vertices * 3];
-        var n = new float[vertices * 3];
-        var c = new byte[triangles];
-        var f = new int[triangles * 3];
-        for (int i = 0; i < p.Length; i += 3)
-        {
-            for (int j = i; j < i + 2; ++j) p[j] = unchecked((short)Read()) / 65535f;
-            p[i+2] = Read() / 65535f;
-            for (int j = i; j < i + 3; ++j) n[j] = unchecked((short)Read()) / 32767f;
-        }
-        for (int i = 0; i < triangles; ++i)
-        {
-            f[i*3] = Read(); f[i*3+1] = Read(); f[i*3+2] = Read();
-            c[i] = data[cursor++];
-        }
-        return (p,n,c,f);
-    }
-
-    static readonly (float[],float[],byte[],int[])[] Meshes = System.Array.ConvertAll(new string[]
-    {
-        /*DATA*/
-    }, Decode);
-}
-'''
-if __name__=='__main__':run()
+if __name__=='__main__':
+    if '--validate-only' not in sys.argv:generate()
+    if '--pack-only' not in sys.argv:check()

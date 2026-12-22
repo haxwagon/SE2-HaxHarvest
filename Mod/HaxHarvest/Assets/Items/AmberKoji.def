@@ -1,0 +1,22 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.WorldObjects.Items.ItemDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "dc33b7bb-ca06-5fb8-8599-72aa8fae2380",
+    "DisplayName": "HaxHarvest_AmberKojiName",
+    "Description": "HaxHarvest_AmberKojiDescription",
+    "Icon": "{G}84a405ed-34b0-5437-913f-aed77337e84c",
+    "MassPerUnit": 0.075,
+    "Flags": "Stackable",
+    "Type": "Component",
+    "DefaultMetaData": null,
+    "IsRareLoot": false,
+    "ShouldAutoEquip": false,
+    "ShowDiscoveryFanfare": false,
+    "ExplosiveRisk": 0
+  }
+}

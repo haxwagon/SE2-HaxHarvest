@@ -1,0 +1,20 @@
+{
+  "$Bundles": {
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97",
+    "Game2": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.StreamedUI.Categories.BlockKindDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "854322ae-12ea-586d-97c7-2027ffd35314",
+    "Name": "HaxHarvest_CultureCabinetName",
+    "Description": "HaxHarvest_CultureCabinetDescription",
+    "OrderingPriority": 5,
+    "BlockGroups": [
+      {
+        "Key": "40cffd19-92b5-5eaa-b13c-c2a6acc7d0a3",
+        "Value": "52f0b307-d86d-5a80-bea5-d118a3028e03"
+      }
+    ]
+  }
+}

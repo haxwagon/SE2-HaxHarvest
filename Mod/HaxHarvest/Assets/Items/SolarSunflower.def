@@ -1,0 +1,22 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.WorldObjects.Items.ItemDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "c2e3cb5f-c0a8-5c40-8f35-8c49a7a48103",
+    "DisplayName": "HaxHarvest_SolarSunflowerName",
+    "Description": "HaxHarvest_SolarSunflowerDescription",
+    "Icon": "{G}192bec63-a301-56ce-b04f-f9461cb9f22c",
+    "MassPerUnit": 0.1,
+    "Flags": "Stackable",
+    "Type": "Component",
+    "DefaultMetaData": null,
+    "IsRareLoot": false,
+    "ShouldAutoEquip": false,
+    "ShowDiscoveryFanfare": false,
+    "ExplosiveRisk": 0
+  }
+}

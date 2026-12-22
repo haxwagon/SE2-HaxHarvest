@@ -1,0 +1,22 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.WorldObjects.Items.ItemDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "c047c350-e41b-5f43-86ac-276d7fa363cb",
+    "DisplayName": "HaxHarvest_RibbonKelpName",
+    "Description": "HaxHarvest_RibbonKelpDescription",
+    "Icon": "{G}72767248-cb42-5dd8-95f7-8b2f1fbee143",
+    "MassPerUnit": 0.075,
+    "Flags": "Stackable",
+    "Type": "Component",
+    "DefaultMetaData": null,
+    "IsRareLoot": false,
+    "ShouldAutoEquip": false,
+    "ShowDiscoveryFanfare": false,
+    "ExplosiveRisk": 0
+  }
+}

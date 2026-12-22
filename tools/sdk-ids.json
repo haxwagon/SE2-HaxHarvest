@@ -1,0 +1,656 @@
+{
+  "blocks": {
+    "HydroponicPod": {
+      "block": "e4247cde-01de-58cb-917d-cdeaf6962031",
+      "server": "04947069-4b01-53fe-b9ea-1467aee4526b",
+      "client": "f83c63b8-c530-57fc-a7a7-c01ba78f0ec7",
+      "feeds": [
+        "8ef9ee18-cddf-5d5c-8d02-c2278da81a9a"
+      ],
+      "harvest": "8a593521-a241-5aac-b260-c40d8004bdb4",
+      "inventory": null
+    },
+    "IceProcessor": {
+      "block": "5cd43820-146f-550d-9658-3ff8f05fccf6",
+      "server": "f45c2b86-04b1-5bf3-8888-f96c43dd00e1",
+      "client": "6bad7e9c-42c3-56cc-84a7-911918d6cbea",
+      "feeds": [],
+      "harvest": null,
+      "inventory": "ea51881b-d3df-428b-9321-19ca4b06887a"
+    },
+    "IceProcessorLarge": {
+      "block": "7f1cd00e-629c-5e3b-8377-4e9f45bc49f4",
+      "server": "5acf413a-f11c-5542-b26c-3131fa70f5f4",
+      "client": "12fb5f02-e834-5b26-8369-e34fdef66353",
+      "feeds": [],
+      "harvest": null,
+      "inventory": "ea51881b-d3df-428b-9321-19ca4b06887a"
+    },
+    "HydroponicRack": {
+      "block": "b0d359ad-6e94-51ca-a389-f1cae589575e",
+      "server": "4cd8bf4a-b4e6-5207-83ed-f1b3e82e5528",
+      "client": "d8955a13-eb30-59e5-95c4-61e11e2eb5c3",
+      "feeds": [
+        "89484f23-be65-5214-92da-d507910e4aff",
+        "c9c2d5a0-68e7-5deb-9d56-9e6bea481cfc",
+        "32960fbf-ca4e-5216-b594-094338ae05d2",
+        "1b341a51-5f2b-566e-8bc9-09a51c331bf9"
+      ],
+      "harvest": "6ae4f37a-f06b-52d7-a9a2-67114bee682a",
+      "inventory": null
+    },
+    "GardenBed": {
+      "block": "60ca35f8-c1f4-5900-8bf7-0067226389e6",
+      "server": "a0de1af4-8034-5317-9ad7-26e03ea0994b",
+      "client": "3d02f3c4-dc9c-585e-a32a-3677048e943b",
+      "feeds": [
+        "2ac31cf1-1d1d-5d54-8522-c2be9047cc6f",
+        "faece8b4-6c9c-5100-984b-1b27aa05dab2",
+        "afe90369-c160-5090-903b-bb83d9aaaddd",
+        "358e9e5b-31a1-5762-828a-cb44150a0f84"
+      ],
+      "harvest": "790a54a7-96cc-5f45-940d-51252060682b",
+      "inventory": null
+    },
+    "Kitchen": {
+      "block": "71edf1d8-9416-58dc-bac6-c23c9d2c5cb1",
+      "server": "807d018e-3b61-5677-bba6-ac22ce84c43d",
+      "client": "28d7aff0-a4c6-56d8-b127-2a721a90fb3f",
+      "feeds": [],
+      "harvest": null,
+      "inventory": "ea51881b-d3df-428b-9321-19ca4b06887a"
+    },
+    "CultureCabinet": {
+      "block": "2512f2ac-cabe-5f94-8aef-e3be1ba9a66f",
+      "server": "33cc1f5a-e375-5268-97f5-bd6a26c91a6d",
+      "client": "d67acfed-2ffa-5d7f-842d-3d6af02fcbbf",
+      "feeds": [
+        "0548d964-fc27-5380-85c1-904f8faaa87c",
+        "34f8280e-c3eb-5924-8e13-1ee6286e3b94",
+        "8d116093-f792-5efc-9367-27938564465c",
+        "1500ce76-e5ff-581f-b265-88e1f34384e4"
+      ],
+      "harvest": "ebcc3ec7-3d48-5148-8c86-ded88b9db1ad",
+      "inventory": null
+    },
+    "IngredientMill": {
+      "block": "8841da81-3496-58c2-a22c-c6b7a593a896",
+      "server": "b88daa17-d5f3-5d1b-990b-8325e88c7bdb",
+      "client": "699433e1-13b1-5631-b86a-baf1132d8d6e",
+      "feeds": [],
+      "harvest": null,
+      "inventory": "89934703-7458-5467-85c4-ab6e9120940e"
+    },
+    "PrepCounter": {
+      "block": "c3da2c32-843e-5d55-a7b9-136f9c41a712",
+      "server": "493579c6-ab15-5791-b62f-5a0e932010fc",
+      "client": "f904fc00-37c6-5158-b8bc-a34855c4c41b",
+      "feeds": [],
+      "harvest": null,
+      "inventory": "827daf1c-fbb2-5e55-96cf-28635b15b09b"
+    },
+    "Fermenter": {
+      "block": "831de5e3-5edf-530f-a077-f09496dd17ed",
+      "server": "bac8701c-507d-58df-a291-c15007826a69",
+      "client": "d744b6dd-52d7-5cfc-bad2-32b24766c01f",
+      "feeds": [],
+      "harvest": null,
+      "inventory": "a5e71817-4403-54fd-8d5b-bd44299688cb"
+    },
+    "VacuumDryer": {
+      "block": "a0e869c3-f71f-5447-9837-93f397669fa2",
+      "server": "beec3136-7f3a-5f83-8d6f-4bd59c4a9078",
+      "client": "2cddc8e1-c040-59e2-8e7e-65f1b2b7fe26",
+      "feeds": [],
+      "harvest": null,
+      "inventory": "502f4c07-9b9f-5297-86ea-62c0ce2b781f"
+    },
+    "ColdLocker": {
+      "block": "0bc3fc74-6279-5b8e-ab14-cf00397fcd59",
+      "server": "b55de51f-8a63-51f1-80c4-f1cb9e8eccaa",
+      "client": "5a81e010-85b1-536f-97d5-f9ffbc74de10",
+      "feeds": [],
+      "harvest": null,
+      "inventory": "8af3eeea-9ab3-5d5c-9bb0-1d05ec84ae94"
+    },
+    "NutrientRecycler": {
+      "block": "2fcaf1f0-a206-54de-91ee-8dee2747a9ce",
+      "server": "6e0659a6-df8f-5981-b293-9a83e3b4c005",
+      "client": "32ed336d-eda7-5341-97ef-0b47a37479d5",
+      "feeds": [],
+      "harvest": null,
+      "inventory": "ead69fa4-56a6-5842-8d25-df25710509b4"
+    },
+    "MealDispenser": {
+      "block": "f337e372-8451-546d-beb1-9eb4194f2ee4",
+      "server": "a9137256-cde9-5016-b2e6-838f79ba15e6",
+      "client": "75678335-d838-5777-b38d-98a6e68ad4ff",
+      "feeds": [],
+      "harvest": null,
+      "inventory": "9f396478-fefc-5f8f-886c-9dd76630ac49"
+    },
+    "CompactIngredientMill": {
+      "block": "7193c44e-996f-5e34-9d27-f76c57f0bd0a",
+      "server": "ff1e861f-d50f-583e-991e-deef3e5fa086",
+      "client": "98738669-09fd-523a-ad58-2979b1ea9998",
+      "feeds": [],
+      "harvest": null,
+      "inventory": "0e5773c9-41c7-5a41-9a89-d6dfabe8dfef"
+    },
+    "CompactFermenter": {
+      "block": "5a07842a-e4be-5b86-9061-40fa1cceee3a",
+      "server": "ca75d962-d3fe-5772-bdd5-8a4e62ffa396",
+      "client": "7ff75077-aafd-5eed-b033-ad2033e58da3",
+      "feeds": [],
+      "harvest": null,
+      "inventory": "efe16d09-e8aa-57a5-84eb-5f1896a346b0"
+    },
+    "CompactVacuumDryer": {
+      "block": "aa4bd20b-8e76-51be-98c6-9d0d190716ca",
+      "server": "50060f73-4dfc-55fb-a256-209cc720d3ca",
+      "client": "8b92f808-c050-5a3b-82df-0b5c8f5a7a6c",
+      "feeds": [],
+      "harvest": null,
+      "inventory": "6a32234d-e848-5cfb-8172-76a0a359f5af"
+    },
+    "CompactNutrientRecycler": {
+      "block": "edac5e0d-47d4-55fc-8dea-a55b455cb362",
+      "server": "297e786a-b509-5555-8d9c-5f01b172cdbf",
+      "client": "534ef6ee-17ff-5ee3-a8ed-f0f58463a925",
+      "feeds": [],
+      "harvest": null,
+      "inventory": "e516af65-d135-51ec-afbe-2d808d4d741d"
+    },
+    "CompactColdLocker": {
+      "block": "c28e15db-ca12-55b9-b99e-1af64234731d",
+      "server": "1ecb48de-fa4f-5dfe-b14b-2e9eb28f51ef",
+      "client": "16b2301e-52e6-57c8-bda7-2493a55e1778",
+      "feeds": [],
+      "harvest": null,
+      "inventory": "fe27bc27-c49a-599a-a8e4-28def8f76a58"
+    },
+    "CompactMealDispenser": {
+      "block": "f0b67b0a-0a92-5948-a6b2-8ec6585046b9",
+      "server": "693e0401-7cc8-5b8c-a1de-93aed8e08306",
+      "client": "0e9ce5b5-f11e-5e4a-9bac-c7e5a91a4dce",
+      "feeds": [],
+      "harvest": null,
+      "inventory": "29925d12-420b-5150-beea-01bcb6f9c38b"
+    },
+    "CompactGalley": {
+      "block": "a9a58ade-893c-5721-ab0f-7217447987db",
+      "server": "567a37ce-9b97-505a-bdb2-ce613802dc95",
+      "client": "80302956-e2a5-5157-9fe4-5c6a9532b44a",
+      "feeds": [],
+      "harvest": null,
+      "inventory": "921cc4a3-567e-52fa-a871-9c0c5faf3874"
+    },
+    "CulturePod": {
+      "block": "80877fd1-20b3-56ec-b562-b05f4177faab",
+      "server": "5074a343-01b7-57e8-9ac5-dd11d9b75f20",
+      "client": "76b200fd-4574-5cd4-9ee1-be747cedb121",
+      "feeds": [
+        "b40836c5-47bd-5d19-ab35-bdda19ed4594"
+      ],
+      "harvest": "730c60de-2492-5790-bddf-ff10d3394736",
+      "inventory": null
+    },
+    "CompactGardenBed": {
+      "block": "31783992-c30c-5e1d-a4de-790f380e5571",
+      "server": "dcd77bd4-f821-5091-bfb9-ff027c5dcf5d",
+      "client": "f3f18e93-3366-5769-842a-edd40994f937",
+      "feeds": [
+        "2b1ac7cc-9354-5d12-baeb-ce5e510d7cf1"
+      ],
+      "harvest": "710d96c9-b8e2-5cf6-bb9f-bd2bf9781e6f",
+      "inventory": null
+    },
+    "GeneticsLab": {
+      "block": "9e35f6c6-30f1-5e98-a80f-4ae41ddb28df",
+      "server": "f2d34895-1d3d-5400-a36a-ea0ec2e5890d",
+      "client": "3768202f-b435-51e0-8f4d-c01040809a0d",
+      "feeds": [],
+      "harvest": null,
+      "inventory": "15f65878-0465-5e33-9527-a1cba2d17f3b"
+    },
+    "CompactGeneticsLab": {
+      "block": "50f593f0-0152-582b-a427-df2da8c9232f",
+      "server": "16440349-bd5c-5c0a-95c0-f430c4e22dac",
+      "client": "122958cb-213d-59b0-8ef6-74dd135e1a50",
+      "feeds": [],
+      "harvest": null,
+      "inventory": "5c7d8bfa-df10-591c-a7e7-c7a5eece63f0"
+    }
+  },
+  "crops": {
+    "wheat": {
+      "seed": "3926634d-bab5-5b32-ab0d-5db2cc7bcfe2",
+      "produce": "df82a43f-7e4e-53bb-9e1e-bca0c2369e24"
+    },
+    "potato": {
+      "seed": "61f6e003-9286-57ba-84ec-b476e69d93ae",
+      "produce": "3e36dfb4-467d-5360-be4a-9f9d8aebbb3f"
+    },
+    "carrot": {
+      "seed": "7ca951f7-8fca-5489-96be-1f32c997c8f6",
+      "produce": "20cec5e5-3327-529e-92f6-b233645ba67f"
+    },
+    "onion": {
+      "seed": "d618a31b-557b-5755-bd05-ef70e17a09a7",
+      "produce": "cf3ab72e-d5ff-540b-8215-1cd15ae85515"
+    },
+    "corn": {
+      "seed": "6e1245c9-475e-510a-b92f-0d5a1fbb2f9a",
+      "produce": "ecc8f2c8-eb2a-5729-8bb9-c8f7469b929c"
+    },
+    "beet": {
+      "seed": "42b5cbe2-775d-55f2-936e-9c5a18fe4534",
+      "produce": "fcf5a796-ab36-5293-919c-ceb008944fd1"
+    },
+    "rice": {
+      "seed": "cb6c38b6-1ab1-5d74-bc1f-c6e950f86fcc",
+      "produce": "be790e74-1e90-5d30-acf3-ea24f74df9c7"
+    },
+    "tomato": {
+      "seed": "eea5ea53-7e56-5f09-a17c-f100d3ec7806",
+      "produce": "79ca9354-6145-5640-b4e1-59b11ad9402e"
+    },
+    "soy": {
+      "seed": "7ad2ce8e-2b82-547c-8fb6-76cc54264e70",
+      "produce": "24c9f1eb-1e9a-509c-b3d6-d95ec943feaf"
+    },
+    "pepper": {
+      "seed": "f39e7919-fdbf-5686-b8a1-4f036119911d",
+      "produce": "0b6860fd-21dd-542b-a5fa-fcef6be7d7d0"
+    },
+    "berry": {
+      "seed": "a01ce603-b3aa-5776-9666-abb851d420a6",
+      "produce": "ff39a6e3-7e7a-5ed4-955c-1526116bfeb7"
+    },
+    "squash": {
+      "seed": "cc8c7d9e-2c92-589c-bfa5-ddcb1c7167ba",
+      "produce": "db6559f8-f6d2-5bda-91a2-693e72b33863"
+    },
+    "cocoa": {
+      "seed": "a458ad6c-695a-512e-ac0a-f382482ad76c",
+      "produce": "cbe478c9-7e8e-5445-982d-b7f9305b05ec"
+    },
+    "sunflower": {
+      "seed": "65caca57-3866-59d9-be78-f6663c1f994f",
+      "produce": "c2e3cb5f-c0a8-5c40-8f35-8c49a7a48103"
+    },
+    "lettuce": {
+      "seed": "93044a9e-8675-5424-99e5-3ce707d418f7",
+      "produce": "6b78763c-7b6d-5568-9ae7-edbbb388ff46"
+    },
+    "basil": {
+      "seed": "0628c84c-ae75-5872-bc28-1ab08708594c",
+      "produce": "28560ab4-8fdd-5591-8629-0371aaaf38a4"
+    },
+    "kelp": {
+      "seed": "54f8abc2-7b53-565e-b665-7fac87f2b77d",
+      "produce": "c047c350-e41b-5f43-86ac-276d7fa363cb"
+    },
+    "pea": {
+      "seed": "06f2e3f2-ac6c-5483-80b3-d7fc34ecb853",
+      "produce": "2f6aca44-90e8-51ab-898b-c604891c020c"
+    },
+    "mint": {
+      "seed": "9e63750a-4d05-5404-9a38-b3ffb528bfd5",
+      "produce": "b8226821-a336-533c-9010-23e0f0d3ae3e"
+    },
+    "strawberry": {
+      "seed": "8e53bdb6-a812-528a-8419-36e803c6f259",
+      "produce": "09eff387-693b-554e-81c5-8c69a6b7d603"
+    },
+    "fungus": {
+      "seed": "02156967-65f0-502b-8d15-efe6fd7a69f1",
+      "produce": "d2d2e60f-eb22-5fd5-aa59-464932b665ea"
+    },
+    "miso": {
+      "seed": "85bcf1e7-8266-50b9-b8e1-9ba684597ca1",
+      "produce": "dc33b7bb-ca06-5fb8-8599-72aa8fae2380"
+    },
+    "spirulina": {
+      "seed": "f06cd2fa-48a6-5993-89ed-6fae1a2d04bb",
+      "produce": "0640f74c-96bf-56a9-9d4d-3f852a398cef"
+    },
+    "sky": {
+      "seed": "2000d4f7-dc77-5019-86f1-57786783323d",
+      "produce": "09b1125e-423e-5a93-8078-b4c88677377d"
+    },
+    "oats": {
+      "seed": "a30fe157-c2b0-5c58-abf0-81f2aa42dfa5",
+      "produce": "4e47e96c-f6d9-5e44-81f2-f0772572a6f1"
+    },
+    "barley": {
+      "seed": "70d2f65e-c582-57d1-9353-202eaff26296",
+      "produce": "54e10b3c-6bdd-5ba8-8ad1-9538db7a9d9e"
+    },
+    "rye": {
+      "seed": "f8582452-db32-519d-a1a7-9cefd81d9c65",
+      "produce": "2b6c04d2-c940-5c65-904f-23402fff5468"
+    },
+    "garlic": {
+      "seed": "448510e9-eb91-5819-8c09-13c4b026c326",
+      "produce": "d7c69f41-c8d3-5034-8a23-0392c4325047"
+    },
+    "ginger": {
+      "seed": "215817a2-943c-5bb0-b978-8a20f637871a",
+      "produce": "49c69630-d9d6-5465-8771-a892e37c530c"
+    },
+    "yam": {
+      "seed": "efc9769c-d700-56ea-8984-6e28f3e46a55",
+      "produce": "1673a5a2-7e2f-524d-974a-b9e226abf85e"
+    },
+    "radish": {
+      "seed": "44ba07fb-0f37-5dcc-b600-0d812ecfd614",
+      "produce": "cfcdd975-167b-582e-a919-82708a0ec9ab"
+    },
+    "peanut": {
+      "seed": "d8ee0bb6-81f3-5bdf-875b-4ea707583c51",
+      "produce": "802c7aac-60ff-5cd2-b976-d5af17c9cf6d"
+    },
+    "chickpea": {
+      "seed": "ae12279b-f66a-5d6d-902c-9a5d50295c02",
+      "produce": "c875b0f5-49a0-5598-8b37-f19cfb6aef8b"
+    },
+    "lentil": {
+      "seed": "6461c43e-aa3b-5411-a921-c3ad1031546a",
+      "produce": "54ed3817-42b3-5c4e-a895-19975cad684f"
+    },
+    "apple": {
+      "seed": "20ea7797-837d-5473-8495-7a263242d18f",
+      "produce": "c3cdb37b-7dda-5f98-a2b0-8b049942e5ac"
+    },
+    "lemon": {
+      "seed": "c6362724-207f-580f-9591-310b3042505a",
+      "produce": "d078cc69-1ab4-5a32-9afd-a5a5225a5e9d"
+    },
+    "coffee": {
+      "seed": "763df199-ee61-547b-8b72-c032cb8cdd4b",
+      "produce": "f34f748b-892d-500b-8a1b-4502d982ada0"
+    },
+    "cucumber": {
+      "seed": "cb10e86b-bbe5-5362-bccb-b96c6e8e22d4",
+      "produce": "7c73b8f9-682b-56ef-b68d-7b6531ad919a"
+    },
+    "sesame": {
+      "seed": "c9fe8d48-28b6-5f60-b537-23160e6524cf",
+      "produce": "802fd3f4-2614-5943-bce2-ae9304c6ce29"
+    },
+    "spinach": {
+      "seed": "4d0d996c-0a0b-5893-844d-ad29845c2c44",
+      "produce": "ca0b7a05-0073-583f-b64e-c5139167d5a3"
+    },
+    "cabbage": {
+      "seed": "36c1b86b-0609-5879-bb73-cf6dc374d6b7",
+      "produce": "d6bee0d0-aa02-53ff-b063-fd50300df467"
+    },
+    "cilantro": {
+      "seed": "f298f04c-0d86-5e43-92c1-69c8f7443dda",
+      "produce": "b6074e4a-8327-5f89-a7cb-42f6948f8d37"
+    },
+    "tea": {
+      "seed": "e73e1ef5-c589-5c80-bec5-2dca9f4879e3",
+      "produce": "508085b0-4952-594f-a7e3-24c3d7330d7d"
+    },
+    "chive": {
+      "seed": "8cae49c6-daa3-5437-89f6-c78a551ad9e8",
+      "produce": "db7473a9-71ab-5537-b417-6a3a420974e8"
+    },
+    "oyster": {
+      "seed": "eff46314-ce74-5dbb-b05c-10d8092f1a9b",
+      "produce": "1d976478-9fe6-58de-8f82-0e71fb21c1a5"
+    },
+    "yeast": {
+      "seed": "dd3d1b33-f2b2-5e1c-93f5-51a1ed7bca36",
+      "produce": "6cb8e21c-d1de-5606-b0b4-47bcb62b646f"
+    },
+    "cloud": {
+      "seed": "3c780734-c8b0-5d37-be48-5c7d27334877",
+      "produce": "5989bcfc-4222-50ee-b370-52b71c94fd21"
+    },
+    "veil": {
+      "seed": "b3d24c2b-1a98-50d1-90ee-0befecd44d51",
+      "produce": "57b180c7-f485-5a87-85df-91bc638d601c"
+    },
+    "comet": {
+      "seed": "95f55684-7ebf-59d4-96e2-5672cbcfff19",
+      "produce": "c19a98f6-2468-5690-adfa-00da77d982dd"
+    },
+    "pear": {
+      "seed": "3e0f4a97-1a1b-5beb-84e8-e1dc2dfd53b2",
+      "produce": "ead7f4bb-9653-50db-98ab-ac464b8bf7e3"
+    },
+    "saffron": {
+      "seed": "f2718b01-0936-551c-9e3d-a2bcfe47719e",
+      "produce": "a9e9fb07-8390-5ff5-9bfe-d62f1ea66b9d"
+    },
+    "star": {
+      "seed": "c5aa2c48-3e6b-5ae6-8fb0-c9c858b0c35f",
+      "produce": "70e07194-a93e-519b-a1dc-2090c7c0e2d2"
+    },
+    "lace": {
+      "seed": "ecb47fd5-ab7b-5d6a-b01b-f056f2495d9f",
+      "produce": "1928d5b0-bfe5-5e58-a9ce-9eabb40f66c6"
+    },
+    "pearl": {
+      "seed": "43979c51-d15a-5076-991c-e7e708b8d109",
+      "produce": "491f9ac2-4eaf-5ca2-a6d4-1accff4fae00"
+    },
+    "vanilla": {
+      "seed": "88f5e8dc-2830-585c-b130-5fe6290bc93d",
+      "produce": "efcbbb38-caf2-5b71-b2ca-7a602558daeb"
+    },
+    "azure": {
+      "seed": "fc05da64-9082-55a2-963e-8ef9681c1f79",
+      "produce": "9e23af41-836e-5a3f-846a-4bbb257a87b5"
+    }
+  },
+  "prep": {
+    "flour": "e0d5bc05-d7b7-5198-923e-b55e269ac5ac",
+    "noodles": "5cc03e69-ca25-51b2-8ae9-12182d3d9fdf",
+    "mince": "7848409a-b81c-5bdd-b646-9ee5a0c5484b",
+    "sauce": "9077f49e-7f04-5d22-9adb-b6022e050183",
+    "milk": "ea9d134d-2635-52d8-b34e-2e1a7631061b",
+    "curd": "9d1bf5ac-c6f1-5765-97bb-b957f1334135",
+    "oil": "ffd82c57-7870-599d-a69c-254c4427e33a",
+    "paste": "b1973626-0f99-5a4b-9761-1efb4f77af8c",
+    "wrap": "cf52b20c-057f-5c55-9969-eac86578609b",
+    "chocolate": "97bb34dc-030d-53f8-a761-c40b27360c78",
+    "pickle": "c0f2c80a-9fab-54c0-b87c-2b52790ef2ec",
+    "stock": "54e2e48c-d88d-5917-abb0-7f87aeec65c6",
+    "pesto": "0795bb88-8f95-5e25-b7ca-3b9f42334602",
+    "syrup": "995f2130-0102-5e61-9f9c-fd055770504f",
+    "protein": "ec3ac369-ebb9-539f-bc5b-689a70e014e5",
+    "flakes": "a3c4985c-9371-5d36-a5bf-bd317b5ba525",
+    "oatmeal": "a7427e83-4425-56ce-a44e-31fd94afb52d",
+    "bread": "b8126e1d-b68a-5693-b364-b34ae186c718",
+    "butter": "34184db6-4d60-5419-bb5d-fae83b1b790a",
+    "hummus": "3706e37c-68d6-5185-9108-0d553926af04",
+    "brew": "caf20964-4666-53ac-a7c8-ced2c1bdc02a",
+    "jam": "529412e8-3502-527a-99d3-18f5808cccd3",
+    "spice": "37735993-db18-538d-8885-877f78ea8695",
+    "silk": "8b000a75-3022-525e-b8d6-7d7fa68b8e3a",
+    "crisps": "da911ae9-4420-5225-8d66-6902c0341de9",
+    "cream": "92e99f85-bf76-583f-9e18-3fb520130dba",
+    "kraut": "d26bcd0b-dd15-546c-a24e-1d7524df1b3f",
+    "jerky": "f677acab-878c-5413-8233-79a28da28575"
+  },
+  "meals": {
+    "0": "bc8278ed-d428-5e7b-84c2-47e7cc488de3",
+    "1": "4ad6005e-0118-573a-88c8-8103ca690494",
+    "2": "6e5d3926-9b9a-5407-ac5d-0135f3f7f547",
+    "3": "81963602-20a0-5f16-868a-7e19bdc3e1b9",
+    "4": "1acb89d8-a903-57e3-ac15-55ac624cacc9",
+    "5": "405edaca-ea55-53c3-b29b-e02c2a421add",
+    "6": "1afd04ba-8777-5112-a4e0-4ae528b5f336",
+    "7": "f1ff5675-66fb-53c9-8bd5-f9bd95a332ec",
+    "8": "baf52c68-1c74-5fd2-9c1c-9d6a81a31935",
+    "9": "c2cec040-3f3d-5044-b078-633754ff9e56",
+    "10": "35899ed8-c63e-5eb7-81df-753f45bcc679",
+    "11": "8e73615b-2e09-5f9b-aced-fa7e29c7f83c",
+    "12": "eddda0be-1cab-51e2-81ea-229a16e1acdf",
+    "13": "0bcb6f4c-538e-559e-b869-655a9604d3b5",
+    "14": "998e1069-cd3a-5f99-97e8-2079b1c7ce7b",
+    "15": "dd079f75-3986-588d-8c33-265d23e787df",
+    "16": "f44c3b4d-fa55-5c2b-9c58-194442120f12",
+    "17": "b2b5bab6-1aab-5a1d-9738-b974ffd17308",
+    "18": "f5b8f2ba-5819-55c4-b0dd-f25292750759",
+    "19": "0afd4a55-29a5-5511-9d67-6e37a8ccc744",
+    "20": "6574522f-c1e7-5f70-95e3-9b4c67cc27bf",
+    "21": "0edd5faa-a6be-5ccb-9125-984f9bf9ebfc",
+    "22": "4ca90e42-c781-5737-bea1-d03f503a73e3",
+    "23": "61ebed68-0fb8-5455-a7a6-1799e4fd30ce",
+    "24": "6f64bae8-3159-54b2-be4f-b790c62bc055",
+    "25": "f7df48cc-b8cc-5ecc-9227-6312837eb61f",
+    "26": "71f5ee7d-78e2-520e-8e23-054ef5c5b4c8",
+    "27": "5be4eb31-2aec-5683-94b3-8469a5d2abd3",
+    "28": "5e76695e-cb84-5516-b707-badc6c5907e7",
+    "29": "1b5e224a-758c-543d-a37c-c922ef505653",
+    "30": "59cec1f7-bda2-543a-8fc3-d9ea46fe80ef",
+    "31": "4a0a3726-4d63-5b69-bcee-9f30e890f477",
+    "32": "8380dab8-156e-5e85-b063-0e807e27680c",
+    "33": "0901a050-09e2-5d88-9049-7078609e2c08",
+    "34": "f33957fe-4ff4-58e6-8a64-d94c41448be0",
+    "35": "3811a86d-9a18-57db-9bd5-443d24f017f4",
+    "36": "044e7d6a-e469-57ef-a086-66d29b08991e",
+    "37": "1fd4658d-5ced-55a7-bdd2-0c3002efb1ec",
+    "38": "c869168a-5048-57ee-a4e2-3b98e8c9ff51",
+    "39": "4d806f7c-721e-54ee-81b6-7574bb1d065b",
+    "40": "40a86f53-1f56-5d66-816a-d694d592c977",
+    "41": "8e0a5ada-31e5-5ce8-85ac-28fee9b5fba2",
+    "42": "ccebbc2e-a4e6-58dd-a7a0-01a28d4002db",
+    "43": "64428feb-31a6-5a9d-b9e5-8de75d46a74c",
+    "44": "b01a6ec6-153a-5439-aaa2-e28ec0cb0768",
+    "45": "f31cc731-d55b-534d-88ca-807000b8dd23",
+    "46": "3e9fb2d0-3009-54a7-b1ee-8ff357c88fe7",
+    "47": "2c2a6809-1aca-5aea-8275-925b85228e51",
+    "48": "09d54b7b-cc66-51fa-bcf0-5000c9b8bdb7",
+    "49": "bb8f151b-64ee-596e-abea-552d622eadfa",
+    "50": "c85dc315-30e6-55ef-b4f6-88b40b6743db",
+    "51": "370758fd-50ee-5152-9f7a-4aafd03529db",
+    "52": "27d652bc-dfdc-520d-a186-a26f4f19f8b3",
+    "53": "d9f162b8-ae64-5591-879c-24b50266f049",
+    "54": "88d4633e-a325-5515-b2a6-54fd9d5b0065",
+    "55": "281cab84-0819-5512-8527-fae74e69b53f",
+    "56": "9027058e-9d1d-5a55-b071-c29d0dd86eab",
+    "57": "9d665e05-b670-5927-ae16-8a468175f972",
+    "58": "2287293d-4e78-538d-84bb-0f5a62671e9b",
+    "59": "e24268a3-c1f6-5e15-8673-c7be886ac2ac",
+    "60": "23367d3a-c71d-523f-8720-680aa1434414",
+    "61": "10c41151-5476-50bc-8fe2-078b5fb7c757",
+    "62": "5849d7e7-48ae-5a41-8709-694f6f6213fa",
+    "63": "9a2ba9f1-ef59-5bf1-bdbb-adc93326104f",
+    "64": "791c6d5b-ca25-5a7c-824d-d5c862eac1ac",
+    "65": "eb45d83e-9f13-51b3-9dd8-2dce40ce2363",
+    "66": "da1cb36b-4642-52b3-ae3f-ba3aa67b6c49",
+    "67": "96d61a84-81d5-5e5d-aad1-880959250455",
+    "68": "5874b03a-e534-5619-a441-0ef0e18b12f0",
+    "69": "b205abca-fb70-5c57-b9c8-e3f693b74b2c",
+    "70": "ec3d9a5e-2b19-5103-8c92-3aea2cd063cf",
+    "71": "ba5d16fd-a5e2-5428-9795-8e293ea2fc49",
+    "72": "8d3485f8-0308-5053-a273-d5d74f64b0ff",
+    "73": "20dc98d2-2982-519e-ba36-b5d7015c36d4",
+    "74": "f1399a47-a845-57ce-88a5-b4b360c4f7f9",
+    "75": "99fcb7bd-5454-5a2c-90ce-273919a7f8aa",
+    "76": "ff9098af-1939-55d4-91bc-36cf56a8bea0",
+    "77": "4e64f8da-6832-524f-ae85-b6fb700c19fa",
+    "78": "3ca4b976-96eb-507f-b05c-97b93dc7eabf",
+    "79": "af7b6e57-4556-5fd8-8178-0e98d48e9ef0",
+    "80": "cd97fa77-21d8-5e89-95c7-b49b87913b5f",
+    "81": "6d32115c-5903-567e-8bfe-403f4c161db9",
+    "82": "470abe0c-da2a-514c-9d91-bfd0aeed3a26",
+    "83": "4aa69359-1ad7-5d8e-a733-fbc4de3bc1cb",
+    "84": "f68677e0-a3e0-5919-8ea5-dbafdc604cf6",
+    "85": "486cf8a8-2e49-5315-a90c-9bfbf3c1928d",
+    "86": "2f6185c8-7aea-5dfc-b93e-41af0d1545b2",
+    "87": "25cc72ee-26a3-5723-87f0-e0ac698bc7f2",
+    "88": "c984716b-2d48-58d5-b87e-284cca6c6550",
+    "89": "523adb1a-ba60-5da5-b3f5-40ba627a51cd",
+    "90": "aaba9f20-00ea-51d6-94fc-b0e74995fd64",
+    "91": "a2c2a4f3-4fa8-5b2e-8e1c-d983d2046cdd",
+    "92": "92ef1948-2e4b-53a3-b5d2-6dfd72b9bb7f",
+    "93": "25f5c3ac-6718-5616-8473-057374eecc1a",
+    "94": "ef15e458-dd19-5a31-bf9b-3a48ed4ee1f2",
+    "95": "2d9952f6-23ac-518e-8d31-c421eda8429a",
+    "96": "943a1a81-2ebe-53d7-9de8-e937c8b094ea",
+    "97": "ac4c1b0c-4991-5b6b-94e1-312e919851ba",
+    "98": "9ad0f680-fb76-5f5a-864a-4fe7e6180474",
+    "99": "8637b151-960f-5748-ab5c-03a2346e8515",
+    "100": "5abdd312-0c12-5d87-95ad-ea07eb526fe8",
+    "101": "7ae97da4-7265-5b68-a876-886f4950a988",
+    "102": "1eaeb3c1-0798-5fe0-9b72-659382408a7a",
+    "103": "f9277f14-dbe2-58da-89df-1904dc3c64ab",
+    "104": "e1c37055-86a0-5f01-b9db-7596f0b38b17",
+    "105": "6dc79624-2805-5564-8c89-a75ac73eddfe",
+    "106": "efdffc24-2e3c-5614-bf4a-3520c674ddb1",
+    "107": "5c29e734-4883-57c1-a4f5-22521314b228",
+    "108": "d8ada2d9-a6be-5aca-8d88-0200b72383ca",
+    "109": "715dac28-2727-5a5f-abcd-26e0d788f4ea",
+    "110": "05818ee5-c0e7-5a9b-90dd-8fceaddae2a0",
+    "111": "68e1cb80-970c-5cc7-aceb-71a99cdf82d4",
+    "112": "7e9ece78-10ac-5f10-8e6d-1939cb4838e6",
+    "113": "b1034fc2-ab31-5e77-94d7-f50ea1b02001",
+    "114": "d8d5d06e-3357-5008-9233-f7367e0f9a1f",
+    "115": "ba1be3d3-8585-53e8-9e09-3d316b1689d5",
+    "116": "7de77d5c-6e8c-59f6-a510-ff9ce2f14f67",
+    "117": "af0dc8bf-a525-52cd-9931-b6a3b7d46157",
+    "118": "32ed3f83-f40c-5776-a721-1f9eea001686",
+    "119": "a8c70fae-2738-5163-a734-8c874e66b9c7",
+    "120": "a2525704-a420-5c41-a753-0dfdd8d2b98e",
+    "121": "5fe975fd-b7f0-5310-bf77-0458af45f886",
+    "122": "a77d49b9-8bb7-557c-8ea2-76f3d07922f3",
+    "123": "0c2f7fec-5359-5788-8acd-b137a4e51467",
+    "124": "0f893072-994f-5f8d-a802-c83651ac8a57",
+    "125": "fcb9e2cc-98fd-5808-a24f-1188b384ce1c",
+    "126": "60fb9e5e-91fe-5a7e-983d-b8c4f0da6850",
+    "127": "674e031e-7b53-5642-b66f-53039e3885b0",
+    "128": "d78b9a94-6d45-5564-b54c-6110c0908fe4",
+    "129": "55771aa5-2192-5a52-a0bb-ca8ebd23b98c",
+    "130": "c47b3957-5694-5a98-b5dc-14b70cb53c17",
+    "131": "b1d7ce88-02a1-5eae-8da2-9e50ea229668",
+    "132": "1b7fa526-6650-5738-ab2a-be2162a8b1d1",
+    "133": "ee90539a-af0e-53c4-afd8-ffcf6243bd62",
+    "134": "7d0b947c-919a-50a2-b51e-949e28174de6",
+    "135": "66dd76ec-74f6-5de5-8e4d-a196c23a9b6f",
+    "136": "527c1fb9-d662-56e0-80a8-ab550c70d1f7",
+    "137": "3225050b-26b8-539a-925d-cbeac47f74bf",
+    "138": "4e9efc4c-970d-51d1-b6bf-aedbbcec548d",
+    "139": "f36faa24-2ade-5714-8875-6a4d08222664",
+    "140": "4ed2608d-76a1-56ca-9d76-88d062eff4e8",
+    "141": "02195e09-742e-5a56-a38d-99abb2ec34b5",
+    "142": "dd0cb7c6-df9c-5238-8d50-1d1d89ff416f",
+    "143": "7ee11ef5-7a7a-5041-b71e-8e24ebc73339",
+    "144": "7ce1b4fa-a0c3-5beb-a438-250f86852b2f",
+    "145": "a0a519dd-ecef-566e-8ad5-fac295d6ee8a",
+    "146": "bc019861-6d55-517b-9b78-780d5ed5a4de",
+    "147": "001d78ce-fbe6-5d35-8986-9be6905553dd",
+    "148": "67a5f452-71bb-5c6b-8a0b-40669e911930",
+    "149": "56095c3d-7a62-5387-94b0-ff534dd8f7f8",
+    "150": "d9fea779-e013-564e-bc7b-8c65811a5b7a",
+    "151": "b18c1749-5f21-5ceb-8562-75bf0a9e60e9",
+    "152": "a79d2977-f7bf-5062-b2ef-eadf928e1081",
+    "153": "287123ec-79c0-5041-94ba-73eba2efaad4",
+    "154": "ff0fff14-9c6a-59e1-836e-23aafc4290c3",
+    "155": "3b0f9670-c2da-50dc-a51e-f7f8eec57275",
+    "156": "882f1ab8-f778-5973-af3c-0c526a0c2f33",
+    "157": "7bbabf5a-ecf7-525b-bc1a-9e3f0a6f1c91",
+    "158": "c69974f3-e8e5-5ab2-b081-94f406a6962b",
+    "159": "ff5f2eec-6956-56ef-8d62-c9dfcabb07bd",
+    "TomatoSalad": "0f2cd54d-bd8f-5d2a-b55f-bce98315de19",
+    "TomatoFlatbread": "2173d47b-5685-537e-b780-a957d7d5c190"
+  },
+  "dead": "855719ab-5bab-56a1-816d-ae53a9c26ab6",
+  "nutrient": "c23fb766-dc62-5f02-89c6-bc84968c882f",
+  "emptyCartridge": "1814cf69-298a-572a-bd50-0057f6f4a0bd",
+  "starters": [
+    "lettuce",
+    "tomato",
+    "wheat",
+    "potato",
+    "soy",
+    "fungus"
+  ]
+}

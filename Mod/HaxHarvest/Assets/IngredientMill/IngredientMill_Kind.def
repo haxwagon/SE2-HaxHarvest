@@ -1,0 +1,20 @@
+{
+  "$Bundles": {
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97",
+    "Game2": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.StreamedUI.Categories.BlockKindDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "55a5e196-f11a-5f54-9891-f5ad1915131c",
+    "Name": "HaxHarvest_IngredientMillName",
+    "Description": "HaxHarvest_IngredientMillDescription",
+    "OrderingPriority": 1,
+    "BlockGroups": [
+      {
+        "Key": "d464f970-ea88-54c6-a98b-103f8a046450",
+        "Value": "51325ad8-9085-520d-849c-93fe5bab2681"
+      }
+    ]
+  }
+}

@@ -9,7 +9,7 @@
     "Guid": "6f3807e9-86d8-52df-92a4-aaf8afc876dd",
     "Name": "HaxHarvest_IceProcessorLargeName",
     "Description": "HaxHarvest_IceProcessorLargeDescription",
-    "OrderingPriority": 3,
+    "OrderingPriority": 8,
     "BlockGroups": [
       {
         "Key": "0b5a52e3-33fd-513a-a532-f6bd31c13baa",

@@ -1,0 +1,22 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.WorldObjects.Items.ItemDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "1d976478-9fe6-58de-8f82-0e71fb21c1a5",
+    "DisplayName": "HaxHarvest_PearlOysterCapsName",
+    "Description": "HaxHarvest_PearlOysterCapsDescription",
+    "Icon": "{G}935b9972-ffd0-51ff-ab20-88f9c4b169ea",
+    "MassPerUnit": 0.1,
+    "Flags": "Stackable",
+    "Type": "Component",
+    "DefaultMetaData": null,
+    "IsRareLoot": false,
+    "ShouldAutoEquip": false,
+    "ShowDiscoveryFanfare": false,
+    "ExplosiveRisk": 0
+  }
+}

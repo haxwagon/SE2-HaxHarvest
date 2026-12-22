@@ -11,6 +11,10 @@
     <Compile Include="../runtime/PlantMesh.cs" />
     <Compile Include="../runtime/PlantLayout.cs" />
     <Compile Include="../../Plugin/WaterGauge.cs" />
+    <None Include="../../catalog.js" Link="catalog.js" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../Plugin/Catalog.g.cs" Link="Catalog.txt" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="../../Mod/HaxHarvest/Assets/CultureCabinet/Geometry/CultureCabinet_collision.gltf"
+          Link="Geometry/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Include="../../Mod/HaxHarvest/Assets/Hydroponic*/Geometry/*_collision.gltf;../../Mod/HaxHarvest/Assets/GardenBed/Geometry/GardenBed_collision.gltf"
           Link="Geometry/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>

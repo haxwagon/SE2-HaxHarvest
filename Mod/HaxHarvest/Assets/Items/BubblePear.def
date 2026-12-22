@@ -1,0 +1,22 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.WorldObjects.Items.ItemDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "ead7f4bb-9653-50db-98ab-ac464b8bf7e3",
+    "DisplayName": "HaxHarvest_BubblePearName",
+    "Description": "HaxHarvest_BubblePearDescription",
+    "Icon": "{G}943d093f-0697-5146-b173-471fbac1b54b",
+    "MassPerUnit": 0.125,
+    "Flags": "Stackable",
+    "Type": "Component",
+    "DefaultMetaData": null,
+    "IsRareLoot": false,
+    "ShouldAutoEquip": false,
+    "ShowDiscoveryFanfare": false,
+    "ExplosiveRisk": 0
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.WorldObjects.Items.ItemDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "54e10b3c-6bdd-5ba8-8ad1-9538db7a9d9e",
+    "DisplayName": "HaxHarvest_RidgeBarleyName",
+    "Description": "HaxHarvest_RidgeBarleyDescription",
+    "Icon": "{G}2ed1b754-c35c-559c-b6d4-3911a5f1906d",
+    "MassPerUnit": 0.1,
+    "Flags": "Stackable",
+    "Type": "Component",
+    "DefaultMetaData": null,
+    "IsRareLoot": false,
+    "ShouldAutoEquip": false,
+    "ShowDiscoveryFanfare": false,
+    "ExplosiveRisk": 0
+  }
+}

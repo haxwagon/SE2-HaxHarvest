@@ -1,0 +1,22 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.WorldObjects.Items.ItemDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "eff46314-ce74-5dbb-b05c-10d8092f1a9b",
+    "DisplayName": "HaxHarvest_OysterCartridgeName",
+    "Description": "HaxHarvest_OysterCartridgeDescription",
+    "Icon": "{G}eaf38797-f1e1-53f0-8ac2-207e97fbbe6c",
+    "MassPerUnit": 0.15,
+    "Flags": "Stackable",
+    "Type": "Component",
+    "DefaultMetaData": null,
+    "IsRareLoot": false,
+    "ShouldAutoEquip": false,
+    "ShowDiscoveryFanfare": false,
+    "ExplosiveRisk": 0
+  }
+}

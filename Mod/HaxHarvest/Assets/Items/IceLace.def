@@ -1,0 +1,22 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.WorldObjects.Items.ItemDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "1928d5b0-bfe5-5e58-a9ce-9eabb40f66c6",
+    "DisplayName": "HaxHarvest_IceLaceName",
+    "Description": "HaxHarvest_IceLaceDescription",
+    "Icon": "{G}beb9cfc4-8a58-5960-bffb-7d03c2af4ee6",
+    "MassPerUnit": 0.075,
+    "Flags": "Stackable",
+    "Type": "Component",
+    "DefaultMetaData": null,
+    "IsRareLoot": false,
+    "ShouldAutoEquip": false,
+    "ShowDiscoveryFanfare": false,
+    "ExplosiveRisk": 0
+  }
+}

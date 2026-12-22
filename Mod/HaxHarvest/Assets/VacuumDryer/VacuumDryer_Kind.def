@@ -1,0 +1,20 @@
+{
+  "$Bundles": {
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97",
+    "Game2": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.StreamedUI.Categories.BlockKindDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "b17474f9-5cbf-5be2-aa23-4a0f2b2495d2",
+    "Name": "HaxHarvest_VacuumDryerName",
+    "Description": "HaxHarvest_VacuumDryerDescription",
+    "OrderingPriority": 5,
+    "BlockGroups": [
+      {
+        "Key": "f3b73cd2-a36b-585e-9d9c-cfc9cb6b279a",
+        "Value": "51325ad8-9085-520d-849c-93fe5bab2681"
+      }
+    ]
+  }
+}

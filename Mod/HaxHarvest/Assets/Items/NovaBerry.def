@@ -1,0 +1,22 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.WorldObjects.Items.ItemDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "ff39a6e3-7e7a-5ed4-955c-1526116bfeb7",
+    "DisplayName": "HaxHarvest_NovaBerryName",
+    "Description": "HaxHarvest_NovaBerryDescription",
+    "Icon": "{G}3043c2f1-94ff-55fc-94ac-c6551339608e",
+    "MassPerUnit": 0.125,
+    "Flags": "Stackable",
+    "Type": "Component",
+    "DefaultMetaData": null,
+    "IsRareLoot": false,
+    "ShouldAutoEquip": false,
+    "ShowDiscoveryFanfare": false,
+    "ExplosiveRisk": 0
+  }
+}

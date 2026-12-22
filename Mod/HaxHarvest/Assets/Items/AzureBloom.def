@@ -1,0 +1,22 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.WorldObjects.Items.ItemDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "9e23af41-836e-5a3f-846a-4bbb257a87b5",
+    "DisplayName": "HaxHarvest_AzureBloomName",
+    "Description": "HaxHarvest_AzureBloomDescription",
+    "Icon": "{G}574764ec-5b0f-5619-a8a2-42da019cb0ef",
+    "MassPerUnit": 0.04,
+    "Flags": "Stackable",
+    "Type": "Component",
+    "DefaultMetaData": null,
+    "IsRareLoot": false,
+    "ShouldAutoEquip": false,
+    "ShowDiscoveryFanfare": false,
+    "ExplosiveRisk": 0
+  }
+}

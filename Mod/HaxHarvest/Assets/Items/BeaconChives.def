@@ -1,0 +1,22 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.WorldObjects.Items.ItemDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "db7473a9-71ab-5537-b417-6a3a420974e8",
+    "DisplayName": "HaxHarvest_BeaconChivesName",
+    "Description": "HaxHarvest_BeaconChivesDescription",
+    "Icon": "{G}ef3343e6-c165-5326-9b73-1db511a2b328",
+    "MassPerUnit": 0.04,
+    "Flags": "Stackable",
+    "Type": "Component",
+    "DefaultMetaData": null,
+    "IsRareLoot": false,
+    "ShouldAutoEquip": false,
+    "ShowDiscoveryFanfare": false,
+    "ExplosiveRisk": 0
+  }
+}

@@ -2,7 +2,7 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict')
 const read=name=>fs.readFileSync(name,'utf8')
 const src=['catalog.js','farms.js','art.js','brief.js']
-const data=vm.runInNewContext(read(src[0])+'\n'+read(src[1])+'\n'+read(src[2])+'\n({studies,buffs,plants,crops,devices,prep,dishes,expand,grow,reward,meal,installView,specimen,crewPlan,pumpCount,origins,totals,orderPlan,cultivation,profiles})')
+const data=vm.runInNewContext(read(src[0])+'\n'+read(src[1])+'\n'+read(src[2])+'\n({methods,studies,buffs,plants,crops,devices,blockGroups,prep,dishes,expand,grow,reward,meal,installView,specimen,crewPlan,pumpCount,origins,totals,orderPlan,cultivation,profiles})')
 const {plants,crops,devices,prep,dishes,expand,grow,reward,meal,installView,specimen}=data
 const checkSvg=s=>assert.ok(s.startsWith('<svg')&&!/NaN|undefined|Infinity/.test(s))
 const used=new Set()
@@ -19,12 +19,16 @@ for(const [name,[,base,group,rule,master]] of Object.entries(data.buffs)){
  const choices=dishes.filter(d=>d.buff===name)
  assert.equal(choices.length,5,name)
  assert.ok(rule && group && base<master && master<=40)
- for(const dish of choices)assert.equal(reward(dish,4,5).pct,master*1.25)
+ for(const dish of choices)assert.equal(reward(dish,4,5).pct,Math.min(master*1.25,dish.type.cap))
 }
 assert.equal(dishes.filter(d=>data.buffs[d.buff][2]==='Combat').length,30)
 const plates={}
 const {studies}=data
-assert.equal(devices.length,14)
+assert.equal(devices.length,25)
+const guideGroups=Array.from(data.blockGroups,([name,,indices])=>[
+ name,Array.from(indices,i=>studies[devices[i][7]].replace(/-fit$/,''))
+])
+assert.deepEqual(guideGroups,require('./tools/sdk-catalog.cjs').groups,'Equipment guide must match the four G-menu groups')
 for(const d of devices){
  const sizes=d[2].replace(/ m$/,'').split(' × ').map(Number)
  assert.equal(sizes.length,3,d[0])
@@ -71,18 +75,18 @@ for(const sun of [0,25,50,75,100]){
  }
 }
 assert.deepEqual([0,1,2,3,4].map(i=>reward(dishes[0],i).pct),[8,14,22,30,40])
-assert.equal(reward(dishes[0],4).mins,27)
+assert.equal(reward(dishes[0],4).mins,43)
 assert.equal(reward(dishes[0],4,5).pct,50)
-assert.equal(reward(dishes[0],4,5).mins,29.7)
+assert.equal(reward(dishes[0],4,5).mins,45)
 assert.deepEqual([0,.1,2,2.01,4].map(data.pumpCount),[0,1,1,2,2])
 assert.equal(grow(crops.lettuce,0).minutes,12)
 assert.equal(grow(crops.lettuce,0).ice,.75)
 assert.ok(grow(crops.wheat,.29).reason&&grow(crops.sky,.11).reason)
 assert.ok(!grow(crops.wheat,.3).reason&&!grow(crops.sky,.1).reason)
-assert.equal(data.crewPlan(dishes[0],2,1,4).servings,4)
-assert.equal(data.crewPlan(dishes[0],2,1,4).coverage,88)
+assert.equal(data.crewPlan(dishes[0],2,1,4).servings,2)
+assert.equal(data.crewPlan(dishes[0],2,1,4).coverage,132)
 assert.equal(data.crewPlan(dishes[0],2,1,1).coverage,0)
-for (const [g,expected] of [[0,74],[1,95]]){
+for (const [g,expected] of [[0,92],[1,77]]){
  const count=dishes.filter(d=>Object.keys(expand(d.parts).raw).every(k=>k==='ice'||!grow(crops[k],g).reason)).length
  assert.equal(count,expected)
 }
@@ -91,7 +95,20 @@ assert.equal(dishes.length,160)
 assert.equal(new Set(dishes.map(d=>d.name)).size,dishes.length)
 assert.equal(new Set(dishes.map(d=>JSON.stringify(Object.entries(d.parts).sort()))).size,dishes.length)
 assert.equal(new Set(plants.map(c=>c.id)).size,plants.length)
-assert.deepEqual([...data.totals],[45,50,29,36])
+assert.deepEqual([...data.totals],[45,32,47,36])
+const ranges={Ration:[20,35,10,20,180,720,20,.15],Fresh:[35,55,20,30,3,7,40,.5],Gourmet:[50,80,30,45,1,3,50,.8]}
+for(const [tier,counts] of Object.entries({Ration:[17,0,15,0],Fresh:[28,32,32,0],Gourmet:[0,0,0,36]})){
+ const list=dishes.filter(d=>d.tier===tier)
+ assert.deepEqual(counts.map((_,i)=>list.filter(d=>data.origins[d.i]===i).length),counts)
+ const [low,high,min,max,first,last,cap,kg]=ranges[tier]
+ for(const d of list){
+  assert.ok(d.food>=low&&d.food<=high&&d.days>=first&&d.days<=last&&d.type.kg===kg,d.name)
+  for(let grade=1;grade<=5;grade++)for(let rank=0;rank<=4;rank++){
+   const p=reward(d,rank,grade)
+   assert.ok(p.pct<=cap&&p.mins>=min&&p.mins<=max,d.name)
+  }
+ }
+}
 const {cultivation,orderPlan}=data
 assert.equal(cultivation(crops.oats,.38,'Bed',0,0,75,4).grade,5)
 assert.equal(cultivation(crops.wheat,.38,'Bed',0,0,25,2).grade,1)
@@ -135,16 +152,16 @@ for(const [freight,life] of [90,360,480].entries()){
 for(const [key,name] of Object.entries(studies)){
  plates[key]='data:image/png;base64,'+fs.readFileSync('models/'+name+'.png').toString('base64')
 }
-for(const crop of ['lettuce','tomato','wheat']){
+for(const crop of ['lettuce','tomato','wheat','crop-atlas']){
  plates[crop]='data:image/png;base64,'+fs.readFileSync('botany/'+crop+'.png').toString('base64')
 }
 const html=read('index.html').replace('<link rel="stylesheet" href="field.css">',()=>'<style>'+read('field.css')+'</style>').replace(/<script src="(.*?)"><\/script>/g,(_,f)=>'<script>'+read(f).replace('/* embedded plates */{}',()=>JSON.stringify(plates))+'</script>')
-assert.equal(html.match(/data:image\/(?:webp|png);base64/g).length,devices.length+3)
+assert.equal(html.match(/data:image\/(?:webp|png);base64/g).length,devices.length+4)
 assert.doesNotMatch(html,/<script src=|<link rel="stylesheet"/)
 // Share the same recipe identities and power curves with the standalone plugin.
 const role=name=>name.replaceAll(' ','')
-const rows=dishes.map(d=>`        new(${JSON.stringify(d.name)}, Benefit.${role(d.buff)}, ${d.food}, ${d.mins}, ${data.buffs[d.buff][1]}, ${data.buffs[d.buff][4]}),`)
-const generated=`// Generated by build.cjs from catalog.js. See Kitchen.cs for the playable subset and trial dishes.
+const rows=dishes.map(d=>`        new(${JSON.stringify(d.name)}, Benefit.${role(d.buff)}, ${d.food}, ${d.mins}, ${d.base}, ${d.master}, MealType.${d.tier}, ${d.days}, FarmOrigin.${['Either','Surface','Space','Both'][data.origins[d.i]]}),`)
+const generated=`// Generated by build.cjs from catalog.js. See Catalog.g.cs for the playable products.
 namespace HaxHarvest;
 internal enum Benefit { None, ${Object.keys(data.buffs).map(role).join(', ')} }
 internal static class Menu
@@ -156,6 +173,7 @@ ${rows.join('\n')}
 }
 `
 fs.writeFileSync('Plugin/Meals.g.cs',generated)
+require('./compile-catalog.cjs')({read,plants,prep,dishes,methods:data.methods,data,role,assert,fs})
 fs.mkdirSync('bin',{recursive:true})
 const cases=[]
 for(const d of dishes)for(let rank=0;rank<5;rank++)for(let grade=1;grade<=5;grade++){

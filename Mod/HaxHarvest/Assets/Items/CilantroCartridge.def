@@ -1,0 +1,22 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.WorldObjects.Items.ItemDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "f298f04c-0d86-5e43-92c1-69c8f7443dda",
+    "DisplayName": "HaxHarvest_CilantroCartridgeName",
+    "Description": "HaxHarvest_CilantroCartridgeDescription",
+    "Icon": "{G}9ea2ff7c-6f1f-5f83-bbf1-2b12801020be",
+    "MassPerUnit": 0.15,
+    "Flags": "Stackable",
+    "Type": "Component",
+    "DefaultMetaData": null,
+    "IsRareLoot": false,
+    "ShouldAutoEquip": false,
+    "ShowDiscoveryFanfare": false,
+    "ExplosiveRisk": 0
+  }
+}

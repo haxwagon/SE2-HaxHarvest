@@ -6,7 +6,7 @@ import math,sys,bpy
 from math import cos,sin,pi
 from mathutils import Vector
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-import sdk,soil
+import sdk,soil,equipment,compact,lab
 
 # Blender X right, Y rear, Z up. All dimensions in mm, Z zero at the mounting plane.
 # A face frame uses horizontal, vertical, outward distance. All are right handed.
@@ -83,7 +83,7 @@ def plate(m,x,z,w,h,lo,hi,c=0,b=0,name="Panel"):
     if b and lod==0:
         layers.append((hi-b,outer))
         outer=outline(w-2*b,h-2*b,max(1,c-.6*b) if c else 0)
-    if (lod>=2 or (key=='Kitchen' and lod==1)) and c:
+    if (lod>=2 or ((key=='Kitchen' or key in equipment.specs or key in compact.specs or key in lab.specs) and lod==1)) and c:
         layers=[(lo,outline(w,h,0))]
         outer=outline(w,h,0)
     layers.append((hi,outer))
@@ -111,7 +111,8 @@ glyphs={'A':'699F999','C':'7888887','D':'E99999E','E':'F88E88F','F':'F88E888',
         'O':'6999996','P':'E99E888','R':'E99EA99','S':'788611E','T':'E444444',
         'U':'9999996','Y':'9996444','W':'9999FF9','B':'E99E99E','N':'9DDBB99',
         'V':'9999966','K':'99ACCA9','X':'9966699','Z':'F12488F',
-        '0':'6999996','3':'E11611E','1':'4C4444E','2':'691248F','4':'999F111','/':'1122448'}
+        '0':'6999996','3':'E11611E','1':'4C4444E','2':'691248F','4':'999F111','/':'1122448',
+        '5':'F88E11E','6':'688E996','7':'F112444','8':'6996996','9':'6997116'}
 def label(word,x,z,d,p=4,m=None):
     if lod:return
     for i,ch in enumerate(word):
@@ -418,7 +419,26 @@ def fit_crop():
         crop=(['wheat','tomato','wheat','tomato'] if gardenbed else ['lettuce','tomato','lettuce','tomato'])[i]
         if key=='HydroponicPod':
             crop='tomato'
-        if not gardenbed and i==0:
+        if key=='CompactGardenBed':
+            crop='tomato'
+            for age in range(5):
+                for quality in range(4):
+                    for px,py,pz in crops.make(crop,age,quality)[0]:
+                        assert max(abs(px),abs(py))*.78<.217
+        elif key=='CulturePod':
+            crop='fungus'
+            for species in ('fungus','miso','oyster','yeast'):
+                for age in range(5):
+                    for quality in range(4):
+                        for px,py,pz in crops.make(species,age,quality)[0]:
+                            assert abs(px)*.8<.210 and abs(py)<.20 and pz<.410
+        elif key=='CultureCabinet':
+            crop=('fungus','miso','oyster','yeast')[i]
+            for age in range(5):
+                for quality in range(4):
+                    for px,py,pz in crops.make(crop,age,quality)[0]:
+                        assert abs(px)<.26 and abs(py)<.20 and pz<.410,(crop,age,quality,px,py,pz)
+        elif not gardenbed and i==0:
             # Verify both species at every growth stage and mesh resolution.
             for species in ('lettuce','tomato'):
                 for age in range(5):
@@ -444,6 +464,15 @@ def fit_crop():
             ob.location=(x+dx,y,.47 if gardenbed else .600)
             ob.rotation_euler.z=(i*1.83+j*2.4) if cluster else i*pi if gardenbed else 0
             ob.scale=(.50,.50,.95) if cluster else (.78 if key=='HydroponicPod' else 1,.78,1)
+            if key=='CultureCabinet':
+                ob.location=(-.330 if i%2==0 else .330,-.250,.750+.650*(i//2))
+                ob.scale=(1,1,1)
+            if key=='CulturePod':
+                ob.location=(0,0,.750)
+                ob.scale=(.8,1,1)
+            elif key=='CompactGardenBed':
+                ob.location=(0,0,.470)
+                ob.scale=(.78,.78,1)
             for m in palette.values():mesh.materials.append(m)
             for f,k in zip(mesh.polygons,names):
                 f.material_index=list(palette).index(k)
@@ -604,14 +633,20 @@ def kitchen():
 
 def capture():
     global side
-    if lod==3 and key in ['Kitchen','IceProcessorLarge']:
+    if lod==3 and key in ['Kitchen','IceProcessorLarge','GeneticsLab']:
         side='T'
         profile(white,0,0,[(0,outline(W,D,110)),(H,outline(W,D,110))])
     elif lod>=3:
         side='T'
         plate(white,0,0,W,D,0,H)
     else:
-        if key=='Kitchen':
+        if key in lab.specs:
+            lab.complete(sys.modules[__name__])
+        elif key in compact.specs:
+            compact.complete(sys.modules[__name__])
+        elif key in equipment.specs:
+            equipment.complete(sys.modules[__name__])
+        elif key=='Kitchen':
             kitchen()
         else:
             cabinet()
@@ -620,10 +655,21 @@ def capture():
             else:growhouse()
     return export_mesh()
 
-def export_mesh():
+def export_mesh(construction=False):
     verts=[];faces=[];slots=[]
     for ob in scene.objects:
         mesh=ob.data
+        if key=='CompactGardenBed':
+            # Sub-metre models have tighter mesh-part limits (4 / 3 / 1 / 1).
+            # Apply remaps in the Blender scene as well as the SDK export.
+            m=ob.active_material
+            if lod>=2:m=grey if construction else white
+            elif construction:
+                m={white:trim,seal:dark,glow:trim}.get(m,m)
+            else:
+                m={grey:dark,trim:white,seal:dark,glow:white}.get(m,m)
+                if lod and m==earth:m=dark
+            ob.active_material=m
         off=len(verts)
         for v in mesh.vertices:
             x,y,z=v.co
@@ -636,11 +682,12 @@ def export_mesh():
             faces.append(tuple(i+off for i in tri.vertices))
             slots.append(mat)
     print('Budget',key,lod,len(faces),len(set(slots)),flush=True)
+    if key=='CompactGardenBed':assert len(set(slots))<=[4,3,1,1][lod]
     return verts,faces,slots
 
 def preview():
     scene.render.engine='CYCLES'
-    scene.cycles.samples=12
+    scene.cycles.samples=6 if key in compact.specs else 8 if key in equipment.specs or key in lab.specs else 12
     scene.cycles.min_transparent_bounces=8
     scene.cycles.use_denoising=True
     scene.render.resolution_percentage=100
@@ -662,30 +709,50 @@ def preview():
     scene.camera=cam=bpy.context.object
     cam.data.type='ORTHO'
     cam.data.ortho_scale=max(W*.00147,H*.00107+D*.00062)
-    def view(axis,size,path):
-        cam.location=Vector(axis)*3+Vector((0,0,H*.0005))
+    def view(axis,size,path,focus=None):
+        cam.location=Vector(axis)*3+Vector((0,0,H*.0005 if focus is None else focus))
         cam.rotation_euler=(-Vector(axis)).to_track_quat('-Z','Y').to_euler()
         scene.render.resolution_x=scene.render.resolution_y=size
         scene.render.filepath=str(path)
         bpy.ops.render.render(write_still=True)
     icon=dest/(key+'_Icon.png')
+    if key in lab.specs and '--window-only' in args:
+        # Straight-on optics inspection. Keep the microscope, slide and seed
+        # carrier in one plane of view, clear of the steel corner supports.
+        mini=key=='CompactGeneticsLab'
+        cam.data.ortho_scale=.635 if mini else 1.715
+        view((.09,-1.73,.19),800,source/(key+'-window.png'),1.120 if mini else 1.204)
+        return
     if '--previews' not in args:
-        view((.7,-1.5,.9 if gardenbed else .73),200,icon)
+        view((.7,-1.5,.96 if gardenbed or key in ('CompactIngredientMill','CompactGardenBed') or (H==1000 and key not in compact.specs) else .65 if key in compact.specs else .73),200,icon)
         sdk.metadata(icon)
     if '--icons-only' not in sys.argv:
-        view((.84,-1.52,.69),1100,source/(key+'.png'))
+        view((.84,-1.52,1.05 if H==1000 and key not in compact.specs or key=='CompactGardenBed' else .69),900 if key in compact.specs else 1100,source/(key+'.png'))
         view((1,.84,-.86),750,source/(key+'-ports.png'))
         bpy.context.preferences.filepaths.save_version=0
         scene.render.filepath='//'+key+'.png'
         bpy.ops.wm.save_as_mainfile(filepath=str(source/(key+'.blend')),compress=True)
         if '--fit' in args and cells:
             fit_crop()
-            view((.64,-1.57,.88 if gardenbed else .48),1100,source/(key+'-fit.png'))
+            fit=source/(key+'-fit.png')
+            if key=='CompactGardenBed':
+                cam.data.ortho_scale=1.52
+                view((.64,-1.57,.65),900,fit,.613)
+            else:
+                view((.64,-1.57,.88 if gardenbed else .14 if key in ('CultureCabinet','CulturePod') else .48),1100,fit)
 
 source=Path(__file__).resolve().parent
 specs={'Kitchen':(2500,1000,2500,0),'HydroponicPod':(500,500,1500,1),'IceProcessor':(500,500,1500,0),'IceProcessorLarge':(1500,1500,2000,0),
        'GardenBed':(2500,500,500,4),'HydroponicRack':(2500,500,1500,4)}
+specs.update(equipment.specs)
+specs.update(compact.specs)
+specs.update(lab.specs)
 args=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
+if '--window-only' in args:
+    targets=[s for s in args if not s.startswith('-')]
+    if any(k not in lab.specs for k in targets):
+        raise ValueError('--window-only accepts only GeneticsLab and CompactGeneticsLab')
+    if not targets:args.extend(lab.specs)
 for key in ([s for s in args if not s.startswith('-')] or list(specs)) if __name__=='__main__' else []:
     W,D,H,cells=specs[key]
     gardenbed=key=='GardenBed'
@@ -697,14 +764,14 @@ for key in ([s for s in args if not s.startswith('-')] or list(specs)) if __name
         folder.mkdir(parents=True,exist_ok=True)
         soil.generate()
     variants=[]
-    budgets=[10000,1999,399,32]+([12] if key in ['Kitchen','IceProcessorLarge'] else [])
+    budgets=[10000,1999,399,32]+([12] if key in ['Kitchen','IceProcessorLarge','GeneticsLab'] else [])
     for lod in range(len(budgets)):
         setup()
         variants.append(capture())
     for data,budget in zip(variants,budgets):
         assert len(data[1])<=budget,(key,len(data[1]),budget)
     if '--dry-run' in args:continue
-    if '--previews' not in args:
+    if '--previews' not in args and '--window-only' not in args:
         folder.mkdir(parents=True,exist_ok=True)
         sdk.metadata(folder)
         sdk.build(folder,key,variants,[(pivot,[W*.001,H*.001,D*.001])])

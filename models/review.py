@@ -9,18 +9,34 @@ import sdk
 rows=[('HydroponicPod','Hydroponic Pod'),('HydroponicRack','Hydroponic Rack'),
       ('GardenBed','Garden Bed'),('IceProcessor','Ice Processor  /  Small'),
       ('IceProcessorLarge','Ice Processor  /  Large'),('Kitchen','Kitchen')]
+sheet='Construction'
+if '--labs' in sys.argv:
+    sheet='Labs'
+    rows=[('GeneticsLab','Genetics Lab'),('CompactGeneticsLab','Compact Genetics Lab')]
+if '--compact' in sys.argv:
+    sheet='Compact'
+    rows=[('CompactGardenBed','Garden Bed'),('CulturePod','Culture Pod'),
+          ('CompactIngredientMill','Ingredient Mill'),('CompactGalley','Galley'),
+          ('CompactFermenter','Fermenter'),('CompactVacuumDryer','Vacuum Dryer'),
+          ('CompactColdLocker','Cold Locker'),('CompactNutrientRecycler','Nutrient Recycler'),
+          ('CompactMealDispenser','Meal Dispenser')]
+if '--equipment' in sys.argv:
+    sheet='Equipment'
+    rows=[('CultureCabinet','Culture Cabinet'),('IngredientMill','Ingredient Mill'),
+          ('PrepCounter','Prep Counter'),('Fermenter','Fermenter'),('VacuumDryer','Vacuum Dryer'),
+          ('ColdLocker','Cold Locker'),('NutrientRecycler','Nutrient Recycler'),('MealDispenser','Meal Dispenser')]
 stages=[('_Foundation','01    FOUNDATION'),('_Assembly','02    ASSEMBLY'),('','03    COMPLETE')]
 b.setup()
 scene=b.scene
 scene.render.engine='CYCLES'
-scene.cycles.samples=9
+scene.cycles.samples=4 if sheet=='Compact' else 5 if sheet in ('Equipment','Labs') else 9
 scene.cycles.min_transparent_bounces=8
 scene.cycles.use_denoising=True
 scene.render.image_settings.file_format='PNG'
 scene.render.resolution_percentage=100
-scene.render.resolution_x=1800
+scene.render.resolution_x=1450 if sheet=='Compact' else 1800
 height=20+(len(rows)-5)*3.53
-scene.render.resolution_y=round(height*117)
+scene.render.resolution_y=round(height*117*scene.render.resolution_x/1800)
 scene.view_settings.look='AgX - Medium High Contrast'
 scene.world=bpy.data.worlds.new('Studio')
 scene.world.color=(.39,.44,.53)
@@ -63,10 +79,10 @@ def bar(x,y,w,h,material,depth=2.5):
     obj.visible_glossy=False
     data.materials.append(material)
 
-bar(0,0,20,height+5,bg,-4)
+bar(0,10-height/2,20,height+5,bg,-4)
 bar(-6.99,9.16,.068,.58,accent)
 heading('HaxHarvest',-6.82,9.18,.61,light)
-heading('SPACE ENGINEERS 2    /    CONSTRUCTION STAGES',6.95,9.13,.231,dim,'RIGHT')
+heading('SPACE ENGINEERS 2    /    '+('COMPACT MACHINES' if sheet=='Compact' else 'CONSTRUCTION STAGES'),6.95,9.13,.231,dim,'RIGHT')
 bar(0,8.73,13.98,.015,line)
 for col,(_,title) in enumerate(stages):heading(title,(col-1)*4.74,8.37,.243,accent,'CENTER')
 
@@ -84,7 +100,7 @@ def place(key,stage,x,y):
             link=b.earth.node_tree.links.new
             def sample(kind):
                 n=node.new('ShaderNodeTexImage')
-                n.image=bpy.data.images.load(str(file.parent/('Soil_'+kind+'.png')))
+                n.image=bpy.data.images.load(str(sdk.assets/'GardenBed'/'Geometry'/('Soil_'+kind+'.png')))
                 if kind=='normal':n.image.colorspace_settings.name='Non-Color'
                 n.image.pack()
                 n.image.filepath='//../Mod/HaxHarvest/Assets/GardenBed/Geometry/Soil_'+kind+'.png'
@@ -94,7 +110,7 @@ def place(key,stage,x,y):
             link(sample('normal'),normal.inputs[1])
             link(normal.outputs[0],node.get('Principled BSDF').inputs['Normal'])
     offset=Vector([.125,0 if depth%500 else -.125,0 if height%500 else .125])
-    axis=Vector((.74,-1.63,.92 if key=='GardenBed' else .65)).normalized()
+    axis=Vector((.74,-1.63,1.05 if height==1000 and depth==1000 else .92 if height==500 else .65)).normalized()
     u=Vector((0,0,1)).cross(axis).normalized()
     v=axis.cross(u)
     m=Matrix((u,v,axis))
@@ -126,9 +142,9 @@ for axis,energy,color in [((-.65,.97,1.45),4,(1,.92,.82)),((1,.53,.86),3,(.78,.9
 bpy.ops.object.camera_add(location=(0,10-height/2,16))
 scene.camera=cam=bpy.context.object
 cam.data.type='ORTHO'
-cam.data.ortho_scale=height
+cam.data.ortho_scale=max(height,1800/117)
 scene.render.use_stamp_filename=False
-scene.render.filepath='//Construction.png'
+scene.render.filepath='//'+sheet+'.png'
 bpy.context.preferences.filepaths.save_version=0
-bpy.ops.wm.save_as_mainfile(filepath=str(b.source/'Construction.blend'),compress=True)
+bpy.ops.wm.save_as_mainfile(filepath=str(b.source/(sheet+'.blend')),compress=True)
 bpy.ops.render.render(write_still=True)

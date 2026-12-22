@@ -81,13 +81,13 @@ const buffs={
  'Builder':["Weld speed",8,"Tools","Finish structural work sooner with the same components.",40],
  'Salvager':["Grind speed",8,"Tools","Strip derelicts faster. Normal recovery rules still apply.",40],
  'Miner':["Hand drill speed",10,"Tools","Cut rock faster with a hand drill. Ore yield per voxel stays fixed.",40],
- 'Pilot':["Suit jetpack efficiency",8,"EVA","Spend less hydrogen per impulse, including braking.",32],
+ 'Pilot':["Suit jetpack efficiency",8,"EVA","Reduce fuel or energy use by the suit jetpack, including braking.",32],
  'Runner':["Sprint endurance",12,"Travel","Increase continuous sprint time on foot.",40],
  'Keeper':["Slower hunger loss",20,"Survival","Reduce hunger drain even while working. The clock keeps running.",40],
  'Grower':["Faster manual tending",15,"Farm","Finish pruning, pollination and hand tending faster.",40],
  'Cook':["Faster attended prep",15,"Kitchen","Shorten hands-on prep at a staffed station.",40],
  'Boarder':["Reload speed",10,"Combat","Swap magazines faster on foot. Interrupting the reload cancels the swap normally.",40],
- 'Sentinel':["Recoil recovery",12,"Combat","Steady a held weapon sooner between shots. The first shot and spread stay unchanged.",40],
+ 'Sentinel':["Recoil control",12,"Combat","Reduce the camera kick of a handheld weapon. Projectile spread stays unchanged.",40],
  'Bulwark':["Blast resistance",6,"Combat","Reduce explosion damage to the wearer. Hull damage and knockback stay unchanged.",20],
  'Skirmisher':["Weapon draw speed",15,"Combat","Switch from tool to personal weapon faster. Fire rate stays unchanged.",40],
  'Vanguard':["Projectile resistance",4,"Combat","Take less damage from small arms. Excludes explosions, ship weapons and collisions.",16],
@@ -96,202 +96,232 @@ const buffs={
  'Second wind':["Emergency healing",8,"Recovery","Once below 25% health, recover this share of missing health over 12 seconds. A hit cancels recovery. Cooldown 10 minutes.",32],
  'Breather':["Oxygen savings",8,"EVA","Slow suit oxygen consumption in vacuum. An empty tank still runs out.",32],
  'Technician':["Hand tool efficiency",10,"Tools","Use less suit energy per second while drilling, grinding or welding.",40],
- 'Lamplighter':["Suit light efficiency",20,"Exploration","Keep a helmet light on longer for the same battery charge.",40],
+ 'Lamplighter':["Suit light efficiency",20,"Exploration","Reduce suit life support energy use while the helmet light is on.",40],
  'Prospector':["Ore detection range",8,"Exploration","Extend a personal ore detector while the drill is equipped. Respect hidden deposits and scanner permissions.",32],
- 'Surveyor':["Beacon reception range",10,"Exploration","Improve suit reception of permitted broadcasts within transmitter range.",40],
+ 'Surveyor':["Signal margin warning",10,"Exploration","See antenna count and nearest range in the suit inventory. Flag weakening signals in the outer portion of their broadcast range.",40],
  'Climber':["Jump impulse",5,"Travel","Jump higher in gravity with boots released. Preview the landing before a leap.",20],
  'Acrobat':["Fall resistance",10,"Travel","Soften a feet-first landing. Vehicle impacts are excluded.",40],
- 'Hauler':["Loaded walking speed",6,"Travel","Walk faster with over 75% of suit inventory volume occupied. Sprint speed is the ceiling.",24],
+ 'Hauler':["Loaded walking speed",6,"Travel","Walk faster above 75% backpack mass capacity. Sprint speed is the ceiling.",24],
  'Recycler':["Nutrient recovery",10,"Farm","Recover a larger share from hand-fed organic waste, capped at the original nutrients.",40],
- 'Botanist':["Trial credit",12,"Farm","Earn extra breeding progress on a completed hand-inspected trial. The three harvest minimum remains.",40],
- 'Preserver':["Shelf life",10,"Kitchen","Seal a freshly prepared portion by hand for extra time before spoilage. Repacking cannot refresh it.",40],
+ 'Botanist':["Trial credit",12,"Farm","Earn extra trial credit per harvest. Reach 350 credits for a bonus grade on the third trial harvest. All strains require three harvests.",40],
+ 'Preserver':["Shelf life",10,"Kitchen","Extend the life of fresh produce when harvesting by hand. Finished meals keep their fixed shelf life.",40],
  'Mentor':["Recipe mastery credit",12,"Kitchen","Earn extra credit for qualifying attended dishes. Carry fractional credits per recipe.",40],
- 'Quartermaster':["Packing speed",12,"Kitchen","Bundle freight orders and unpack sealed ingredient crates faster by hand.",40],
- 'Diver':["Emergency oxygen reserve",8,"Survival","At 10% suit oxygen, release this share of a carried bottle into the suit once. Debit the exact transfer.",32],
+ 'Quartermaster':["Attended drying speed",12,"Kitchen","Reduce time spent sealing rations while attending the vacuum dryer.",40],
+ 'Diver':["Emergency oxygen trigger",8,"Survival","Trigger a carried oxygen charge once at 5% plus the displayed percentage points. Uses a whole vanilla charge.",32],
  'Restorer':["Suit recharge rate",10,"Recovery","Charge the suit faster at a powered block, within available grid output.",40],
  'Drifter':["Jetpack braking force",8,"EVA","Increase suit dampener braking while coasting. Consume fuel for the extra impulse.",32]
 }
 const methods={Prep:1,Mill:1,Cooker:2,Fermenter:6,Dryer:4}
-const dishes=`Space-ghetti and Meepballs|Mains|Cooker|noodles mince sauce basil|Builder|44|18|pasta
-Orbital red pasta|Mains|Cooker|noodles sauce|Keeper|34|12|pasta
-Green engine linguine|Mains|Cooker|noodles pesto pea|Pilot|39|16|pasta
-Solar rigatoni|Mains|Cooker|noodles corn pepper oil|Salvager|42|18|pasta
-Ringworld ramen|Mains|Cooker|noodles stock paste kelp|Miner|45|20|soup
-Zero-g noodle bowl|Mains|Cooker|noodles protein kelp|Pilot|38|16|pasta
-Meepball sub|Mains|Prep|wrap mince sauce|Runner|42|16|wrap
-Orbital garden pizza|Mains|Cooker|wrap sauce curd basil|Builder|46|20|pizza
-Loaded iron potato|Mains|Cooker|potato:2 curd pepper|Miner|40|15|bowl
-Reactor rice|Mains|Cooker|rice:2 pea pepper oil|Vanguard|38|16|bowl
-Golden harvest curry|Mains|Cooker|rice squash stock pepper|Keeper|44|18|bowl
-Moonbase skillet|Mains|Cooker|potato fungus onion oil|Salvager|40|16|bowl
-Crater shepherd’s pie|Mains|Cooker|potato:2 mince pea stock|Bulwark|48|20|pie
-Cap cluster risotto|Mains|Cooker|rice:2 fungus stock|Grower|41|17|bowl
-Starboard tacos|Mains|Prep|wrap corn soy pepper|Boarder|39|16|wrap
-Kelp and curd rolls|Mains|Prep|rice kelp curd|Preserver|37|16|wrap
-Black sky broth|Soups|Cooker|paste kelp ice:0.5|Breather|28|12|soup
-Landing pad stew|Soups|Cooker|potato carrot stock|Builder|34|14|soup
-Red giant soup|Soups|Cooker|sauce stock basil|Hauler|32|15|soup
-Lunar chowder|Soups|Cooker|corn potato milk|Medic|36|15|soup
-Purple borscht|Soups|Cooker|beet:2 stock pickle|Second wind|38|16|soup
-Dawn pea soup|Soups|Cooker|pea:2 mint ice:0.5|Runner|28|12|soup
-Cap and bean chili|Soups|Cooker|mince tomato pepper soy|Sentinel|43|18|soup
-Solar squash bisque|Soups|Cooker|squash milk onion|Cook|35|15|soup
-First harvest salad|Fresh|Prep|lettuce:2|Grower|18|8|salad
-Drifter salad|Fresh|Prep|lettuce pea basil|Surveyor|25|12|salad
-Light loop bowl|Fresh|Prep|lettuce spirulina kelp|Recycler|26|12|salad
-Comet slaw|Fresh|Prep|carrot lettuce pickle|Salvager|30|14|salad
-Meep bean salad|Fresh|Prep|soy tomato basil|Cook|27|12|salad
-Rainbow garden|Fresh|Prep|beet corn tomato lettuce|Grower|32|16|salad
-Moon melon cups|Fresh|Prep|sky mint strawberry|Climber|30|15|bowl
-Star berry parfait|Fresh|Prep|strawberry curd syrup|Botanist|33|16|bowl
-Pocket potato|Field|Cooker|potato:2|Keeper|25|10|bowl
-Vacuum greens|Field|Dryer|lettuce kelp|Breather|23|11|pack
-Algae hardtack|Field|Dryer|protein flour|Vanguard|31|13|pack
-Rover ration|Field|Dryer|soy corn carrot|Prospector|32|14|pack
-Pepper jerky|Field|Dryer|mince pepper|Boarder|35|15|pack
-Sunseed trail mix|Field|Dryer|sunflower berry|Runner|27|12|pack
-Deep space bar|Field|Dryer|protein chocolate berry|Breather|32|16|pack
-Sea crisps|Field|Dryer|flakes pea|Lamplighter|25|12|pack
-Mint infusion|Drinks|Prep|mint ice:0.4|Restorer|8|8|drink
-Coolant smoothie|Drinks|Prep|mint sky ice:0.2|Diver|15|12|drink
-Nova fizz|Drinks|Prep|berry ice:0.4|Skirmisher|12|9|drink
-Dusk cocoa|Drinks|Cooker|chocolate milk|Drifter|20|12|drink
-Strawberry shake|Drinks|Prep|strawberry milk|Mentor|18|10|drink
-Spicy tomato tonic|Drinks|Prep|tomato pepper ice:0.3|Evacuee|12|10|drink
-Solar cocoa tart|Desserts|Cooker|flour chocolate milk|Technician|32|14|pie
-Berry pie|Desserts|Cooker|flour berry:2 oil|Mentor|32|15|pie
-Luna loaf|Desserts|Cooker|flour squash milk|Drifter|33|15|pie
-Orbital brownies|Desserts|Cooker|flour chocolate oil|Acrobat|35|16|pie
-Meep milk pudding|Desserts|Cooker|milk rice syrup|Second wind|30|15|bowl
-Sky melon ice|Desserts|Prep|sky mint syrup|Surveyor|23|14|bowl
-Saffron dockyard paella|Mains|Cooker|barley saffron oyster pepper|Sentinel|49|23|bowl
-Cloud ravioli|Mains|Cooker|noodles cream spinach garlic|Drifter|51|24|pasta
-Stardust hash|Mains|Cooker|potato:2 spice lentil chive|Salvager|50|23|bowl
-Veil mushroom pierogi|Mains|Cooker|flour potato veil onion|Preserver|51|24|wrap
-Lace fishless tacos|Mains|Prep|wrap crisps cabbage cilantro|Quartermaster|44|21|wrap
-Pear and spinach flatbread|Mains|Cooker|wrap pear curd spinach|Botanist|45|21|pizza
-Two worlds carbonara|Mains|Cooker|noodles jerky milk garlic|Builder|52|24|pasta
-Lunar yam dumplings|Mains|Cooker|yam flour cloud chive|Runner|49|22|wrap
-Radiant harvest pizza|Mains|Cooker|wrap sauce veil star|Cook|47|23|pizza
-Orbit express sandwich|Mains|Prep|bread mince kraut lace|Boarder|48|22|wrap
-Sunset satay|Mains|Cooker|butter veil rice cucumber|Prospector|49|24|bowl
-Eclipse pot pie|Mains|Cooker|flour stock saffron cloud|Bulwark|52|24|pie
-Twin harvest udon|Mains|Cooker|silk ginger carrot oyster|Diver|47|23|pasta
-Ring station ribollita|Soups|Cooker|bread stock veil tomato|Quartermaster|45|22|soup
-Saffron barley broth|Soups|Cooker|barley saffron stock spinach|Medic|43|22|soup
-Cloud corn chowder|Soups|Cooker|corn cream chive pepper|Technician|43|20|soup
-Black garlic consommé|Soups|Cooker|garlic paste lace star|Lamplighter|36|20|soup
-Smoked veil borscht|Soups|Cooker|beet jerky stock lemon|Miner|46|23|soup
-Sunside slaw|Fresh|Prep|radish lace cabbage lemon|Climber|32|18|salad
-Halo hummus wrap|Fresh|Prep|wrap hummus spirulina|Recycler|43|20|wrap
-Crimson rendezvous|Fresh|Prep|beet comet lettuce sesame|Second wind|35|18|salad
-Pilot’s pear salad|Fresh|Prep|pear peanut carrot mint|Pilot|35|20|salad
-Sky melon crunch|Fresh|Prep|sky oatmeal strawberry|Acrobat|36|19|bowl
-Lagrange trail cake|Field|Dryer|yam jerky sesame|Surveyor|45|23|pack
-Sun and shadow granola|Field|Dryer|oatmeal jam butter|Vanguard|48|24|pack
-Long haul rye crisps|Field|Dryer|bread spice flakes|Breather|42|23|pack
-Comet lunch parcel|Field|Dryer|bread jam cloud|Hauler|44|22|pack
-Spiced EVA brittle|Field|Dryer|peanut star sesame|Skirmisher|41|24|pack
-Blue ginger tonic|Drinks|Prep|azure ginger lemon ice:0.4|Diver|18|17|drink
-Midnight malt|Drinks|Cooker|barley vanilla milk|Sentinel|25|18|drink
-Orchard spice punch|Drinks|Cooker|apple ginger star ice:0.3|Evacuee|21|18|drink
-Cloud cream éclair|Desserts|Cooker|flour cream chocolate|Restorer|42|22|pie
-Orbital orchard crumble|Desserts|Cooker|oatmeal pear vanilla|Mentor|39|22|pie
-Comet jam roly-poly|Desserts|Cooker|flour jam milk|Botanist|41|22|pie
-Hearth loaf sandwich|Mains|Prep|bread tomato spinach|Builder|32|15|wrap
-Roast garlic mash|Mains|Cooker|potato garlic milk|Bulwark|38|17|bowl
-Engine room dhal|Mains|Cooker|lentil stock ginger|Technician|41|19|bowl
-Root cellar hotpot|Mains|Cooker|barley carrot yam onion|Salvager|43|18|bowl
-Meep breakfast toast|Mains|Prep|bread butter berry|Runner|37|15|wrap
-Frontier falafel|Mains|Cooker|wrap chickpea garlic cilantro|Climber|40|17|wrap
-Caramel onion pizza|Mains|Cooker|wrap onion spinach curd|Recycler|42|18|pizza
-Homestead porridge|Mains|Cooker|oatmeal milk apple|Keeper|37|17|bowl
-Pioneer noodles|Mains|Cooker|noodles butter cilantro ginger|Lamplighter|44|18|pasta
-Rye and oyster stew|Soups|Cooker|bread oyster onion ice:0.4|Miner|39|17|soup
-Carrot ginger bisque|Soups|Cooker|carrot ginger milk|Medic|33|16|soup
-Field hand broth|Soups|Cooker|stock lentil barley|Hauler|40|16|soup
-Sweet yam soup|Soups|Cooker|yam garlic paste ice:0.5|Drifter|36|17|soup
-Radish garden rolls|Fresh|Prep|radish cucumber lettuce|Grower|25|12|wrap
-Ginger apple slaw|Fresh|Prep|ginger apple cabbage|Acrobat|27|13|salad
-Barley tabbouleh|Fresh|Prep|barley tomato cilantro lemon|Quartermaster|34|15|salad
-Oat and seed biscuit|Field|Dryer|oatmeal sesame sunflower|Preserver|35|18|pack
-Miner’s peanut bar|Field|Dryer|butter chocolate oats|Miner|38|19|pack
-Radish chips|Field|Dryer|radish oil pepper|Skirmisher|25|15|pack
-Red root juice|Drinks|Prep|beet apple ginger|Evacuee|14|11|drink
-Spiced oat latte|Drinks|Cooker|brew oatmeal milk|Mentor|19|12|drink
-Carrot loaf|Desserts|Cooker|carrot flour yeast milk|Restorer|37|17|pie
-Copper yam tart|Desserts|Cooker|yam flour syrup|Climber|34|16|pie
-Apple hand pie|Desserts|Cooker|apple flour oil|Quartermaster|32|15|pie
-Silk noodle stir fry|Mains|Cooker|silk pea pepper oil|Technician|41|18|pasta
-Cloud curd scramble|Mains|Cooker|cloud tomato chive|Keeper|34|16|bowl
-Weightless pilaf|Mains|Cooker|saffron rice lentil|Prospector|43|19|bowl
-Star pepper skewers|Mains|Cooker|star veil soy|Boarder|37|18|bowl
-Ice lace maki|Mains|Prep|lace rice cucumber|Pilot|33|15|wrap
-Orbit chef’s special|Mains|Cooker|silk paste cloud star|Cook|42|20|pasta
-Peppered pearl risotto|Mains|Cooker|pearl cream pepper|Hauler|40|18|bowl
-Veil hotpot|Soups|Cooker|veil paste kelp ice:0.4|Bulwark|37|17|soup
-Green comet soup|Soups|Cooker|spirulina pea chive ice:0.4|Diver|31|16|soup
-Lace noodle broth|Soups|Cooker|silk lace miso ice:0.5|Medic|36|17|soup
-Sky cream bisque|Soups|Cooker|cream squash spice|Drifter|40|20|soup
-Bubble pear salad|Fresh|Prep|pear spinach sesame|Surveyor|28|14|salad
-Drift fruit medley|Fresh|Prep|comet sky pear|Botanist|30|15|bowl
-Nebula lettuce cups|Fresh|Prep|lettuce pearl hummus|Quartermaster|32|16|wrap
-Cloud garden|Fresh|Prep|cloud cucumber mint|Recycler|26|13|salad
-Smoked veil strips|Field|Dryer|jerky soy|Lamplighter|36|20|pack
-Solar sail crackers|Field|Dryer|crisps protein sesame|Breather|35|18|pack
-Comet fruit leather|Field|Dryer|jam apple|Preserver|31|17|pack
-Cloud coffee|Drinks|Prep|brew cream ice:0.2|Sentinel|17|12|drink
-Azure iced tea|Drinks|Prep|azure tea ice:0.5|Evacuee|12|11|drink
-Pear fizz|Drinks|Prep|pear mint ice:0.4|Skirmisher|13|12|drink
-Floating islands|Desserts|Cooker|cream vanilla syrup|Restorer|33|17|bowl
-Saffron pearl pudding|Desserts|Cooker|pearl milk saffron|Second wind|36|18|bowl
-Comet sundae|Desserts|Prep|jam cream chocolate|Acrobat|34|17|bowl
-Outpost rice bowl|Mains|Cooker|rice lentil tomato|Vanguard|36|16|bowl
-Cucumber hummus cups|Fresh|Prep|hummus lettuce cucumber|Technician|28|14|wrap
-Spicy bean cabbage rolls|Mains|Cooker|cabbage soy pepper|Hauler|35|16|wrap
-Farmer’s stuffed squash|Mains|Cooker|squash chickpea oil|Grower|38|17|bowl
-Seared oyster caps|Mains|Cooker|oyster oil chive|Prospector|33|15|bowl
-Sesame rice rolls|Mains|Prep|rice sesame spinach|Pilot|31|16|wrap
-Meep kraut skillet|Mains|Cooker|mince kraut pepper|Bulwark|39|18|bowl
-Creamy pea curry|Mains|Cooker|pea lentil milk cilantro|Preserver|40|17|bowl
-Oyster miso soup|Soups|Cooker|oyster paste chive ice:0.4|Medic|30|14|soup
-Lemon lentil pot|Soups|Cooker|lentil lemon spinach ice:0.5|Diver|32|16|soup
-Chilled cucumber soup|Soups|Prep|cucumber mint curd|Acrobat|27|12|soup
-Greenhouse gazpacho|Soups|Prep|tomato cucumber pepper|Botanist|25|12|soup
-Cabbage crunch|Fresh|Prep|cabbage sesame lemon|Prospector|24|13|salad
-Spinach and berry toss|Fresh|Prep|spinach strawberry oil|Mentor|26|13|salad
-Dockside pickle bowl|Fresh|Prep|kraut cucumber chive|Surveyor|26|14|bowl
-Garden chickpea salad|Fresh|Prep|chickpea tomato cucumber cilantro|Recycler|31|15|salad
-Airlock apple chips|Field|Dryer|apple:2|Evacuee|22|12|pack
-Sesame snaps|Field|Dryer|sesame syrup|Boarder|29|16|pack
-Red lentil crisps|Field|Dryer|lentil pepper|Vanguard|30|17|pack
-Long watch coffee|Drinks|Prep|brew ice:0.3|Sentinel|10|11|drink
-Citrus tea|Drinks|Prep|tea lemon ice:0.4|Lamplighter|11|10|drink
-Mint lemonade|Drinks|Prep|lemon mint ice:0.4|Restorer|11|11|drink
-Berry espresso|Drinks|Prep|brew syrup ice:0.2|Skirmisher|16|12|drink
-Mochi moons|Desserts|Cooker|rice chocolate strawberry|Cook|33|16|bowl
-Baked sun drops|Desserts|Cooker|apple syrup lemon|Climber|30|15|bowl
-Cocoa coffee cream|Desserts|Prep|brew chocolate curd|Second wind|29|16|bowl`.split('\n').map((l,i)=>{
- const [name,group,station,list,buff,food,mins,art]=l.split('|')
+// One fixed serving per recipe. The final two columns are meal type and ambient shelf days.
+// Keep the line order stable. Item IDs and saved cooking progress refer to these positions.
+const mealTypes={
+ Ration:{label:'Space ration',kg:.15,cap:20,maxMinutes:20},
+ Fresh:{label:'Fresh meal',kg:.5,cap:40,maxMinutes:30},
+ Gourmet:{label:'Gourmet meal',kg:.8,cap:50,maxMinutes:45}
+}
+const dishes=`Space-ghetti and Meepballs|Mains|Cooker|noodles mince sauce basil star|Builder|66|35|pasta|Gourmet|3
+Orbital red pasta|Mains|Cooker|silk sauce|Keeper|40|22|pasta|Fresh|7
+Green engine linguine|Mains|Cooker|silk pesto pea|Pilot|45|24|pasta|Fresh|7
+Solar rigatoni|Mains|Cooker|noodles corn pepper oil|Salvager|48|24|pasta|Fresh|7
+Ringworld ramen|Mains|Cooker|silk oyster paste kelp ice:0.4|Miner|51|24|soup|Fresh|7
+Zero-g noodle bowl|Mains|Cooker|noodles protein kelp|Pilot|57|35|pasta|Gourmet|3
+Meepball sub|Mains|Prep|wrap mince sauce|Runner|48|24|wrap|Fresh|7
+Orbital garden pizza|Mains|Cooker|wrap sauce curd basil veil|Builder|68|35|pizza|Gourmet|3
+Loaded iron potato|Mains|Cooker|potato:2 curd star|Miner|60|33|bowl|Gourmet|3
+Reactor rice|Mains|Cooker|rice:2 pea pepper oil|Vanguard|35|14|bowl|Ration|360
+Golden harvest curry|Mains|Cooker|rice squash saffron pepper|Keeper|50|24|bowl|Fresh|7
+Moonbase skillet|Mains|Cooker|potato fungus onion oil|Salvager|46|24|bowl|Fresh|7
+Crater shepherd’s pie|Mains|Cooker|potato:2 mince pea stock|Bulwark|54|24|pie|Fresh|7
+Cap cluster risotto|Mains|Cooker|rice:2 fungus veil|Grower|47|24|bowl|Fresh|7
+Starboard tacos|Mains|Prep|wrap corn soy pepper|Boarder|45|24|wrap|Fresh|7
+Kelp and curd rolls|Mains|Prep|rice kelp curd|Preserver|43|24|wrap|Fresh|7
+Black sky broth|Soups|Cooker|paste kelp ice:0.5|Breather|28|12|soup|Ration|360
+Landing pad stew|Soups|Cooker|potato carrot stock|Builder|40|22|soup|Fresh|5
+Red giant soup|Soups|Cooker|sauce star basil ice:0.4|Hauler|38|22|soup|Fresh|5
+Lunar chowder|Soups|Cooker|corn potato milk|Medic|42|22|soup|Fresh|5
+Purple borscht|Soups|Cooker|beet:2 stock pickle|Second wind|44|24|soup|Fresh|5
+Dawn pea soup|Soups|Cooker|pea:2 mint ice:0.5|Runner|28|12|soup|Ration|360
+Cap and bean chili|Soups|Cooker|mince tomato pepper soy|Sentinel|35|14|soup|Ration|360
+Solar squash bisque|Soups|Cooker|squash milk cloud|Cook|41|22|soup|Fresh|5
+First harvest salad|Salads|Prep|lettuce:2|Grower|35|22|salad|Fresh|3
+Drifter salad|Salads|Prep|lettuce pea basil|Surveyor|35|22|salad|Fresh|3
+Light loop bowl|Salads|Prep|lettuce spirulina kelp|Recycler|35|22|salad|Fresh|3
+Comet slaw|Salads|Prep|carrot lettuce pickle|Salvager|36|22|salad|Fresh|3
+Meep bean salad|Salads|Prep|soy tomato basil|Cook|35|22|salad|Fresh|3
+Rainbow garden|Salads|Prep|beet corn tomato lettuce|Grower|38|24|salad|Fresh|3
+Moon melon cups|Salads|Prep|sky mint strawberry|Climber|36|22|bowl|Fresh|3
+Star berry parfait|Salads|Prep|strawberry curd syrup|Botanist|39|24|bowl|Fresh|3
+Pocket potato|Field|Cooker|potato:2|Keeper|35|22|bowl|Fresh|7
+Vacuum greens|Field|Dryer|lettuce kelp|Breather|24|12|pack|Ration|540
+Algae hardtack|Field|Dryer|protein rice|Vanguard|31|12|pack|Ration|540
+Rover ration|Field|Dryer|soy star squash|Prospector|32|14|pack|Ration|720
+Pepper jerky|Field|Dryer|mince pepper|Boarder|34|14|pack|Ration|720
+Sunseed trail mix|Field|Dryer|sunflower berry|Runner|27|12|pack|Ration|540
+Deep space bar|Field|Dryer|protein chocolate berry|Breather|32|14|pack|Ration|720
+Sea crisps|Field|Dryer|flakes pea|Lamplighter|26|12|pack|Ration|540
+Mint infusion|Drinks|Prep|mint ice:0.4|Restorer|20|12|drink|Ration|180
+Coolant smoothie|Drinks|Prep|mint sky ice:0.2|Diver|35|22|drink|Fresh|3
+Nova fizz|Drinks|Prep|berry ice:0.4|Skirmisher|35|22|drink|Fresh|3
+Dusk cocoa|Drinks|Cooker|chocolate milk|Drifter|21|12|drink|Ration|180
+Strawberry shake|Drinks|Prep|strawberry milk|Mentor|35|22|drink|Fresh|3
+Spicy tomato tonic|Drinks|Prep|tomato pepper ice:0.3|Evacuee|35|22|drink|Fresh|3
+Solar cocoa tart|Desserts|Cooker|flour chocolate milk vanilla|Technician|50|33|pie|Gourmet|2
+Berry pie|Desserts|Cooker|flour berry oil pear|Mentor|50|33|pie|Gourmet|2
+Luna loaf|Desserts|Cooker|flour squash milk|Drifter|39|22|pie|Fresh|5
+Orbital brownies|Desserts|Cooker|flour chocolate oil vanilla|Acrobat|53|35|pie|Gourmet|2
+Meep milk pudding|Desserts|Cooker|milk rice syrup|Second wind|36|22|bowl|Fresh|5
+Sky melon ice|Desserts|Prep|sky mint syrup|Surveyor|35|22|bowl|Fresh|5
+Saffron dockyard paella|Mains|Cooker|barley saffron oyster pepper|Sentinel|73|36|bowl|Gourmet|3
+Cloud ravioli|Mains|Cooker|noodles cream spinach garlic|Drifter|75|36|pasta|Gourmet|3
+Stardust hash|Mains|Cooker|potato:2 spice lentil chive|Salvager|74|36|bowl|Gourmet|3
+Veil mushroom pierogi|Mains|Cooker|flour potato veil onion|Preserver|75|36|wrap|Gourmet|3
+Lace fishless tacos|Mains|Prep|wrap crisps cabbage cilantro|Quartermaster|66|36|wrap|Gourmet|3
+Pear and spinach flatbread|Mains|Cooker|wrap pear curd spinach|Botanist|67|36|pizza|Gourmet|3
+Two worlds carbonara|Mains|Cooker|noodles jerky milk garlic|Builder|77|36|pasta|Gourmet|3
+Lunar yam dumplings|Mains|Cooker|yam flour cloud chive|Runner|73|36|wrap|Gourmet|3
+Radiant harvest pizza|Mains|Cooker|wrap sauce veil star|Cook|70|36|pizza|Gourmet|3
+Orbit express sandwich|Mains|Prep|bread mince kraut lace|Boarder|71|36|wrap|Gourmet|3
+Sunset satay|Mains|Cooker|butter veil rice cucumber|Prospector|73|36|bowl|Gourmet|3
+Eclipse pot pie|Mains|Cooker|flour stock saffron cloud|Bulwark|77|36|pie|Gourmet|3
+Twin harvest udon|Mains|Cooker|silk ginger carrot oyster|Diver|70|36|pasta|Gourmet|3
+Ring station ribollita|Soups|Cooker|bread stock veil tomato|Quartermaster|67|36|soup|Gourmet|1
+Saffron barley broth|Soups|Cooker|barley saffron stock spinach|Medic|64|36|soup|Gourmet|1
+Cloud corn chowder|Soups|Cooker|corn cream chive pepper|Technician|64|35|soup|Gourmet|1
+Black garlic consommé|Soups|Cooker|garlic paste lace star|Lamplighter|54|35|soup|Gourmet|1
+Smoked veil borscht|Soups|Cooker|beet jerky stock lemon|Miner|68|36|soup|Gourmet|1
+Sunside slaw|Salads|Prep|radish lace cabbage lemon|Climber|50|35|salad|Gourmet|1
+Halo hummus wrap|Salads|Prep|wrap hummus spirulina|Recycler|64|35|wrap|Gourmet|1
+Crimson rendezvous|Salads|Prep|beet comet lettuce sesame|Second wind|53|35|salad|Gourmet|1
+Pilot’s pear salad|Salads|Prep|pear peanut carrot mint|Pilot|53|35|salad|Gourmet|1
+Sky melon crunch|Salads|Prep|sky oatmeal strawberry|Acrobat|54|35|bowl|Gourmet|1
+Lagrange trail cake|Field|Dryer|rice jerky sesame|Surveyor|35|14|pack|Ration|720
+Sun and shadow granola|Field|Dryer|sunflower jam sesame|Vanguard|35|14|pack|Ration|720
+Long haul rice crisps|Field|Dryer|rice spice flakes|Breather|35|14|pack|Ration|720
+Comet lunch parcel|Field|Dryer|rice jam cloud|Hauler|35|14|pack|Ration|720
+Spiced EVA brittle|Field|Dryer|sunflower star sesame|Skirmisher|35|14|pack|Ration|720
+Blue ginger tonic|Drinks|Prep|azure ginger lemon ice:0.4|Diver|50|35|drink|Gourmet|1
+Midnight malt|Drinks|Cooker|barley vanilla milk|Sentinel|50|35|drink|Gourmet|1
+Orchard spice punch|Drinks|Cooker|apple ginger star ice:0.3|Evacuee|50|35|drink|Gourmet|1
+Cloud cream éclair|Desserts|Cooker|flour cream chocolate|Restorer|63|36|pie|Gourmet|2
+Orbital orchard crumble|Desserts|Cooker|oatmeal pear vanilla|Mentor|59|36|pie|Gourmet|2
+Comet jam roly-poly|Desserts|Cooker|flour jam milk|Botanist|61|36|pie|Gourmet|2
+Hearth loaf sandwich|Mains|Prep|bread tomato spinach|Builder|38|22|wrap|Fresh|7
+Roast garlic mash|Mains|Cooker|potato garlic milk|Bulwark|44|24|bowl|Fresh|7
+Engine room dhal|Mains|Cooker|lentil stock ginger|Technician|47|24|bowl|Fresh|7
+Root cellar hotpot|Mains|Cooker|barley carrot yam onion|Salvager|49|24|bowl|Fresh|7
+Meep breakfast toast|Mains|Prep|bread butter berry|Runner|43|22|wrap|Fresh|7
+Frontier falafel|Mains|Cooker|wrap chickpea garlic cilantro|Climber|46|24|wrap|Fresh|7
+Caramel onion pizza|Mains|Cooker|wrap onion spinach curd|Recycler|48|24|pizza|Fresh|7
+Homestead porridge|Mains|Cooker|oatmeal milk apple|Keeper|43|24|bowl|Fresh|7
+Pioneer noodles|Mains|Cooker|noodles butter cilantro ginger|Lamplighter|50|24|pasta|Fresh|7
+Rye and oyster stew|Soups|Cooker|bread oyster onion ice:0.4|Miner|45|24|soup|Fresh|5
+Carrot ginger bisque|Soups|Cooker|carrot ginger milk|Medic|39|24|soup|Fresh|5
+Field hand broth|Soups|Cooker|stock lentil barley|Hauler|46|24|soup|Fresh|5
+Sweet yam soup|Soups|Cooker|yam garlic paste ice:0.5|Drifter|42|24|soup|Fresh|5
+Radish garden rolls|Salads|Prep|radish cucumber lettuce|Grower|35|22|wrap|Fresh|3
+Ginger apple slaw|Salads|Prep|ginger apple cabbage|Acrobat|35|22|salad|Fresh|3
+Barley tabbouleh|Salads|Prep|barley tomato cilantro lemon|Quartermaster|40|22|salad|Fresh|3
+Pearl and seed biscuit|Field|Dryer|pearl sesame sunflower|Preserver|34|14|pack|Ration|720
+Miner’s sunseed bar|Field|Dryer|sunflower chocolate pearl|Miner|35|14|pack|Ration|720
+Ice lace chips|Field|Dryer|lace oil pepper|Skirmisher|26|14|pack|Ration|540
+Red root juice|Drinks|Prep|beet apple ginger|Evacuee|35|22|drink|Fresh|3
+Spiced azure latte|Drinks|Cooker|brew azure milk|Mentor|20|12|drink|Ration|180
+Carrot loaf|Desserts|Cooker|carrot flour yeast milk|Restorer|43|24|pie|Fresh|5
+Copper yam tart|Desserts|Cooker|yam flour syrup|Climber|40|24|pie|Fresh|5
+Apple hand pie|Desserts|Cooker|apple flour oil|Quartermaster|38|22|pie|Fresh|5
+Silk noodle stir fry|Mains|Cooker|silk pea pepper oil|Technician|47|24|pasta|Fresh|7
+Cloud curd scramble|Mains|Cooker|cloud tomato chive|Keeper|40|24|bowl|Fresh|7
+Weightless pilaf|Mains|Cooker|saffron rice lentil|Prospector|49|24|bowl|Fresh|7
+Star pepper skewers|Mains|Cooker|star veil soy|Boarder|43|24|bowl|Fresh|7
+Ice lace maki|Mains|Prep|lace rice cucumber|Pilot|39|22|wrap|Fresh|7
+Orbit chef’s special|Mains|Cooker|silk paste cloud star|Cook|48|24|pasta|Fresh|7
+Peppered pearl risotto|Mains|Cooker|pearl cream pepper|Hauler|46|24|bowl|Fresh|7
+Veil hotpot|Soups|Cooker|veil paste kelp ice:0.4|Bulwark|43|24|soup|Fresh|5
+Green comet soup|Soups|Cooker|spirulina pea chive ice:0.4|Diver|37|24|soup|Fresh|5
+Lace noodle broth|Soups|Cooker|silk lace miso ice:0.5|Medic|42|24|soup|Fresh|5
+Sky cream bisque|Soups|Cooker|cream squash spice|Drifter|46|24|soup|Fresh|5
+Bubble pear salad|Salads|Prep|pear spinach sesame|Surveyor|35|22|salad|Fresh|3
+Drift fruit medley|Salads|Prep|comet sky pear|Botanist|36|22|bowl|Fresh|3
+Nebula lettuce cups|Salads|Prep|lettuce pearl hummus|Quartermaster|38|24|wrap|Fresh|3
+Cloud garden|Salads|Prep|cloud cucumber mint|Recycler|35|22|salad|Fresh|3
+Smoked veil strips|Field|Dryer|jerky soy|Lamplighter|35|14|pack|Ration|720
+Solar sail crackers|Field|Dryer|crisps protein sesame|Breather|34|14|pack|Ration|720
+Comet fruit leather|Field|Dryer|jam apple|Preserver|31|14|pack|Ration|540
+Cloud coffee|Drinks|Prep|brew cream ice:0.2|Sentinel|35|22|drink|Fresh|3
+Azure iced tea|Drinks|Prep|azure tea ice:0.5|Evacuee|35|22|drink|Fresh|3
+Pear fizz|Drinks|Prep|pear mint ice:0.4|Skirmisher|35|22|drink|Fresh|3
+Floating islands|Desserts|Cooker|cream vanilla syrup|Restorer|39|24|bowl|Fresh|5
+Saffron pearl pudding|Desserts|Cooker|pearl milk saffron|Second wind|42|24|bowl|Fresh|5
+Comet sundae|Desserts|Prep|jam cream chocolate|Acrobat|40|24|bowl|Fresh|5
+Outpost rice bowl|Mains|Cooker|rice lentil tomato|Vanguard|42|24|bowl|Fresh|7
+Cucumber hummus cups|Salads|Prep|hummus lettuce cucumber|Technician|35|22|wrap|Fresh|3
+Spicy bean cabbage rolls|Mains|Cooker|cabbage soy pepper|Hauler|41|24|wrap|Fresh|7
+Farmer’s stuffed squash|Mains|Cooker|squash chickpea oil|Grower|44|24|bowl|Fresh|7
+Seared oyster caps|Mains|Cooker|oyster oil chive|Prospector|39|22|bowl|Fresh|7
+Sesame rice rolls|Mains|Prep|rice sesame spinach|Pilot|37|24|wrap|Fresh|7
+Meep kraut skillet|Mains|Cooker|mince kraut pepper|Bulwark|45|24|bowl|Fresh|7
+Creamy pea curry|Mains|Cooker|pea lentil milk cilantro|Preserver|46|24|bowl|Fresh|7
+Oyster miso soup|Soups|Cooker|oyster paste chive ice:0.4|Medic|30|14|soup|Ration|360
+Lemon lentil pot|Soups|Cooker|lentil lemon spinach ice:0.5|Diver|32|14|soup|Ration|360
+Chilled cucumber soup|Soups|Prep|cucumber mint curd|Acrobat|35|22|soup|Fresh|5
+Greenhouse gazpacho|Soups|Prep|tomato cucumber pepper|Botanist|35|22|soup|Fresh|5
+Cabbage crunch|Salads|Prep|cabbage sesame lemon|Prospector|35|22|salad|Fresh|3
+Spinach and berry toss|Salads|Prep|spinach strawberry oil|Mentor|35|22|salad|Fresh|3
+Dockside pickle bowl|Salads|Prep|kraut cucumber chive|Surveyor|35|22|bowl|Fresh|3
+Garden chickpea salad|Salads|Prep|chickpea tomato cucumber cilantro|Recycler|37|22|salad|Fresh|3
+Airlock apple chips|Field|Dryer|apple:2|Evacuee|23|12|pack|Ration|540
+Sesame snaps|Field|Dryer|sesame syrup|Boarder|29|14|pack|Ration|540
+Red lentil crisps|Field|Dryer|lentil pepper|Vanguard|30|14|pack|Ration|540
+Long watch coffee|Drinks|Prep|brew ice:0.3|Sentinel|20|12|drink|Ration|180
+Citrus tea|Drinks|Prep|tea lemon ice:0.4|Lamplighter|20|12|drink|Ration|180
+Mint lemonade|Drinks|Prep|lemon mint ice:0.4|Restorer|35|22|drink|Fresh|3
+Berry espresso|Drinks|Prep|brew syrup ice:0.2|Skirmisher|35|22|drink|Fresh|3
+Mochi moons|Desserts|Cooker|rice chocolate strawberry|Cook|39|24|bowl|Fresh|5
+Baked sun drops|Desserts|Cooker|apple syrup lemon|Climber|36|22|bowl|Fresh|5
+Cocoa coffee cream|Desserts|Prep|brew chocolate curd|Second wind|35|24|bowl|Fresh|5`.split('\n').map((l,i)=>{
+ const [name,group,station,list,buff,food,mins,art,tier,days]=l.split('|')
  const parts=Object.fromEntries(list.split(' ').map(t=>{const [k,n]=t.split(':');return [k,Number(n||1)]}))
- return {i,name,group,station,parts,buff,food:+food,mins:+mins,art}
+ const type=mealTypes[tier]
+ const master=Math.min(type.cap*.8,buffs[buff][4])
+ const base=Math.min(buffs[buff][1],Math.floor(master*.625))
+ const shelf=tier==='Ration'?days/30+' months':days+(days==='1'?' day':' days')
+ return {i,name,group,station,parts,buff,food:+food,mins:+mins,art,tier,type,days:+days,shelf,master,base}
 })
-const studies={bed:'GardenBed-fit',ice:'IceProcessor',tile:'HydroponicPod-fit',hydro:'HydroponicRack-fit',cook:'Kitchen',largeice:'IceProcessorLarge'}
+const studies={culture:'CultureCabinet-fit',mill:'IngredientMill',prep:'PrepCounter',ferment:'Fermenter',dryer:'VacuumDryer',fridge:'ColdLocker',recycler:'NutrientRecycler',serve:'MealDispenser',bed:'GardenBed-fit',ice:'IceProcessor',tile:'HydroponicPod-fit',hydro:'HydroponicRack-fit',cook:'Kitchen',largeice:'IceProcessorLarge'}
+Object.assign(studies,{"CompactIngredientMill":"CompactIngredientMill","CompactFermenter":"CompactFermenter","CompactVacuumDryer":"CompactVacuumDryer","CompactNutrientRecycler":"CompactNutrientRecycler","CompactColdLocker":"CompactColdLocker","CompactMealDispenser":"CompactMealDispenser","CompactGalley":"CompactGalley","CulturePod":"CulturePod-fit","CompactGardenBed":"CompactGardenBed-fit"})
+Object.assign(studies,{GeneticsLab:"GeneticsLab",CompactGeneticsLab:"CompactGeneticsLab"})
+const blockGroups=[
+ ['Grow / Create','Grow crops, supply water and breed new varieties in the genetics laboratory.',[10,1,0,22,2,21,3,11,23,24]],
+ ['Process','Mill, ferment or dry food, or reclaim plant waste. Dryers can also finish meals.',[4,14,7,15,8,16,12,17]],
+ ['Prepare','The compact galley makes basic meals. Use a Kitchen for hot recipes and a Prep counter for cold dishes and pasta.',[6,20,5]],
+ ['Store','Keep food fresh and serve it close to the crew.',[9,18,13,19]]
+]
 const devices=[
- ['Garden bed','BED / 01','2.5 × 0.5 × 0.5 m','4 plots','0.5 kW per active plot','Four open plots sit flush along a narrow bed. A slim edge lets adjacent rows share the sunlight. Allow a meter above the soil for mature plants.','Connect one small port to a powered Ice processor and face the soil toward the sky. Plant Orbit tomatoes or Sun wheat. Each plot uses the cartridge in its numbered seed feed and deposits picked crops in Harvest.','bed'],
- ['Hydroponic rack','HYD / 02','2.5 × 0.5 × 1.5 m','4 cells','4 kW per cell','A closed loop keeps water against the roots in every orientation. The tall cabinet leaves room for Orbit tomatoes alongside Drift lettuce.','One powered circulation route supplies all four cells. Load one cartridge type in each numbered seed feed to plant that cell. The four harvest stacks stay separate from the cartridges.','hydro'],
- ['Culture cabinet','BIO / 03','1.5 × 1 × 2 m','4 cells','2 kW per cell','Opaque shutters shield fungal trays. An inspection strip reveals caps without opening the cabinet.','Connect a small port for humidity and circulation. Grow cap clusters and koji at any gravity. A filter indicator warns before the next substrate refill.','culture'],
- ['Ice processor','ICE / 04','0.5 × 0.5 × 1.5 m','2 kg/min','5 kW active','A compact ice melter and circulation pump fits between rows or behind a cockpit. Stock its hopper with ice. Each lit bar covers up to one minute at full flow. The 10-bar scale spans 20 kg.','Connect from the top, bottom, low rear or either side. A working conveyor path must carry both supply and return. Add processors to share demand.','ice'],
- ['Ingredient mill','MIL / 05','1 × 1 × 1 m','2 input slots','4 kW active','A feed funnel and enclosed cutting head turn grain, seeds and beans into usable ingredients.','Choose mill, press or puree automatically from the recipe. The catch tray remains closed until the head stops.','mill'],
- ['Prep counter','PRE / 06','2 × 1 × 1 m','1 board','1 kW active','A magnetic cutting board, retractable scale and lidded ingredient bins secure food in a moving kitchen.','Hand preparation, assembly and cold meals. The portable starter kit covers salad and mint infusion without a bench.','prep'],
- ['Kitchen','HOT / 07','2.5 × 1 × 2.5 m','32 servings in queue','6 kW active','A galley with two induction rings, covered saucepan, built-in oven and front terminal. A full meter of depth keeps the cabinets aligned with half-meter modules.','Load ingredients through the left, right, bottom or rear conveyor into local storage. Queue one or five servings at a time. Pick up the cooked food or eat a serving at the terminal.','cook'],
- ['Fermenter','FER / 08','1 × 1 × 1.5 m','2 culture jars','2 kW per jar','Dark glass vessels, sample taps and temperature bands for curds, pickles and pastes.','The batch remembers its remaining time during an outage. A failed seal pauses the culture.','ferment'],
- ['Vacuum dryer','DRY / 09','1.5 × 1 × 1 m','4 drying slots','5 kW per slot','Flat trays and a heat seal jaw turn ingredients into stackable expedition packs.','Dry a field recipe or make flakes. Packaging folds into the item model and has no separate crafting cost.','dryer'],
- ['Cold locker','COL / 10','1 × 1 × 2 m','48 meal slots','2 kW idle','Insulated drawers show oldest meals first. A strip indicates cooling and remaining hold time.','While powered, slows freshness loss to a quarter of the ambient rate. Ten minutes of insulated hold after power loss.','fridge'],
- ['Hydroponic pod','POD / 11','0.5 × 0.5 × 1.5 m','1 cell','4 kW per cell','A sealed single-cell version of the rack for a cockpit recess, ceiling or narrow passage. Its footprint matches the small ice processor. Its height matches the rack.','Works at every mounting angle with the same rates and ice costs per cell as the rack. Connect one small conveyor port for supply and return. Every hydroponic crop fits either block. Load one cartridge in Seed feed 1 and collect produce from Harvest.','tile'],
- ['Ice processor · large','ICE / 12','1.5 × 1.5 × 2 m','8 kg/min','20 kW active','One high-volume pump serves a station farm at four times the flow of the compact model. Its 10-bar scale spans 80 kg of ice.','Feed ice from a side, top, bottom or low rear port. Both sizes can supply the same network. The planner counts each large processor as four small units.','largeice'],
- ['Nutrient recycler','REC / 13','1 × 1 × 1.5 m','4 input slots','3 kW active','An optional sealed digester for Expedition worlds. Reclaim four spoiled units or two fresh produce units into one substrate charge in two minutes.','Only pull spoiled stock by default. Fresh crops require explicit consent. The prep counter can make the same charge manually, so the first farm never depends on this machine.','recycler'],
- ['Meal dispenser','EAT / 14','1 × 1 × 1.5 m','2 pickup slots','0.5 kW active','A mess-hall pickup window with a job filter. Choose a role, see the buff and collect one sealed portion for here or for EVA.','Draw from permitted storage on demand, oldest usable first. Preserve cook, rank and expiry. Return unclaimed orders to cold storage after 30 seconds if space is available. No duplication or automatic eating.','serve']
+ ['Garden bed','BED / 01','2.5 × 0.5 × 0.5 m','4 plots','2 kW enabled','Four open plots sit flush along a narrow bed. A slim edge lets adjacent rows share the sunlight. Allow a meter above the soil for mature plants.','Connect one small port to a powered Ice processor and face the soil toward the sky. Plant Orbit tomatoes or Sun wheat. Each plot uses the cartridge in its numbered seed feed and deposits picked crops in Harvest.','bed'],
+ ['Hydroponic rack','HYD / 02','2.5 × 0.5 × 1.5 m','4 cells','16 kW enabled','A closed loop keeps water against the roots in every orientation. The tall cabinet leaves room for Orbit tomatoes alongside Drift lettuce.','One powered circulation route supplies all four cells. Load one cartridge type in each numbered seed feed to plant that cell. The four harvest stacks stay separate from the cartridges.','hydro'],
+ ['Culture cabinet','BIO / 03','1.5 × 1 × 2 m','4 cells','8 kW enabled','Opaque shutters shield fungal trays. An inspection strip reveals caps without opening the cabinet.','Connect a small port for humidity and circulation. Grow cap clusters and koji at any gravity.','culture'],
+ ['Ice processor','ICE / 04','0.5 × 0.5 × 1.5 m','2 kg/min','5 kW enabled','A compact ice melter and circulation pump fits between rows or behind a cockpit. Stock its hopper with ice. Each lit bar covers up to one minute at full flow. The 10-bar scale spans 20 kg.','Connect from the top, bottom, low rear or either side. A working conveyor path must carry both supply and return. Add processors to share demand.','ice'],
+ ['Ingredient mill','MIL / 05','1 × 1 × 1 m','32 stacks','4 kW enabled','A feed funnel and enclosed cutting head turn grain, seeds and beans into usable ingredients.','Choose mill, press or puree automatically from the recipe. The catch tray remains closed until the head stops.','mill'],
+ ['Prep counter','PRE / 06','2 × 1 × 1 m','1 board','1 kW enabled','A magnetic cutting board, retractable scale and lidded ingredient bins secure food in a moving kitchen.','Hand preparation, assembly and cold meals. Use two Drift lettuce for a salad or combine mint and ice for an infusion. This is also the station for propagation and breeding.','prep'],
+ ['Kitchen','HOT / 07','2.5 × 1 × 2.5 m','32 servings in queue','6 kW enabled','A galley with two induction rings, covered saucepan, built-in oven and front terminal. A full meter of depth keeps the cabinets aligned with half-meter modules.','Load ingredients through the left, right, bottom or rear conveyor into local storage. Queue one or five servings at a time. Pick up the cooked food or eat a serving at the terminal.','cook'],
+ ['Fermenter','FER / 08','1 × 1 × 1.5 m','32 stacks','4 kW enabled','Dark glass vessels, sample taps and temperature bands for curds, pickles and pastes.','Load the ingredients and select a recipe. Without power the job pauses.','ferment'],
+ ['Vacuum dryer','DRY / 09','1.5 × 1 × 1 m','32 stacks','20 kW enabled','Flat trays and a heat seal jaw turn ingredients into stackable expedition packs.','Dry a field recipe or make flakes. Packaging folds into the item model and has no separate crafting cost.','dryer'],
+ ['Cold locker','COL / 10','1 × 1 × 2 m','48 meal slots','2 kW enabled','Insulated drawers show oldest meals first. A strip indicates cooling and remaining hold time.','Perishable food ages at one quarter speed with power. Cooling lasts ten minutes after power loss. Space rations keep the same shelf life anywhere.','fridge'],
+ ['Hydroponic pod','POD / 11','0.5 × 0.5 × 1.5 m','1 cell','4 kW enabled','A sealed single-cell version of the rack for a cockpit recess, ceiling or narrow passage. Its footprint matches the small ice processor. Its height matches the rack.','Works at every mounting angle with the same rates and ice costs per cell as the rack. Connect one small conveyor port for supply and return. Every hydroponic crop fits either block. Load one cartridge in Seed feed 1 and collect produce from Harvest.','tile'],
+ ['Ice processor · large','ICE / 12','1.5 × 1.5 × 2 m','8 kg/min','20 kW enabled','One high-volume pump serves a station farm at four times the flow of the compact model. Its 10-bar scale spans 80 kg of ice.','Feed ice from a side, top, bottom or low rear port. Both sizes can supply the same network. The planner counts each large processor as four small units.','largeice'],
+ ['Nutrient recycler','REC / 13','1 × 1 × 1.5 m','2 stacks','3 kW enabled','Process two units of dead plant matter into one plant nutrient.','Bring nutrients to the genetics laboratory for research and breeding. Basic planting needs a cartridge, water and power.','recycler'],
+ ['Meal dispenser','EAT / 14','1 × 1 × 1.5 m','32 stacks','0.5 kW enabled','Store prepared meals where the crew eats.','Load servings into the dispenser. Eat the soonest-expiring meal first or pick a serving for its effect.','serve'],
+ ["Compact ingredient mill","MIL / 15","0.5 × 0.5 × 1 m","8 stacks","2 kW enabled","Mill grain, seeds, beans and other ingredients.","All mill recipes take twice as long.","CompactIngredientMill"],
+ ["Compact fermenter","FER / 16","0.5 × 0.5 × 1 m","8 stacks","2 kW enabled","Ferment curd, pastes, pickles and kraut.","All fermentation recipes take twice as long.","CompactFermenter"],
+ ["Compact vacuum dryer","DRY / 17","0.5 × 0.5 × 1 m","8 stacks","10 kW enabled","Make dried ingredients and sealed rations.","Drying takes twice as long. Shelf life stays the same.","CompactVacuumDryer"],
+ ["Compact nutrient recycler","REC / 18","0.5 × 0.5 × 1 m","2 stacks · 25 kg","1.5 kW enabled","Recover one nutrient from two dead plant matter.","Each cycle takes two minutes at normal speed.","CompactNutrientRecycler"],
+ ["Compact cold locker","COL / 19","0.5 × 0.5 × 1 m","12 stacks","1 kW enabled","Chill perishables to extend shelf life fourfold.","Two minutes of backup cooling after power loss.","CompactColdLocker"],
+ ["Compact meal dispenser","EAT / 20","0.5 × 0.5 × 1 m","8 stacks","0.25 kW enabled","Keep prepared meals near a small crew.","Uses one quarter of the full dispenser’s stack count.","CompactMealDispenser"],
+ ["Compact galley","HOT / 21","1 × 0.5 × 1.5 m","8 stacks","3 kW enabled","Cook basic hot and cold meals at half speed.","Use up to three raw ingredient types including ice. Gourmet dishes, prepared ingredients and breeding require other stations.","CompactGalley"],
+ ["Culture pod","BIO / 22","0.5 × 0.5 × 1.5 m","1 cell","2 kW enabled","All cultures from the cabinet in one dark cell.","Connect a powered ice processor and load one culture cartridge.","CulturePod"],
+ ["Compact garden bed","BED / 23","0.5 × 0.5 × 0.5 m","1 plot","0.5 kW enabled","One open plot for any garden crop.","Face it up in sunlight and at least 0.30 g. Connect a powered ice processor.","CompactGardenBed"],
+ ["Genetics laboratory","DNA / 24","1.5 × 1.5 × 2 m","3 projects","60 kW enabled","Sequence produce, reconstruct varieties and cross independent plots.","Choose two parent lots, preview the offspring and complete three harvests to stabilize the new trait.","GeneticsLab"],
+ ["Compact genetics laboratory","DNA / 25","0.5 × 0.5 × 1.5 m","1 project","15 kW enabled","All research and breeding options at half speed.","Use an empty cartridge from the Assembler. Supply nutrients from a recycler.","CompactGeneticsLab"]
 ]
 const ranks=['Novice','Apprentice','Line cook','Chef','Master']
 const thresholds=[0,5,15,35,70]
@@ -326,9 +356,10 @@ function grow(c,g,system='auto',face=0,turn=0,sun=100){
  return {reason,minutes,active,ice,kw,energy:reason?0:kw*active/60,type,capacity:bed==='Pod'?1:4}
 }
 function reward(d,r,grade=3){
- const [name,base]=buffs[d.buff]
- const power=base+(masterPower[d.buff]-base)*progress[r]
- return {name,pct:Math.round(power*qualityPower[grade-1]*100+1e-9)/100,mins:Math.round(d.mins*duration[r]*(10+(grade-3)*.5)+1e-9)/10}
+ const [name]=buffs[d.buff]
+ const power=d.base+(d.master-d.base)*progress[r]
+ const span=(duration[r]-1)*1.6+(grade-3)*.10
+ return {name,pct:Math.round(power*qualityPower[grade-1]*100+1e-9)/100,mins:Math.round((d.mins+(d.type.maxMinutes-d.mins)*span)*10+1e-9)/10}
 }
 function crewPlan(d,people,activity,n){
  const drain=[36,60,90][activity]

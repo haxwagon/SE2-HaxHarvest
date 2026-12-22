@@ -1,0 +1,22 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.WorldObjects.Items.ItemDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "8b000a75-3022-525e-b8d6-7d7fa68b8e3a",
+    "DisplayName": "HaxHarvest_PrepSilkName",
+    "Description": "HaxHarvest_PrepSilkDescription",
+    "Icon": "{G}a71ce08f-1b60-5fac-aedd-a15ddee6e5a4",
+    "MassPerUnit": 0.4,
+    "Flags": "Stackable",
+    "Type": "Component",
+    "DefaultMetaData": null,
+    "IsRareLoot": false,
+    "ShouldAutoEquip": false,
+    "ShowDiscoveryFanfare": false,
+    "ExplosiveRisk": 0
+  }
+}

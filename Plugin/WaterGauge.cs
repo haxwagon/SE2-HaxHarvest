@@ -56,3 +56,32 @@ internal readonly record struct WaterGauge(decimal IceKg, int Units)
             Rect(.238f + i * .040f, .066f * width, .013f * span);
     }
 }
+
+// Positions are the lamp pad centers on the exported front panels, in block
+// space. The light sits just clear of the decal and inside the block envelope.
+internal readonly record struct PanelStrip(int Count,float Start,float Pitch,float Y,float Z,float Width,float Height)
+{
+    internal static PanelStrip Compact(float y)=>new(7,.272f,.032f,y,-.123f,.0295f,.021f);
+    internal static PanelStrip Equipment(float h)=>new(8,.230f,.030f,.219f-h/2,-.367f,.026f,.017f);
+    internal static PanelStrip Kitchen=>new(12,.187f,.019f,-.404f,-.365f,.013f,.040f);
+    internal static PanelStrip Grower(float h)=>new(13,.170f,.017f,.350f-h/2,-.1245f,.013f,.045f);
+
+    internal void Draw(PlantLayout.Batch batch,int lit,bool ends){
+        batch.Clear();
+        for(int i=0;i<Count;i++){
+            if(ends ? i!=0&&i!=Count-1 : i>=lit)continue;
+            float x=Start-Pitch*i;
+            var lo=new Vector3(x-Width/2,Y-Height/2,Z);
+            var hi=new Vector3(x+Width/2,Y+Height/2,Z);
+            batch.Min=Vector3.Min(batch.Min,lo);
+            batch.Max=Vector3.Max(batch.Max,hi);
+            int first=batch.Vertices.Count;
+            var normal=-Vector3.UnitZ;
+            batch.Vertices.Add((lo,normal));
+            batch.Vertices.Add((new(hi.X,lo.Y,Z),normal));
+            batch.Vertices.Add((hi,normal));
+            batch.Vertices.Add((new(lo.X,hi.Y,Z),normal));
+            batch.Indices.AddRange([first,first+1,first+2,first,first+2,first+3]);
+        }
+    }
+}

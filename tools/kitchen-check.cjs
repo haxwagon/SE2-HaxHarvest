@@ -10,7 +10,7 @@ const json = file => JSON.parse(text(file))
 const read = file => json(file).$Value
 const asset = file => '{G}' + read(path.join(kitchen, file + '.meta')).AssetID
 
-// A new block and kind in the existing group. Every partial must copy its base.
+// The kitchen leads the Prepare group. Every partial must copy its base.
 function definition(name) {
     const file = path.join(kitchen, 'Kitchen_' + name + (name === 'Kind' ? '.def' : '.partialdef'))
     const data = read(file)
@@ -25,16 +25,17 @@ function definition(name) {
 }
 const kind = definition('Kind'), block = definition('Block')
 const model = definition('Model'), binding = definition('Binding')
-const group = read(path.join(assets, 'HydroponicPod', 'HydroponicPod_Group.def'))
+const group = read(path.join(kitchen, 'Kitchen_Group.def'))
 const labels = json(path.join(assets, 'HaxHarvest.loc-texts'))
-assert.equal(kind.OrderingPriority, 6)
+assert.equal(labels[group.Name], 'HaxHarvest · Prepare')
+assert.equal(kind.OrderingPriority, 1)
 assert.deepEqual(kind.BlockGroups.map(g => g.Value), [group.Guid])
 assert.equal(block.BlockKind, kind.Guid)
 assert.equal(block.UIData.Name, kind.Name)
 assert(labels[kind.Name] && labels[kind.Description])
 assert.equal(block.UIData.Icon, asset('Kitchen_Icon.png'))
-assert(text(path.join(root, 'Plugin', 'Game', 'Hooks.cs')).includes(block.Guid))
-const recipes = text(path.join(root, 'Plugin', 'Kitchen.cs'))
+assert(text(path.join(root, 'Plugin', 'Game', 'LogisticsOffers.cs')).includes(block.Guid))
+const recipes = text(path.join(root, 'Plugin', 'Catalog.g.cs'))
 for (const meal of ['FirstHarvestSalad', 'TomatoSalad', 'TomatoFlatbread']) {
     const item = read(path.join(assets, 'Items', meal + '.def'))
     assert(recipes.includes(item.Guid), meal + ' missing from the kitchen recipe table')

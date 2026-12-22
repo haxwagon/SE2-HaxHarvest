@@ -10,7 +10,7 @@
     "DisplayName": "HaxHarvest_FirstHarvestSaladName",
     "Description": "HaxHarvest_FirstHarvestSaladDescription",
     "Icon": "{G}d2282e9b-682f-5078-ab6b-7fe89f82f04f",
-    "MassPerUnit": 0.15,
+    "MassPerUnit": 0.5,
     "Flags": "Stackable",
     "Type": "Component",
     "DefaultMetaData": null,

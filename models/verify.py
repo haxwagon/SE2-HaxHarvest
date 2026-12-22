@@ -11,6 +11,15 @@ import soil
 args=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
 expected={'Kitchen':(2.5,2.5,1),'HydroponicPod':(.5,1.5,.5),'IceProcessor':(.5,1.5,.5),'IceProcessorLarge':(1.5,2,1.5),
           'GardenBed':(2.5,.5,.5),'HydroponicRack':(2.5,1.5,.5)}
+machinery={'CultureCabinet':(1.5,2,1),'IngredientMill':(1,1,1),'PrepCounter':(2,1,1),
+           'Fermenter':(1,1.5,1),'VacuumDryer':(1.5,1,1),'ColdLocker':(1,2,1),
+           'NutrientRecycler':(1,1.5,1),'MealDispenser':(1,1.5,1)}
+expected.update(machinery)
+small={'Compact'+s for s in ('IngredientMill','VacuumDryer','Fermenter','ColdLocker','MealDispenser','NutrientRecycler')}
+expected.update({k:(.5,1,.5) for k in small})
+expected.update({'CompactGalley':(1,1.5,.5),'CompactGardenBed':(.5,.5,.5),'CulturePod':(.5,1.5,.5)})
+labs={'GeneticsLab':(1.5,2,1.5),'CompactGeneticsLab':(.5,1.5,.5)}
+expected.update(labs)
 def verify(key,stage):
     folder=sdk.assets/key/'Geometry'
     meshname=key+stage
@@ -44,19 +53,25 @@ def verify(key,stage):
     progress={v['Value']['BuildRatioLowerBound']:v['Value']['Model'] for v in assembly['BuildProgressModels']}
     check_id(folder/(meshname+'.model'),progress[{'_Foundation':0,'_Assembly':.5333,'':1}[stage]])
     ports={}
+    terminal=None
     for d in assembly['Dummies']['Changed']:
         du=d['Value']
+        if du['Name']=='TerminalFront':
+            pos=du['Transform']['Transform']['Position']
+            terminal=Vector(tuple(pos[k] for k in 'XYZ'))-Vector(pivot)
         if du['Name'].startswith('Conveyor'):
             pos=du['Transform']['Transform']['Position']
             ports[du['Name']]=Vector(tuple(pos[k] for k in 'XYZ'))-Vector(pivot)
     required={'ConveyorLeft','ConveyorRight','ConveyorBottom'}
     if key.startswith('IceProcessor'):required.update(('ConveyorTop','ConveyorBack'))
-    if key=='Kitchen':required.add('ConveyorBack')
+    if key in ('Kitchen','CompactGalley') or key in machinery or key in small or key in labs:required.add('ConveyorBack')
     assert set(ports)==required,(key,set(ports))
-    distant=key=='IceProcessorLarge' or (key=='Kitchen' and stage!='_Foundation')
+    distant=key in ('IceProcessorLarge','GeneticsLab') or (key=='Kitchen' and stage!='_Foundation')
     assert len(model['GeometryAssets'])==(5 if distant else 4)
     counts=[]
     for i,ref in enumerate(model['GeometryAssets']):
+        if key=='CompactGardenBed':
+            assert len(ref['UsedMaterials'])<=[4,3,1,1][i]
         f=folder/(meshname+(f'_LOD{i}' if i else '')+'.fbx')
         check_id(f,ref['AssetReference'])
         bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -77,6 +92,41 @@ def verify(key,stage):
             pts.append(pt)
         for axis,n in enumerate(xyz):
             assert max(pt[axis] for pt in pts)-min(pt[axis] for pt in pts)>n*.86,(key,i,axis)
+        if (key in machinery or key in small or key in labs or key in ('CompactGalley','CompactGardenBed','CulturePod')) and not stage and not i:
+            from mathutils.bvhtree import BVHTree
+            geometry=BVHTree.FromPolygons(pts,[tuple(p.vertices) for p in mesh.polygons],all_triangles=True)
+            control_height=.75 if key in small or key=='CompactGeneticsLab' else 1.0 if key=='CompactGalley' else .25
+            assert terminal and (terminal-Vector((0,control_height-xyz[1]/2,.018-xyz[2]/2))).length<1e-5,(key,terminal)
+            for dx in (-.18,0,.18):
+                for dy in (-.075,0,.075):
+                    hit,_,_,_=geometry.ray_cast(terminal+Vector((dx,dy,-.1)),Vector((0,0,1)))
+                    assert hit and abs(hit.z-terminal.z)<.0275,(key,hit)
+            if key=='CulturePod':
+                for dx in (-.204,0,.204):
+                    for dz in (-.19,0,.19):
+                        p=Vector((dx,.13,dz))
+                        _,_,_,down=geometry.ray_cast(p,Vector((0,-1,0)))
+                        _,_,_,up=geometry.ray_cast(p,Vector((0,1,0)))
+                        assert abs(down-.13)<1e-5 and up+down>.410,(p,down,up)
+            if key=='CompactGardenBed':
+                for x in (-.10,0,.10):
+                    for z in (-.094,0,.094):
+                        hit,_,face,_=geometry.ray_cast(Vector((x,.30,z)),Vector((0,-1,0)))
+                        assert .201<hit.y<.239 and mesh.materials[mesh.polygons[face].material_index].name==soil.name
+            if key=='CultureCabinet':
+                # Coordinates below are relative to the block centre, not the
+                # quarter-cell-offset SDK pivot. Probe the usable growing box.
+                for x in (-.33,.33):
+                    for y in (-.25,.40):
+                        for dx in (-.25,0,.25):
+                            for dz in (-.19,0,.19):
+                                p=Vector((x+dx,y+.13,-.25+dz))
+                                _,_,_,down=geometry.ray_cast(p,Vector((0,-1,0)))
+                                _,_,_,up=geometry.ray_cast(p,Vector((0,1,0)))
+                                assert abs(down-.13)<1e-5 and up+down>.410,(p,down,up)
+                        _,_,face,d=geometry.ray_cast(Vector((x,y+.13,-.25)),Vector((0,0,-1)))
+                        assert abs(d-.209)<1e-5
+                        assert mesh.materials[mesh.polygons[face].material_index].name=='ClearGlass'
         if key.startswith('IceProcessor') and not stage and i<3:
             from mathutils.bvhtree import BVHTree
             geometry=BVHTree.FromPolygons(pts,[tuple(p.vertices) for p in mesh.polygons],all_triangles=True)

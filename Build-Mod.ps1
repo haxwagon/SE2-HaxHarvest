@@ -1,6 +1,6 @@
 #requires -Version 7.0
 [CmdletBinding()]
-param([string]$SdkRoot, [switch]$FullSdk)
+param([string]$SdkRoot, [switch]$FullSdk, [switch]$NativePower)
 $ErrorActionPreference = 'Stop'
 if (!$SdkRoot -and (Test-Path "$PSScriptRoot/Plugin/tools/find-game.ps1")) {
     $game = (& "$PSScriptRoot/Plugin/tools/find-game.ps1" -First | Select-Object -First 1) -split '\|'
@@ -16,10 +16,11 @@ $SdkRoot = (Resolve-Path $SdkRoot).Path
 $editor = Join-Path $SdkRoot 'Editor'
 $source = Get-Item "$PSScriptRoot/Mod/*/*.vrgproj"
 $name = $source.BaseName
-$build = Join-Path $PSScriptRoot ('bin/build-' + (Get-Date -Format 'yyyyMMdd-HHmmss-fff'))
+$destination = if ($NativePower) { 'bin/power-build-' } else { 'bin/build-' }
+$build = Join-Path $PSScriptRoot ($destination + (Get-Date -Format 'yyyyMMdd-HHmmss-fff'))
 $package = Join-Path $build $name
 $project = Join-Path $package "$name.vrgproj"
-$tool = "$PSScriptRoot/bin/tool"
+$tool = if ($NativePower) { "$PSScriptRoot/bin/tool-power" } else { "$PSScriptRoot/bin/tool" }
 $reference = "$SdkRoot/GameData"
 
 # The assembler delta appends recipes by index. A game update can reorder or
@@ -29,19 +30,37 @@ $assembler = Get-Content -LiteralPath $assemblerFile -Raw | ConvertFrom-Json -As
 $override = Get-Content -LiteralPath "$($source.DirectoryName)/Assets/Recipes/AssemblerHarvest.partialdef" -Raw | ConvertFrom-Json -AsHashtable
 $stock = @($assembler.'$Value'.Recipes | ForEach-Object { $_.Key })
 $delta = $override.'$Value'.Manipulator.Recipes
-$seeds = 'LettuceCartridge','TomatoCartridge','WheatCartridge'
+$catalog = Get-Content -LiteralPath "$PSScriptRoot/tools/sdk-ids.json" -Raw | ConvertFrom-Json -AsHashtable
+$seeds = @(Get-ChildItem "$($source.DirectoryName)/Assets/Recipes" -Filter '*.def' -File)
+# A saved queue may still reference any one of the original 56 recipes.
+# Keep the definitions, but only register the six starters and blank shells.
+$retained = @($catalog.crops.Values | ForEach-Object { $_.seed }) + @($catalog.emptyCartridge)
+$expected = @($catalog.starters | ForEach-Object { $catalog.crops[$_].seed }) + @($catalog.emptyCartridge)
+if ($seeds.Count -ne 57 -or $retained.Count -ne 57 -or $expected.Count -ne 7 -or
+    ($catalog.starters -join ',') -ne 'lettuce,tomato,wheat,potato,soy,fungus') { throw 'Incomplete cartridge recipe set.' }
 if ($assembler.'$Value'.Guid -ne $override.'$Value'.BaseDefinition -or
-    $delta.Keys.Count -ne $stock.Count + $seeds.Count -or
+    $delta.Keys.Count -ne $stock.Count + $expected.Count -or
     ($delta.Keys[0..($stock.Count - 1)] -join ',') -ne ($stock -join ',') -or
-    $delta.Removed.Count -or $delta.Changed.Count -ne $seeds.Count) {
+    $delta.Removed.Count -or $delta.Changed.Count -ne $expected.Count) {
     throw 'The Assembler recipe list changed. Rebase AssemblerHarvest.partialdef on the installed SDK before building.'
 }
-for ($i = 0; $i -lt $seeds.Count; $i++) {
-    $recipe = Get-Content -LiteralPath "$($source.DirectoryName)/Assets/Recipes/$($seeds[$i]).def" -Raw | ConvertFrom-Json -AsHashtable
-    $change = $delta.Changed[$i]
-    if ($change.Kind -ne 'Insert' -or $change.Index -ne $stock.Count + $i -or $change.Value -ne $recipe.'$Value'.Guid) {
-        throw "Missing assembler recipe for $($seeds[$i])."
+$recipes = @{}
+foreach ($seed in $seeds) {
+    $doc = Get-Content -LiteralPath $seed.FullName -Raw | ConvertFrom-Json -AsHashtable
+    $recipe = $doc.'$Value'
+    $product = $recipe.Outputs[0].Value
+    if ($recipe.Outputs.Count -ne 1 -or $product.Item -notin $retained -or $product.Amount -ne 4) {
+        throw "Unexpected assembler output on $($seed.Name)."
     }
+    $recipes.Add($recipe.Guid, $product.Item)
+    $retained = @($retained | Where-Object { $_ -ne $product.Item })
+}
+for ($i = 0; $i -lt $delta.Changed.Count; $i++) {
+    $change = $delta.Changed[$i]
+    if ($change.Kind -ne 'Insert' -or $change.Index -ne $stock.Count + $i -or $recipes[$change.Value] -notin $expected) {
+        throw "Missing or duplicate assembler recipe at index $i."
+    }
+    $expected = @($expected | Where-Object { $_ -ne $recipes[$change.Value] })
 }
 
 dotnet build "$PSScriptRoot/tools/sdk-host/ContentBuilder.csproj" "-p:EditorDir=$editor" -o $tool --nologo -v:q
@@ -49,6 +68,11 @@ if ($LASTEXITCODE) { throw 'Failed to build the local SDK host.' }
 New-Item -ItemType Directory -Path $package | Out-Null
 foreach ($entry in @($source.Name, 'Assets.meta', 'Assets')) {
     Copy-Item -LiteralPath (Join-Path $source.DirectoryName $entry) -Destination $package -Recurse
+}
+if ($NativePower) {
+    Write-Host 'Native power trial for fresh worlds only. Enabled devices draw their full rating continuously.'
+    node "$PSScriptRoot/tools/sdk-power.cjs" stage $SdkRoot $package
+    if ($LASTEXITCODE) { throw 'Could not stage the native power trial.' }
 }
 # Local -projectPaths builds load at startup. English strings must be present
 # before TextManager initializes. Keep the editable World project usable for
@@ -113,6 +137,9 @@ function Assert-Output([string]$File) {
     }
 }
 $blocks = @(Get-ChildItem "$package/Assets" -Directory | Where-Object { $_.Name -notin "Items", "Recipes" })
+if ($blocks.Count -ne 25 -or (Compare-Object @($catalog.blocks.Keys) @($blocks.Name))) {
+    throw 'Incomplete HaxHarvest block set.'
+}
 foreach ($block in $blocks) {
     $key = $block.Name
     Assert-Output "$key/Geometry/$key.vrm"
@@ -122,8 +149,8 @@ foreach ($block in $blocks) {
     foreach ($part in 'Block','Binding','Model','Server','Client','ServerComposition','ClientComposition','Kind') {
         Assert-Output "$key/$($key)_$part.def"
     }
-    if ($key -in 'HydroponicPod','HydroponicRack','GardenBed') {
-        $plots = if ($key -eq 'HydroponicPod') { 1 } else { 4 }
+    if ($key -in 'HydroponicPod','HydroponicRack','GardenBed','CultureCabinet','CompactGardenBed','CulturePod') {
+        $plots = if ($key -in 'HydroponicPod','CompactGardenBed','CulturePod') { 1 } else { 4 }
         $prefix = "$key/$($key)_"
         $composition = (Get-Content "$package/Content/${prefix}ServerComposition.def" -Raw | ConvertFrom-Json -AsHashtable).'$Value'
         $builders = (Get-Content "$package/Content/${prefix}Server.def" -Raw | ConvertFrom-Json -AsHashtable).'$Value'._entity.ObjectBuilders
@@ -145,20 +172,35 @@ foreach ($block in $blocks) {
                 throw "Invalid compiled $key $part inventory binding."
             }
         }
+    } elseif ($key -notin 'Kitchen','IceProcessor','IceProcessorLarge') {
+        $prefix = "$key/$($key)_"
+        Assert-Output "${prefix}Inventory.def"
+        $inv = (Get-Content "$package/Content/${prefix}Inventory.def" -Raw | ConvertFrom-Json -AsHashtable).'$Value'
+        $composition = (Get-Content "$package/Content/${prefix}ServerComposition.def" -Raw | ConvertFrom-Json -AsHashtable).'$Value'
+        $bound = @($composition.Components.Changed | Where-Object { $_.Value.Definition -eq $inv.Guid })
+        if (!$inv.WhitelistedItems.Count -or $inv.Guid -ne $catalog.blocks[$key].inventory -or
+            $bound.Count -ne 1 -or $bound[0].Index -ne 4) { throw "Invalid inventory binding for $key." }
+        if ($key -in 'GeneticsLab','CompactGeneticsLab') {
+            $allowed = @($catalog.crops.Values | ForEach-Object { $_.seed; $_.produce }) + @($catalog.emptyCartridge,$catalog.nutrient,$catalog.dead)
+            if (Compare-Object $allowed @($inv.WhitelistedItems)) { throw "Incorrect genetics ingredient filter for $key." }
+        }
     }
 }
-Assert-Output "HydroponicPod/HydroponicPod_Group.def"
+foreach ($leader in 'HydroponicPod','IngredientMill','Kitchen','ColdLocker') {
+    Assert-Output "$leader/$($leader)_Group.def"
+}
 Assert-Output "HaxHarvest_Locale.def"
 Assert-Output "GardenBed/Geometry/Soil.def"
 Assert-Output "GardenBed/Geometry/Soil_cm.dds"
 Assert-Output "GardenBed/Geometry/Soil_nr.dds"
-$items = $seeds + @('DriftLettuce','FirstHarvestSalad','OrbitTomato','SunWheat','TomatoSalad','TomatoFlatbread','DeadPlantMatter')
+$items = @(Get-ChildItem "$package/Assets/Items" -Filter '*.def' -File | Select-Object -ExpandProperty BaseName)
+if ($items.Count -ne 305) { throw 'Incomplete inventory item set.' }
 foreach ($item in $items) {
     Assert-Output "Items/$item.def"
     Assert-Output "Items/$($item)_Icon.png"
 }
 Assert-Output "Recipes/AssemblerHarvest.def"
-foreach ($seed in $seeds) { Assert-Output "Recipes/$seed.def" }
+foreach ($seed in $seeds) { Assert-Output "Recipes/$($seed.Name)" }
 Assert-Output 'definitionsets.vrb'
 Assert-Output 'contentcache.vrb'
 & "$PSScriptRoot/tools/sdk-ports.ps1" -SdkRoot $SdkRoot -Package $package
@@ -173,5 +215,9 @@ foreach ($meta in Get-ChildItem "$package/Assets" -Recurse -Filter '*.meta') {
     }
 }
 if ($warnings) { Write-Warning "$warnings SDK warnings. Review $build/build.log before using this build." }
-Write-Host "Verified $($blocks.Count) farming blocks with welding stages, $($items.Count) inventory items, three recipes, menu definitions and both caches."
+if ($NativePower) {
+    node "$PSScriptRoot/tools/sdk-power.cjs" verify $SdkRoot $package
+    if ($LASTEXITCODE) { throw 'Compiled native power trial is incomplete.' }
+}
+Write-Host "Verified $($blocks.Count) farming blocks with welding stages, $($items.Count) inventory items, $($delta.Changed.Count) assembler recipes, menu definitions and both caches."
 Write-Output $project

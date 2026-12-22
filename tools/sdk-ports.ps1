@@ -21,7 +21,8 @@ $opposite = @{
     ConveyorTop='ConveyorBottom'; ConveyorBottom='ConveyorTop'; ConveyorBack='ConveyorFront'
 }
 $count = 0
-foreach ($key in 'HydroponicPod','HydroponicRack','GardenBed','IceProcessor','IceProcessorLarge','Kitchen') {
+$catalog = Get-Content -LiteralPath "$PSScriptRoot/sdk-ids.json" -Raw | ConvertFrom-Json -AsHashtable
+foreach ($key in $catalog.blocks.Keys) {
     $model = Read-AssetValue "$Package/Content/$key/$($key)_Model.def"
     $shape = Get-Content "$Package/Assets/$key/Geometry/$($key)_collision.gltf" -Raw | ConvertFrom-Json -AsHashtable
     foreach ($i in 0..2) {
@@ -29,7 +30,7 @@ foreach ($key in 'HydroponicPod','HydroponicRack','GardenBed','IceProcessor','Ic
         if ($extent -le 0 -or ($extent % .5) -ne 0) { throw "$key uses a dimension outside 0.5 m increments." }
     }
     $ports = @($model.Dummies.Changed | ForEach-Object { $_.Value } | Where-Object { $_.Name -like 'Conveyor*' })
-    $expected = if ($key.StartsWith('IceProcessor')) {5} elseif ($key -eq 'Kitchen') {4} else {3}
+    $expected = if ($key.StartsWith('IceProcessor')) {5} elseif ($key -in 'HydroponicPod','HydroponicRack','GardenBed','CompactGardenBed','CulturePod') {3} else {4}
     if ($ports.Count -ne $expected) { throw "$key requires $expected conveyors." }
     foreach ($port in $ports) {
         $label = "$key/$($port.Name)"
@@ -64,4 +65,5 @@ foreach ($key in 'HydroponicPod','HydroponicRack','GardenBed','IceProcessor','Ic
         $count++
     }
 }
+if ($count -ne 97) { throw "Expected 97 functional conveyor ports, found $count." }
 Write-Host "Verified $count compiled ports against the SDK 50 cm conveyor junction, use bindings and mounting grid."

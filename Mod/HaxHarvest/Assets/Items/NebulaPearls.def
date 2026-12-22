@@ -1,0 +1,22 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.WorldObjects.Items.ItemDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "491f9ac2-4eaf-5ca2-a6d4-1accff4fae00",
+    "DisplayName": "HaxHarvest_NebulaPearlsName",
+    "Description": "HaxHarvest_NebulaPearlsDescription",
+    "Icon": "{G}554361f1-e820-53bc-b5e1-ad83a4d9aeff",
+    "MassPerUnit": 0.1,
+    "Flags": "Stackable",
+    "Type": "Component",
+    "DefaultMetaData": null,
+    "IsRareLoot": false,
+    "ShouldAutoEquip": false,
+    "ShowDiscoveryFanfare": false,
+    "ExplosiveRisk": 0
+  }
+}

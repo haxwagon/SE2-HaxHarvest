@@ -1,0 +1,22 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.WorldObjects.Items.ItemDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "c5aa2c48-3e6b-5ae6-8fb0-c9c858b0c35f",
+    "DisplayName": "HaxHarvest_StarCartridgeName",
+    "Description": "HaxHarvest_StarCartridgeDescription",
+    "Icon": "{G}73d6a022-6db4-5a6d-8ade-c4a00a908fed",
+    "MassPerUnit": 0.15,
+    "Flags": "Stackable",
+    "Type": "Component",
+    "DefaultMetaData": null,
+    "IsRareLoot": false,
+    "ShouldAutoEquip": false,
+    "ShowDiscoveryFanfare": false,
+    "ExplosiveRisk": 0
+  }
+}

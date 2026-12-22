@@ -1,0 +1,22 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.WorldObjects.Items.ItemDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "6cb8e21c-d1de-5606-b0b4-47bcb62b646f",
+    "DisplayName": "HaxHarvest_BakerCultureName",
+    "Description": "HaxHarvest_BakerCultureDescription",
+    "Icon": "{G}010b13ee-4c2e-506f-b650-0131f05c8e61",
+    "MassPerUnit": 0.075,
+    "Flags": "Stackable",
+    "Type": "Component",
+    "DefaultMetaData": null,
+    "IsRareLoot": false,
+    "ShouldAutoEquip": false,
+    "ShowDiscoveryFanfare": false,
+    "ExplosiveRisk": 0
+  }
+}

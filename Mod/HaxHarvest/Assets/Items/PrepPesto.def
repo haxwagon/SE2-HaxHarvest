@@ -1,0 +1,22 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.WorldObjects.Items.ItemDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "0795bb88-8f95-5e25-b7ca-3b9f42334602",
+    "DisplayName": "HaxHarvest_PrepPestoName",
+    "Description": "HaxHarvest_PrepPestoDescription",
+    "Icon": "{G}1c068d5e-f414-5bd7-b0a7-f06aa17170a8",
+    "MassPerUnit": 0.28,
+    "Flags": "Stackable",
+    "Type": "Component",
+    "DefaultMetaData": null,
+    "IsRareLoot": false,
+    "ShouldAutoEquip": false,
+    "ShowDiscoveryFanfare": false,
+    "ExplosiveRisk": 0
+  }
+}

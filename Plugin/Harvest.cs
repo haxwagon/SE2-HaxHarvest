@@ -11,7 +11,7 @@ internal sealed partial class Planting
     readonly List<Batch> batches=new();
     internal bool Waiting(int index)=>batches.Exists(b=>b.Index==index);
     internal bool HasBatches=>batches.Count!=0;
-    internal string Encode()=>Settings()+(HasBatches?";"+string.Join(',',batches.Select(b=>$"{b.Index}.{(int)b.Item}.{b.Count}")):"");
+    string Locks()=>Settings()+(HasBatches?";"+string.Join(',',batches.Select(b=>$"{b.Index}.{(int)b.Item}.{b.Count}")):"");
     bool ReadBatches(string payload){
         if(payload.Length==0)return true;
         foreach(var row in payload.Split(',')){
@@ -25,6 +25,7 @@ internal sealed partial class Planting
         }
         return true;
     }
+    internal Action<int,Slot>? Picked {get;set;}
     internal bool DeliverWaste(Func<Species,int,bool> put)=>Deliver(put,true,-1);
     internal bool Harvest(int index,Func<Species,int,bool> put)=>Deliver(put,false,index);
     bool Deliver(Func<Species,int,bool> put,bool waste,int index){
@@ -33,7 +34,11 @@ internal sealed partial class Planting
             var slot=Slots[i];
             if(!slot.CanHarvest||slot.Dead!=waste||Waiting(i)||(index!=-1&&i!=index))continue;
             var delivery=new Batch(i,slot.Product,slot.Output);
-            if(!slot.Pick(put))continue;
+            if(!slot.Pick((id,n)=>{
+                if(!put(id,n))return false;
+                if(!waste)Picked?.Invoke(i,slot);
+                return true;
+            }))continue;
             batches.Add(delivery);
             slot.Status=$"Collect {delivery.Count} {delivery.Label} from Harvest";
             changed=true;

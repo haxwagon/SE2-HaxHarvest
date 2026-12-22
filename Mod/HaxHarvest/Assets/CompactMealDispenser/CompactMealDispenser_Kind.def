@@ -1,0 +1,20 @@
+{
+  "$Bundles": {
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97",
+    "Game2": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.StreamedUI.Categories.BlockKindDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "33c74167-e031-532f-a6c1-27246b69a367",
+    "Name": "HaxHarvest_CompactMealDispenserName",
+    "Description": "HaxHarvest_CompactMealDispenserDescription",
+    "OrderingPriority": 4,
+    "BlockGroups": [
+      {
+        "Key": "4befab41-5f09-595c-acbd-bc0fd0ce8c3b",
+        "Value": "4f01ce88-f65d-5103-bb17-29bc89fe06bd"
+      }
+    ]
+  }
+}

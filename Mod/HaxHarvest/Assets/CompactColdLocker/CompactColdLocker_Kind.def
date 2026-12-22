@@ -1,0 +1,20 @@
+{
+  "$Bundles": {
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97",
+    "Game2": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.StreamedUI.Categories.BlockKindDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "91cf9b38-e81e-5e89-8ef0-32fe6e24d37f",
+    "Name": "HaxHarvest_CompactColdLockerName",
+    "Description": "HaxHarvest_CompactColdLockerDescription",
+    "OrderingPriority": 2,
+    "BlockGroups": [
+      {
+        "Key": "401d2d10-31f2-58db-9e28-e9f70cb1edfd",
+        "Value": "4f01ce88-f65d-5103-bb17-29bc89fe06bd"
+      }
+    ]
+  }
+}

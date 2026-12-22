@@ -1,70 +1,73 @@
-# HaxHarvest execution checklist
+# HaxHarvest execution and acceptance checklist
 
-The design reference is [review edition 07](HaxHarvest.html). A checked automated test is separate from an observed game result. Use a disposable single-player world for live tests. No existing world should change simply because the mod loaded.
+[Player guide](README.md) · [Design brief](HaxHarvest.html) · [Block models](models/README.md) · [Plant library](botany/README.md)
 
-## Current build
+The checkboxes distinguish local implementation and offline tests from observations that require an actual world. No Workshop or PluginHub release has been made for this expansion.
 
-[Trial guide](README.md) · [Block renders and pivots](models/README.md) · [Plant studies](botany/README.md)
+## 1. Save and farm foundations
 
-Use a fresh Creative profile. The earlier trial confirmed basic placement and terminal access. Its single inventory is incompatible with the new filtered seed input. Never load that save with this build. Test the six new blocks independently.
+- [x] Preserve numbered physical feeds, manual harvest, split collection locks, tending and the four-hour water or power outage rule. No cheat controls.
+- [x] Offer reusable Assembler recipes in place of free starter grants. Support a pure grid-powered build and a separate fresh-world build using native rated loads.
+- [x] Check two-way conveyor reachability, pump capacity, grams consumed, local ownership, sun direction, obstruction and gravity. Show pump reserve in-world and in the Control Panel.
+- [x] Sample apparent weight at the plot, including rotation. Test free fall, support, sustained burns, tilted trays, spin, teleport and threshold changes.
+- [x] Serialize versioned crop progress, credit, grades, lineages, plot origins, pending harvest stacks, station orders, freshness, mastery, hunger, stamina and current effect. Only restore marked world bundles. Preserve core progress separately if food history is too large.
+- [ ] Save during growth, tending, outage, a queued recipe and partial collection. Reopen a copy and compare every state and native item count. Check a copied blueprint, respawn, grinder removal, floating pickups and exit.
+- [ ] Verify ports and rated draw with a battery. Disconnect, overload, restore power and use one-way sorters. Recheck the sun ray in glass, shadow, night, near a cliff and during an eclipse. The local ray is limited to 200 m.
 
-- [x] Limit every footprint and height to 0.5 m increments in the brief and SDK validation.
-- [x] Add large and small processors with five supply ports, four-plot beds and racks and a one-plot pod. Separate local seed and harvest inventories. Give each plot a numbered seed feed.
-- [x] Add a ten-bar water reserve display to both processors and the Control Panel. Check empty, low, full and over-scale inputs.
-- [ ] Test the gauge in game after reload, refilling, power loss and irrigation. Check colors in daylight and darkness.
-- [x] Add an independent Kitchen with four small conveyor ports, local storage, three recipes, a batch queue and three timed meal effects.
-- [ ] Check port alignment and dual-bin transfers in a fresh world, including optional HaxInventory restocking. Test old-world migration only on copies after preserving existing cargo.
+## 2. Equipment
 
-- [x] Keep ripe crops on the plant until manually picked. Send picked crops or dead plant matter to separate stacks. Hold each plot until its stack is cleared. Test partial collection, retries and four simulated hours without water or power.
-- [ ] Check native hand and conveyor pickups, identical crops in adjacent plots, reloads and dead matter in game.
+- [x] Add the culture cabinet, mill, prep counter, fermenter, dryer, cold locker, nutrient recycler and meal dispenser to the existing six blocks.
+- [x] Provide physical models, collision, LODs, staged welding geometry, conveyor dummies and inventory filters. Check half-metre dimensions, icon bindings, four functional toolbar groups and all 89 port positions. Process the SDK projects in both electrical configurations.
+- [x] Add nine half-metre-deep compact variants with native filters, reduced processing rates or capacities, individual models, single-plot save support and separate conveyor bindings.
+- [ ] Check the front strips from 1–12 m while moving or rotating the ship, before and after a reload. Block a job, clear it, take its product, pick a crop, and cut locker power. Check the existing ice gauges and crop meshes alongside the lights.
+- [ ] Test the compact row with a bottom and a rear feed, transfer items through adjoining side ports, verify partial-batch reload and time the two-minute cold reserve.
+- [ ] In G → Logistics → Storage, search for HaxHarvest. Pin all four tiles. Repeat a slot number to change machine type and press R for the other size. Check the single-size prep counter, locked recipes, stock blocks, scroll controls and toolbar reload. Verify 8 Grow / Create blocks, 8 Process, 3 Prepare and 4 Store.
+- [ ] Check the product and ingredient cards on every station, test all five cookbook locations and verify that a different station’s recipe cannot be queued here. Confirm compatible cartridge lists and no keyboard entry needed.
+- [ ] Place and connect every face in SE2. Examine each stage at close range and distance, on a moving grid, after alt-tab and on reload. Test the content-only and plugin builds separately. Reject black triangles, flicker, reversed normals and bad highlight positions.
 
-## 1. First harvest
+## 3. Plants and breeding
 
-- [x] Freeze the reviewed 56 crops, 28 intermediate ingredients, 160 dishes, rank and grade curves, 14 equipment concepts and irrigation rules as testable data.
-- [x] Trace the prior black-triangle work in HaxDocking, HaxTethers and HaxInventory. Apply the rendering checks below.
-- [x] Build the Ice processor, one-cell Hydroponic pod, four-cell rack and open Garden bed as SDK models with recessed small ports, collision, icons and a common G-menu group. Verify FBX exports, port positions, simplified collisions and distance meshes.
-- [ ] Replace repeated finished meshes at construction levels with distinct build stages. Check construction progression and actual in-game port mating.
-- [x] Author Drift lettuce, Orbit tomato and Sun wheat. Validate 60 meshes at five stages and four levels of detail. Inspect Blender fit previews. Check the 30 packed meshes for all three trial crops.
-- [x] Register the cartridge, leaves, salad and Assembler recipe. Verify icon and content references.
-- [ ] Check native inventory filtering, stacking, recipe availability and inventory transfers in game.
-- [x] Implement simulation time, measured ice consumption, shared pump throttling, loss of supply and automatic resumption. Test the 12-minute, 0.75 kg, six-leaf harvest at zero g.
-- [x] Bind the normal block inspector to an owned, single-player server. Check power, bidirectional routes and processor inventory. Never create food from stale client state.
-- [x] Render three-dimensional lettuce separately from the housing. Reuse unchanged geometry, select nearby planted growers and switch detail with hysteresis.
-- [x] Add a five-second optional tending action for a seventh leaf. Check the Grower time reduction and equal distribution with one gram per second shared by three pods.
-- [x] Connect harvesting, salad preparation, hunger and Grower to block actions. Test simulated output rejection, hunger, buff duration and once-only harvest.
-- [ ] In game, harvest once, recover the same seed, prepare three salads from six leaves, eat and restore hunger. Refuse a blocked output without losing the input.
-- [ ] Verify native electricity demand and supply, secure one-time starter kit, player inventory use and food metadata. Test across save/load, blueprint copy, destruction and grid splits.
-- [x] Process assets and generate both caches with the installed SDK. Build the plugin and check game types, members, feature bindings and the local launcher.
-- [ ] Launch a content-only comparison and the plugin trial. Observe actual power checks, blocked ports, failure recovery, production and visual behavior. Test missing companion content.
+- [x] Add five stages for all 56 varieties. Test 560 packed meshes, 2,180 layouts, 3,220 placements and clearance. Match both hydroponic sizes and validate all four growers' native seed and harvest filters.
+- [x] Add all four strain tradeoffs, three qualifying harvests, propagation, two-source parent validation, nutrients, five produce grades, plant death and compost.
+- [ ] Complete a trial with two separate plots. Move a trained seed stack, collect a mixed-grade harvest through a conveyor, reload and grow a copy. Verify actual 24-orientation plant placement and dense rows with the lights on.
 
-## 2. Render and model acceptance for every asset
+## 4. Food and cooking
 
-- [ ] Match the reviewed silhouettes at real scale. Give every block a distinct working mechanism, readable service side, chamfered armor, recessed fasteners, vents, protected wiring, access markings and flush mounting faces. Keep collision, service clearance, cartridge paths and conveyor centerlines in the same coordinate frame.
-- [ ] Inspect large rendered views at front, three-quarter, back and gameplay distance. Check material separation, the brightest and darkest values, decal legibility, light leaks, clipping and shading. Render real G-menu thumbnails. Rework visible defects before marking an asset complete.
-- [ ] Reject invalid mesh streams, non-finite or collapsed triangles, invalid indices, bad normals, singular UVs and overlapping coplanar shells. Check actual exported coordinates and each LOD, including transitions, bounding boxes, pivots and collision. Use a separate simplified collision mesh and no collision for plant leaves.
-- [x] Keep permanent housings in the SDK. For disposable dynamic geometry follow HaxInventory PanelRenderer, HaxDocking DockVisual and HaxTethers MountRenderer. Use local coordinates, a grid parent, valid bounds and the temporary third-person render flag. Retire models after their entity is detached. Check shadows in the live rendering pass below.
-- [ ] In game, compare content-only and plugin runs with ray tracing on and off. Test fresh blocks before interaction, all orientations, sunlight and dark interiors, camera sweeps, stage changes, tab away and back, reload, grid motion, removal and exit. Reject large black triangles, shimmer, stale props or new renderer errors. Repeat with 100 visible plants.
+- [x] Assign fixed types and shelf lives. Check the farming requirements behind 32 space rations, 92 fresh dishes and 36 gourmet meals, including all intermediate ingredients. Confirm legacy shelf-life migration and ambient and cold expiry.
+- [x] Support 160 catalog dishes, two additional legacy meals, 28 intermediates and one nutrient recipe. Verify ingredient graphs, station filters, ice costs, blocked delivery and rollback.
+- [x] Provide a searchable cookbook, source instructions, availability filters, individual and batch queues, a local keep-five target, eating from the station and suit inventory, and confirmation of each meal.
+- [x] Track portions by inventory and definition, maintain selected stack identity, prioritize expiry when serving, age chilled food at quarter speed and allow ten minutes of cold reserve. Keep consumable metadata bounded.
+- [ ] Try physical transfers through split stacks, drop/pickup, HaxInventory, a full station and a reloaded world. Test actual screen layout with keyboard, mouse and several UI scales. Verify meal selection when stock changes during confirmation.
 
-## 3. Complete the farms
+## 5. Mastery
 
-- [ ] Add the culture cabinet. Check the rack and garden bed in game. Validate all 24 orientations for hydroponics and the gravity component into soil for beds. Verify sunlight per row, eclipses, glass, night and shade. Unknown conditions must never silently produce a harvest.
-- [ ] Verify tomato and wheat in game. Convert the remaining 53 varieties to reviewed assets and five identifiable growth stages each. Work in batches by plant family, with distinct recognizable fruit, foliage, root shapes and silhouette variation. Check clearance in every allowed module.
-- [ ] Build the nutrient recycler. Keep spare cartridges in normal cargo. Preserve seed lineages, three trial harvests, one stable trait, grade, protected parents, substrate and waste handling. Cover the five quality levels and all four breeding tradeoffs.
-- [ ] Validate existing saves, one-time starter grants, checkpoint consistency, interrupted jobs, clone prevention and lossless rollback. Keep the mod removable using the preparation workflow in the brief.
+- [x] Per-recipe skill, five ranks, a rolling credit limit and zero XP from stock maintenance. Freeze rank for a serving when work starts. Carry grade through multiple processing steps.
+- [x] Check 4,000 cookbook combinations. The grade 5 master signature dish reaches +50% for 45 minutes. Verify skill survives a simulated save, respawn and meal replacement.
+- [ ] Measure the actual welder and timer on the same block before and after a meal. Repeat after trading via cargo and reloading the world.
 
-## 4. Kitchen and player
+## 6. Hunger and effects
 
-- [x] Assign 160 recipes across 32 benefits. Check all 4,000 rank and grade combinations against the cookbook. Add six offline combat rules and test replacement, trigger thresholds, source exclusions and cooldowns.
-- [ ] Confirm usable events for reload, recoil recovery, draw speed, projectile and blast damage and emergency sprint. Bind only verified effects. Keep multiplayer combat changes disabled pending server validation.
+- [x] Standard, Expedition and Creative hunger modes, seated and strenuous activity, nonlethal fatigue, stamina and one active meal. Supply role-specific descriptions for all 32 benefits.
+- [x] Bind work, suit, exploration, movement, personal combat, healing, growing, cooking and preservation effects in the local player context. Check game member references and install the actual Harmony wrappers inside the isolated compatibility host.
+- [x] Adapt Surveyor to report signals within transmitter range. Diver uses the native oxygen charge. Sentinel reduces camera kick. Quartermaster speeds up attended drying.
+- [ ] Measure each effect in a live single-player world. Check slope and jump transitions, medical stations, suit fuel, detector expiry, reload interruption, recoil, weapon draws, damage exclusions, cooldowns, death and respawn. Confirm no effect on other actors or grid tools.
 
-- [ ] Build the prep counter, mill, fermenter and vacuum dryer with working mechanisms and panel queues. Author food, package, utensil and inventory art. Validate every ingredient chain against the reference catalog.
-- [ ] Add the cold locker and dispenser with oldest-first servings, freshness history, powered cooling, outages, drying penalties and return of unclaimed orders.
-- [ ] Implement the three world presets, activity-based hunger, nonlethal penalties, one active effect and all 32 proposed player effects. Show status in inventory and block controls. Avoid additional hotkeys and persistent overlays.
-- [ ] Store mastery per cook and recipe. Confirm the five standard welding bonuses of 8, 14, 22, 30 and 40 percent. Test the exceptional master plate at 50 percent for 29.7 minutes, including trade and reload. Time actual welding, drilling, fuel use and other affected actions.
+## 7. Logistics
 
-## 5. Logistics, scale and release
+- [x] Local targets, missing-input messages, packaging, reserve gauges, shelf warnings, spoilage and waste recovery. Standard inventory paths support optional external restocking.
+- [x] Advertise 38 inventories across 23 blocks through optional item-direction metadata. Exercise named slot policies, processing, cold storage and dispenser rules in the combined offline check. Protect seed selection, processor ice and separate harvest stacks. Preflight a combined trial with `.\Play.ps1 -WithInventory -CheckOnly`.
+- [ ] Confirm HaxInventory item rules and per-slot name tags with real seed and meal stacks. Add opt-in network reservations, protected ice, permission-aware transfer across docks, multi-site production orders and return of unclaimed meals. The HTML route planner remains a simulation.
+- [ ] Support optional substrate upkeep, water conversion when available, and recovery of food metadata across loose item drops and third-party moves.
 
-- [ ] Implement stock targets, reservations, forecast spoilage, protected ice, dock permissions, optional HaxInventory coordination, two-site routing and the 36 recipes requiring both environments. Neither HaxInventory nor HaxOrbital is mandatory.
-- [ ] Measure 500 grow cells, frame time, memory, LOD churn and simulation budgets. Test mod combinations, missing dependencies, update recovery and Linux before making compatibility claims.
-- [ ] Verify content and plugin installation independently. Prepare player guide, screenshots, required dependency links, license notices, workshop validation and catalog review. No public release until requested.
-- [ ] Future gates include liquid-water input, pressure and temperature, native hunger integration and multiplayer authority. Validate each against the shipping API before enabling it.
+## 8. Performance and distribution
+
+- [x] Run a 500-plot water accounting test. Bound station processing per frame, cache food aging, limit metadata, validate both builds and preflight open and resume paths without launching.
+- [ ] Benchmark 500 actual cells, 100 visible plants, inventory throughput, frame time, memory, renderer cleanup, save sizes and game shutdown. Test with companions and without them.
+- [ ] Validate upgrades and removal on copied saves. Prepare screenshots, player installation checks, Workshop dependencies, catalog pin, license notices and platform testing before publication.
+- [ ] Revisit liquid water, airtightness, temperature, native hunger and multiplayer authority when supported. Keep multiplayer inactive until server validation is complete.
+
+## Genetics laboratory
+- [x] Six Assembler starters and blanks, 50 researchable genomes, two laboratory sizes, stock G group and job lights.
+- [x] Terminal workspace with archive, quality requirements, donor navigation, parent comparison and projected traits.
+- [x] Preserve known genomes and active paid projects. Verify a path to every genome, inherited traits, saving, blocked delivery and selected parent debits offline.
+- [ ] Verify in SE2 on a new trial and an isolated save copy. Check terminal focus and scroll at several scales, reload mid-research, split a mixed strain stack, then grow the trial across three harvests.

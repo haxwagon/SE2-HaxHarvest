@@ -38,4 +38,5 @@ if($Plugin){
     $result=& dotnet $hostDll "$pluginDir/$name.dll" $Game2Dir
     $result
     if($LASTEXITCODE -or ($result -match '^(WARN|OFF|CRASH|NOFEATURES)\|') -or !($result -match '^OK\|')){throw 'Plugin compatibility check failed'}
+    Invoke-Checked dotnet @($hostDll,"$pluginDir/$name.dll",$Game2Dir,'--patch-check')
 }

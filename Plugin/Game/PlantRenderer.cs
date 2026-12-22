@@ -24,16 +24,8 @@ internal sealed class PlantRenderer : IDisposable
     const RenderFlags Flags = RenderFlags.Visible | RenderFlags.IsBlockGrid | RenderFlags.ThirdPersonCharacter;
     // Vanilla BlockMaterials/Fabric/FabricColorable, emissivity multiplier 0.
     static readonly Guid Fabric = new("91cd03c6-0468-4497-854c-7f3d49e3ee40");
-    static readonly ColorHSV[] Palette = [
-        new(.0646f, .6838f, .4588f, 1), // coir
-        new(.1857f, .5253f, .8510f, 1), // pith
-        new(.2967f, .6777f, .4745f, 1), // forest
-        new(.2507f, .7029f, .6863f, 1), // leaf
-        new(.2075f, .6959f, .8510f, 1), // heart
-        new(.0243f, .8924f, .8745f, 1), // fruit
-        new(.1108f, .7162f, .8980f, 1), // straw
-        new(.1201f, .4739f, .9765f, 1), // grain
-    ];
+    static readonly ColorHSV[] Palette = Array.ConvertAll(PlantMesh.Palette,
+        c => new ColorHSV(c.Hue,c.Saturation,c.Value,1));
 
     // Stock self-lit display materials also used by HaxInventory.
     static readonly Guid Green = new("78f2cbaa-112e-4068-99e7-c146d4da58f2");
@@ -42,6 +34,25 @@ internal sealed class PlantRenderer : IDisposable
     readonly PlantLayout? layout;
     readonly PlantLayout.Batch? gauge;
     readonly bool large;
+    readonly PanelStrip strip;
+    readonly Layer[] indicators=[new(null), new(new ColorHSV(.105f,.94f,1,1)), new(null), new(new ColorHSV(.52f,.85f,1,1))];
+    Layer? lamp;
+    readonly PlantLayout.Batch lamps=new();
+    LampSignal shown;
+
+    static PanelStrip Face(Guid id){
+        if(Content.Stations.GetValueOrDefault(id)==Station.Genetics)
+            return Content.Compact.Contains(id)?PanelStrip.Compact(.099f):new PanelStrip(8,.230f,.030f,-.781f,-.617f,.026f,.017f);
+        if(id==Content.CulturePod)return PanelStrip.Compact(-.401f);
+        if(id==Content.CompactBed)return PanelStrip.Compact(.099f);
+        if(Content.Compact.Contains(id))return PanelStrip.Compact(.349f);
+        if(id==Content.KitchenId)return PanelStrip.Kitchen;
+        if(id==Content.Culture)return PanelStrip.Equipment(2);
+        if(Content.IsGrower(id))return PanelStrip.Grower(id==Content.Bed?.5f:1.5f);
+        return PanelStrip.Equipment(Content.Stations[id] switch{
+            Station.Locker=>2, Station.Fermenter or Station.Recycler or Station.Dispenser=>1.5f, _=>1
+        });
+    }
     readonly Layer[] layers;
     RelativeTransform lastPose;
     LightState? current;
@@ -57,14 +68,19 @@ internal sealed class PlantRenderer : IDisposable
             layers = [new Layer(null), new Layer(new ColorHSV(.105f,.94f,1,1)), new Layer(null)];
             return;
         }
-        layout = new PlantLayout(definition == Content.Bed ? Planter.Bed :
-                                 definition == Content.Rack ? Planter.Rack : Planter.Pod);
+        strip=Face(definition);
+        if(!Content.IsGrower(definition)){layers=[];return;}
+        layout = new PlantLayout(definition == Content.Culture || definition == Content.CulturePod ? Planter.Culture :
+                                 definition == Content.Bed || definition == Content.CompactBed ? Planter.Bed :
+                                 definition == Content.Rack ? Planter.Rack : Planter.Pod,
+                                 definition == Content.CulturePod || definition == Content.CompactBed);
         layers = Enumerable.Range(0, layout.Batches.Length)
             .Select(i => new Layer(Palette[i % PlantLayout.Colors])).ToArray();
     }
 
     public void Dispose()
     {
+        lamp?.Dispose();
         foreach (var layer in layers) layer.Dispose();
         current = null;
     }
@@ -74,12 +90,36 @@ internal sealed class PlantRenderer : IDisposable
         if (!lastPose.Equals(in pose))
         {
             lastPose = pose;
+            if(lamp!=null&&lamp.Part.IsValid)lamp.Part.UpdateTransform(pose);
             foreach (var layer in layers)
                 if (layer.Part.IsValid) layer.Part.UpdateTransform(pose);
         }
+        // A strip changes only at a visible milestone. Moving the ship never
+        // rebuilds the light, and advancing a strip never re-uploads a crop.
+        var signal=distance<=12?state.Signal:default;
+        if(signal!=shown&&signal.Mode==Lamp.Off){lamp?.Dispose();shown=default;}
+        if(canUpload&&signal!=shown){
+            var lightId=signal.Mode switch {Lamp.Ready=>Green,Lamp.Blocked=>Red,_=>Colorable};
+            if(!DefinitionManager.Instance.TryGetDefinition<MaterialDefinition>(lightId,out var led))
+                throw new InvalidOperationException("Missing HaxHarvest lamp material");
+            int count=signal.Mode switch{
+                Lamp.Idle=>1,Lamp.Ready=>strip.Count,
+                _=>Math.Max(1,(signal.Segments*strip.Count+6)/7)
+            };
+            strip.Draw(lamps,count,signal.Mode==Lamp.Blocked);
+            var renderer=RenderEngineComponent.Instance.RenderContracts;
+            var next=indicators[signal.Mode switch{Lamp.Blocked=>0,Lamp.Ready=>2,Lamp.Idle=>3,_=>1}];
+            next.Replace(Root,pose,renderer,Create(renderer,led,lamps));
+            if(lamp!=next)lamp?.Dispose();
+            lamp=next;
+            shown=signal;
+            return true;
+        }
+        if(gauge==null&&layout==null)return false;
         bool nextFar = gauge == null && distance >= (current == null ? 7 : far ? 6.5 : 7.5);
         // Indicator reuses the same immutable snapshot until a crop or stage changes.
-        if (!canUpload || (ReferenceEquals(current, state) && far == nextFar)) return false;
+        if (!canUpload || (far==nextFar && (ReferenceEquals(current,state) ||
+            current!=null && current.Bars==state.Bars && current.Slots.AsSpan().SequenceEqual(state.Slots)))) return false;
 
         var contracts = RenderEngineComponent.Instance.RenderContracts;
         if (gauge != null)
@@ -104,12 +144,10 @@ internal sealed class PlantRenderer : IDisposable
         for (int slot = 0; slot < state.Slots.Length; slot++)
         {
             var (crop, stage) = state.Slots[slot];
-            switch (crop)
-            {
-                case Species.Lettuce: layout.Plant(slot, PlantKind.Lettuce, stage, nextFar); break;
-                case Species.Tomato: layout.Plant(slot, PlantKind.Tomato, stage, nextFar); break;
-                case Species.Wheat: layout.Plant(slot, PlantKind.Wheat, stage, nextFar); break;
-            }
+            // Species also includes food, ingredients and empty slots. Resolve
+            // by catalog key so their numeric IDs never select a different mesh.
+            if (crop != Species.Empty && Enum.TryParse<PlantKind>(crop.ToString(),out var kind))
+                layout.Plant(slot, kind, stage, nextFar);
         }
         for (int i = 0; i < layers.Length; i++)
         {

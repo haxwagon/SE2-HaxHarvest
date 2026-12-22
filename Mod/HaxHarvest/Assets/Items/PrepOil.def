@@ -1,0 +1,22 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.WorldObjects.Items.ItemDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "ffd82c57-7870-599d-a69c-254c4427e33a",
+    "DisplayName": "HaxHarvest_PrepOilName",
+    "Description": "HaxHarvest_PrepOilDescription",
+    "Icon": "{G}aa4bdb46-6ce9-5a76-890f-2a0b46731f42",
+    "MassPerUnit": 0.2,
+    "Flags": "Stackable",
+    "Type": "Component",
+    "DefaultMetaData": null,
+    "IsRareLoot": false,
+    "ShouldAutoEquip": false,
+    "ShowDiscoveryFanfare": false,
+    "ExplosiveRisk": 0
+  }
+}

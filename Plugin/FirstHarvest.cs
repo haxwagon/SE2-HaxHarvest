@@ -31,6 +31,10 @@ internal sealed class Plot(int cycle=750)
         carry=Math.Max(0,carry-grams);
         Paid+=grams;
     }
+    internal void Restore(int paid,decimal debt){
+        if(!Planted || paid<0 || paid>Cycle || debt is <0 or >100 || debt>Cycle-paid)throw new ArgumentOutOfRangeException();
+        Paid=paid;carry=debt;
+    }
     internal void Blocked()=>carry=0;
     internal bool Pick(Func<bool> output)
     {
@@ -67,20 +71,22 @@ internal sealed class Circulation
     }
 }
 
-// Simulation time only. A starter salad replenishes 18 and grants Grower for 8 minutes.
-// The first trial uses the normal activity preset and has no starvation damage.
-internal sealed class Appetite
+// Food and active effects advance in simulation time only.
+// Starvation slows manual work and stamina recovery without inflicting damage.
+internal sealed partial class Appetite
 {
     internal int Seconds {get;private set;}=6000;
     readonly MealEffect meal=new();
     internal int Buff=>meal.Seconds;
-    internal decimal TendingRate=>100m*meal.Speed(Benefit.Grower);
+    internal decimal TendingRate=>100m*meal.Speed(Benefit.Grower)*WorkRate;
     internal int Remaining=> (Seconds+59)/60;
     decimal debit;
-    internal decimal CookRate=>meal.Speed(Benefit.Cook);
+    internal decimal CookRate=>meal.Speed(Benefit.Cook)*WorkRate;
     internal Benefit Active=>meal.Current;
-    internal void Second(){
-        debit+=2m-meal.Speed(Benefit.Keeper);
+    internal void Second(Activity activity=Activity.Normal){
+        Elapsed++;
+        decimal load=activity switch {Activity.Seated=>.6m,Activity.Working=>1.5m,_=>1m};
+        if(Mode!=Difficulty.Creative)debit+=load*(Mode==Difficulty.Expedition?1.25m:1m)*(2m-meal.Speed(Benefit.Keeper));
         int whole=(int)debit;
         debit-=whole;
         Seconds=Math.Max(0,Seconds-whole);
@@ -89,7 +95,9 @@ internal sealed class Appetite
     internal bool Eat(Func<bool> consume,Recipe? dish=null)
     {
         if(!consume())return false;
-        var serving=(dish??Menu.Salad).Prepare(0,3);
+        return Consume((dish??Menu.Salad).Prepare(0,3));
+    }
+    internal bool Consume(Plate serving){
         Seconds=Math.Min(6000,Seconds+serving.Food*60);
         meal.Replace(serving);
         return true;
@@ -105,6 +113,11 @@ internal sealed class Tending
     internal bool Complete=>done>=Total;
     internal int Yield=>Complete?7:6;
     internal int Percent=>(int)(done*100/Total);
+    internal decimal Done=>done;
+    internal void Resume(decimal value){
+        if(value<0||value>Total)throw new ArgumentOutOfRangeException();
+        done=value;
+    }
     internal void Start()=>Started=true;
     internal void Advance(Appetite player){
         if(Started&&!Complete)done=Math.Min(Total,done+player.TendingRate);

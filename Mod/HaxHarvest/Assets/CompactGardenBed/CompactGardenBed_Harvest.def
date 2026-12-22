@@ -1,0 +1,50 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.WorldObjects.Items.InventoryDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "710d96c9-b8e2-5cf6-bb9f-bd2bf9781e6f",
+    "MaxStacks": 1,
+    "MaxMass": 4200,
+    "WhitelistedItems": [
+      "df82a43f-7e4e-53bb-9e1e-bca0c2369e24",
+      "3e36dfb4-467d-5360-be4a-9f9d8aebbb3f",
+      "20cec5e5-3327-529e-92f6-b233645ba67f",
+      "cf3ab72e-d5ff-540b-8215-1cd15ae85515",
+      "ecc8f2c8-eb2a-5729-8bb9-c8f7469b929c",
+      "fcf5a796-ab36-5293-919c-ceb008944fd1",
+      "be790e74-1e90-5d30-acf3-ea24f74df9c7",
+      "79ca9354-6145-5640-b4e1-59b11ad9402e",
+      "24c9f1eb-1e9a-509c-b3d6-d95ec943feaf",
+      "0b6860fd-21dd-542b-a5fa-fcef6be7d7d0",
+      "ff39a6e3-7e7a-5ed4-955c-1526116bfeb7",
+      "db6559f8-f6d2-5bda-91a2-693e72b33863",
+      "cbe478c9-7e8e-5445-982d-b7f9305b05ec",
+      "c2e3cb5f-c0a8-5c40-8f35-8c49a7a48103",
+      "4e47e96c-f6d9-5e44-81f2-f0772572a6f1",
+      "54e10b3c-6bdd-5ba8-8ad1-9538db7a9d9e",
+      "2b6c04d2-c940-5c65-904f-23402fff5468",
+      "d7c69f41-c8d3-5034-8a23-0392c4325047",
+      "49c69630-d9d6-5465-8771-a892e37c530c",
+      "1673a5a2-7e2f-524d-974a-b9e226abf85e",
+      "cfcdd975-167b-582e-a919-82708a0ec9ab",
+      "802c7aac-60ff-5cd2-b976-d5af17c9cf6d",
+      "c875b0f5-49a0-5598-8b37-f19cfb6aef8b",
+      "54ed3817-42b3-5c4e-a895-19975cad684f",
+      "c3cdb37b-7dda-5f98-a2b0-8b049942e5ac",
+      "d078cc69-1ab4-5a32-9afd-a5a5225a5e9d",
+      "f34f748b-892d-500b-8a1b-4502d982ada0",
+      "7c73b8f9-682b-56ef-b68d-7b6531ad919a",
+      "802fd3f4-2614-5943-bce2-ae9304c6ce29",
+      "855719ab-5bab-56a1-816d-ae53a9c26ab6"
+    ],
+    "WhitelistedTypes": "Component",
+    "InventoryName": "HaxHarvest_HarvestName",
+    "PreventStockpilingFromRemovingItems": false,
+    "PreventStockpilingFromAddingItems": true,
+    "ExcludeFromCapacityStats": true
+  }
+}

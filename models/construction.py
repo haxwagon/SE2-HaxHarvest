@@ -5,7 +5,7 @@ from math import pi,cos,sin
 import bpy
 from mathutils import Vector
 sys.path.insert(0,str(Path(__file__).resolve().parent))
-import sdk,blocks as b
+import sdk,blocks as b,equipment,compact,lab
 from blocks import plate,ring,profile,drum,circle,stripe,screw,label,outline
 
 def brace(x0,z0,x1,z1,w,d):
@@ -86,18 +86,20 @@ def plumbing():
     b.side='T'
     plate(dark,0,0,364,348,39,422,38 if detail else 0,7)
     b.side='R'
-    drum(grey,250 if kitchen else 0,247,141,-W/2+86,W/2-86,16 if detail else 6)
+    rear=kitchen or b.key in equipment.specs
+    drum(grey,250 if rear else 0,247,141,-W/2+86,W/2-86,16 if detail else 6)
     faces=['L','R','D']
     if ice:faces+=['T','B']
-    if kitchen:faces+=['B']
+    if rear or b.key in compact.machines or b.key=='CompactGalley' or b.key in lab.specs:faces+=['B']
     for f in faces:
         b.side=f
         edge,z={'D':(0,0),'T':(H,0),'B':(D/2,250)}.get(f,(W/2,250))
         start=set(b.scene.objects)
-        shift=kitchen and f!='B'
+        shift=rear and f!='B'
+        x=-250 if b.key=='CompactGalley' and f in ('D','B') else 0
         if b.lod==2:
             p=250 if shift else 0
-            plate(gold,p if f=='R' else -p if f=='L' else 0,z-p if f=='D' else z,402,402,edge-115,edge-9)
+            plate(gold,p if f=='R' else -p if f=='L' else x,z-p if f=='D' else z,402,402,edge-115,edge-9)
             continue
         plate(dark,0,z,418,418,edge-130,edge-32,37 if detail else 0,9)
         ring(gold,0,z,[(edge-69,422,422),(edge-8,422,422),(edge-8,377,377),
@@ -112,6 +114,10 @@ def plumbing():
             if f in ('L','R'):
                 drum(steel,0,z,172,edge-179,edge-125,16,5)
                 drum(gold,0,z,161,edge-212,edge-184,16)
+        if x:
+            for ob in set(b.scene.objects)-start:
+                for v in ob.data.vertices:v.co.x+=.250
+                ob.data.update()
         if shift:
             for ob in set(b.scene.objects)-start:
                 for v in ob.data.vertices:v.co.y+=.25
@@ -264,7 +270,7 @@ def configure(key,lod):
     b.W,b.D,b.H,b.cells=W,D,H,cells
     b.key=key
     b.pivot=[.125,0 if H%500 else .125,0 if D%500 else .125]
-    bed=b.gardenbed=key=='GardenBed'
+    bed=b.gardenbed=key in ('GardenBed','CompactGardenBed')
     ice=b.ice=key.startswith('IceProcessor')
     kitchen=key=='Kitchen'
     b.lod=lod
@@ -279,7 +285,7 @@ def model(key,stage,lod):
     if lod>=3:
         b.side='T'
         m=grey if assembled else dark
-        c=110 if lod==3 and (key=='IceProcessorLarge' or (kitchen and assembled)) else 0
+        c=110 if lod==3 and (key in ('IceProcessorLarge','GeneticsLab') or (kitchen and assembled)) else 0
         profile(m,0,0,[(0,outline(W,D,c)),(H,outline(W,D,c))])
     else:
         if W==500:
@@ -293,7 +299,13 @@ def model(key,stage,lod):
                 ob.data.update()
         else:structure()
         if assembled:plumbing()
-        if ice:
+        if key in lab.specs:
+            lab.building(b,assembled)
+        elif key in compact.specs:
+            compact.building(b,assembled)
+        elif key in equipment.specs:
+            equipment.building(b,assembled)
+        elif ice:
             start=set(b.scene.objects)
             processor()
             for ob in set(b.scene.objects)-start:
@@ -304,13 +316,13 @@ def model(key,stage,lod):
                 ob.data.update()
         elif kitchen:galley()
         else:farm()
-    return b.export_mesh()
+    return b.export_mesh(construction=True)
 
 def generate(key):
     folder=sdk.assets/key/'Geometry'
     for stage in ('Foundation','Assembly'):
         # SDK surface threshold is based on the actual frame's bounds.
-        distant=key=='IceProcessorLarge' or (key=='Kitchen' and stage=='Assembly')
+        distant=key in ('IceProcessorLarge','GeneticsLab') or (key=='Kitchen' and stage=='Assembly')
         budgets=[10000,1999,399,32]+([12] if distant else [])
         print(key,stage,flush=True)
         variants=[model(key,stage,i) for i in range(len(budgets))]

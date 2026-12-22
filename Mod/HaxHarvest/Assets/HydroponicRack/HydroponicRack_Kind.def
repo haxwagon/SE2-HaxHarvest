@@ -9,7 +9,7 @@
     "Guid": "d143787f-a809-54a6-8012-3d56c5b1dcb7",
     "Name": "HaxHarvest_HydroponicRackName",
     "Description": "HaxHarvest_HydroponicRackDescription",
-    "OrderingPriority": 4,
+    "OrderingPriority": 2,
     "BlockGroups": [
       {
         "Key": "cfe5365d-c7f8-5f1c-8fd4-8c7c68a1b165",

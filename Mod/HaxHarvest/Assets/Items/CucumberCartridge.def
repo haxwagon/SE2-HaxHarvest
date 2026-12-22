@@ -1,0 +1,22 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.WorldObjects.Items.ItemDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "cb10e86b-bbe5-5362-bccb-b96c6e8e22d4",
+    "DisplayName": "HaxHarvest_CucumberCartridgeName",
+    "Description": "HaxHarvest_CucumberCartridgeDescription",
+    "Icon": "{G}b7c50e7e-219b-5549-b5bc-56d4978e9ab4",
+    "MassPerUnit": 0.15,
+    "Flags": "Stackable",
+    "Type": "Component",
+    "DefaultMetaData": null,
+    "IsRareLoot": false,
+    "ShouldAutoEquip": false,
+    "ShowDiscoveryFanfare": false,
+    "ExplosiveRisk": 0
+  }
+}

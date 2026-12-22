@@ -10,7 +10,7 @@
     "DisplayName": "HaxHarvest_TomatoSaladName",
     "Description": "HaxHarvest_TomatoSaladDescription",
     "Icon": "{G}494bdc0d-7cc6-5457-8e97-fdb13bddbedf",
-    "MassPerUnit": 0.275,
+    "MassPerUnit": 0.5,
     "Flags": "Stackable",
     "Type": "Component",
     "DefaultMetaData": null,

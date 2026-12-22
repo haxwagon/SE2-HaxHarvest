@@ -1,0 +1,22 @@
+{
+  "$Bundles": {
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97",
+    "Game2": "4.1.1.97"
+  },
+  "$Type": "VRage:Keen.VRage.ContentPipeline.Definitions.PartialDefinitionDiff",
+  "$Value": {
+    "BaseDefinition": "9bc551c6-54eb-4064-84b6-62ed87018dec",
+    "PartialDefinitionKind": "Copy",
+    "Manipulator": {
+      "Guid": "9e35f6c6-30f1-5e98-a80f-4ae41ddb28df",
+      "UIData": {
+        "Name": "HaxHarvest_GeneticsLabName",
+        "Icon": "{G}ce28d4f8-e783-5b12-8790-7abb7a148a0b"
+      },
+      "BlockKind": "45edfa3b-213d-5073-ad57-04fe2a4cab25"
+    },
+    "DefinitionType": "Game2:Keen.Game2.Simulation.WorldObjects.CubeBlocks.FunctionalBlockDefinition",
+    "PriorityOverride": false
+  }
+}

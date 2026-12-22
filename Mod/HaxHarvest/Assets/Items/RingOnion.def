@@ -1,0 +1,22 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.WorldObjects.Items.ItemDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "cf3ab72e-d5ff-540b-8215-1cd15ae85515",
+    "DisplayName": "HaxHarvest_RingOnionName",
+    "Description": "HaxHarvest_RingOnionDescription",
+    "Icon": "{G}ccce0a7a-98de-5a41-945b-7d41d982398a",
+    "MassPerUnit": 0.12,
+    "Flags": "Stackable",
+    "Type": "Component",
+    "DefaultMetaData": null,
+    "IsRareLoot": false,
+    "ShouldAutoEquip": false,
+    "ShowDiscoveryFanfare": false,
+    "ExplosiveRisk": 0
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "$Bundles": {
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97",
+    "Game2": "4.1.1.97"
+  },
+  "$Type": "VRage:Keen.VRage.ContentPipeline.Definitions.PartialDefinitionDiff",
+  "$Value": {
+    "BaseDefinition": "9bc551c6-54eb-4064-84b6-62ed87018dec",
+    "PartialDefinitionKind": "Copy",
+    "Manipulator": {
+      "Guid": "2fcaf1f0-a206-54de-91ee-8dee2747a9ce",
+      "UIData": {
+        "Name": "HaxHarvest_NutrientRecyclerName",
+        "Icon": "{G}a6fad74d-2934-595c-aa6c-cd9544cdd7dc"
+      },
+      "BlockKind": "2c8bab78-4f66-5e26-9f8f-d92a8fa3fb6e"
+    },
+    "DefinitionType": "Game2:Keen.Game2.Simulation.WorldObjects.CubeBlocks.FunctionalBlockDefinition",
+    "PriorityOverride": false
+  }
+}

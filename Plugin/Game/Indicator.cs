@@ -26,7 +26,7 @@ internal static class Indicator
     static readonly HashSet<Entity> panels=new();
     static readonly Dictionary<Entity,PlantRenderer> visible=new();
     const int MaxDisplays=8;
-    static readonly List<(double Distance,CubeBlockComponent Block,LightState State)> nearest=new(MaxDisplays), gauges=new(MaxDisplays);
+    static readonly List<(double Distance,CubeBlockComponent Block,LightState State)> nearest=new(MaxDisplays), gauges=new(MaxDisplays), stations=new(16);
     static Channel? owner;
     static readonly object Gate=new();
     static bool failed;
@@ -47,7 +47,7 @@ internal static class Indicator
     }
 
     static void AddCore(BlockRenderComponent __instance){
-        if(__instance.Entity.TryGet<CubeBlockComponent>() is {} b && (Content.IsGrower(b.Definition.Guid)||Content.IsPump(b.Definition.Guid)))
+        if(__instance.Entity.TryGet<CubeBlockComponent>() is {} b && Content.IsFarm(b.Definition.Guid))
             lock(Gate)panels.Add(__instance.Entity);
     }
     static void Remove(BlockRenderComponent __instance)
@@ -89,7 +89,7 @@ internal static class Indicator
     static void Clear(){
         foreach(var panel in visible.Values)panel.Dispose();
         visible.Clear();
-        nearest.Clear(); gauges.Clear();
+        nearest.Clear(); gauges.Clear(); stations.Clear();
         owner=null;
     }
 
@@ -97,9 +97,9 @@ internal static class Indicator
         try{
             var pairs=link.Server.SessionComponents.Components.OfType<IInProcessReplicationPairingProvider>().FirstOrDefault();
             if(pairs?.GetPairedObject(block.Entity) is {} peer){
-                if(link.Lights.TryGetValue(peer,out var last)&&last.Bars==state.Bars&&last.Slots.AsSpan().SequenceEqual(state.Slots))return;
+                if(link.Lights.TryGetValue(peer,out var last)&&last.Bars==state.Bars&&last.Signal==state.Signal&&last.Slots.AsSpan().SequenceEqual(state.Slots))return;
                 // Snapshot the selected cells. The server may reuse its working array.
-                link.Lights.AddOrUpdate(peer,new LightState(state.Slots.ToArray(),state.Bars));
+                link.Lights.AddOrUpdate(peer,state with {Slots=state.Slots.ToArray()});
             }
         }catch(NoMatchingLocalPairingException){ /* Retry on the next heartbeat. */ }
     }
@@ -124,23 +124,27 @@ internal static class Indicator
             try{
                 var camera=eye.Data.GetWorldTransform();
                 foreach(var panel in visible.Values)panel.Used=false;
-                nearest.Clear(); gauges.Clear();
+                nearest.Clear(); gauges.Clear(); stations.Clear();
                 foreach(var e in panels){
-                    if(!link.Lights.TryGetValue(e,out var state)||(state.Bars<0&&!HasCrop(state))||
+                    if(!link.Lights.TryGetValue(e,out var state)||(state.Bars<0&&state.Signal.Mode==Lamp.Off&&!HasCrop(state))||
                        e.Scene!=link.Client.Scene || !link.Client.Scene.IsEntityAlive(e.DEntity) ||
                        e.TryGet<CubeBlockComponent>() is not {} b || !FarmServer.Valid(link.Client,b) || b.BuildProgress<1)continue;
                     double distance=(camera.Position-b.Data.GetWorldTransform().Position).Length();
                     if(!double.IsFinite(distance)||distance>22)continue;
-                    var list=state.Bars>=0?gauges:nearest;
+                    bool lampOnly=state.Bars<0&&!HasCrop(state);
+                    if(lampOnly&&distance>12)continue;
+                    var list=state.Bars>=0?gauges:lampOnly?stations:nearest;
+                    int limit=lampOnly?16:MaxDisplays;
                     int index=list.Count;
                     while(index>0&&list[index-1].Distance>distance)index--;
-                    if(index==MaxDisplays)continue;
-                    if(list.Count==MaxDisplays)list.RemoveAt(MaxDisplays-1);
+                    if(index==limit)continue;
+                    if(list.Count==limit)list.RemoveAt(limit-1);
                     list.Insert(index,(distance,b,state));
                 }
                 // Queue at most one geometry replacement per frame. Existing displays
                 // stay attached while new models or LOD changes wait their turn.
                 nearest.AddRange(gauges);
+                nearest.AddRange(stations);
                 bool canUpload=true;
                 foreach(var (distance,b,state) in nearest){
                     var e=b.Entity;

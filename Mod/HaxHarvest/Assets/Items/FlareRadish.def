@@ -1,0 +1,22 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.WorldObjects.Items.ItemDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "cfcdd975-167b-582e-a919-82708a0ec9ab",
+    "DisplayName": "HaxHarvest_FlareRadishName",
+    "Description": "HaxHarvest_FlareRadishDescription",
+    "Icon": "{G}653837b9-97b1-5d78-bd79-eeec966df780",
+    "MassPerUnit": 0.12,
+    "Flags": "Stackable",
+    "Type": "Component",
+    "DefaultMetaData": null,
+    "IsRareLoot": false,
+    "ShouldAutoEquip": false,
+    "ShowDiscoveryFanfare": false,
+    "ExplosiveRisk": 0
+  }
+}

@@ -9,7 +9,7 @@
     "Guid": "214265f2-035e-5f37-8842-53467a93f0b5",
     "Name": "HaxHarvest_GardenBedName",
     "Description": "HaxHarvest_GardenBedDescription",
-    "OrderingPriority": 5,
+    "OrderingPriority": 3,
     "BlockGroups": [
       {
         "Key": "81c7d811-ee81-58a6-ba7f-5a1d720a3a62",

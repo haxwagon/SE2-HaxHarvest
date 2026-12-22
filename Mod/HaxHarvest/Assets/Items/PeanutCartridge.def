@@ -1,0 +1,22 @@
+{
+  "$Bundles": {
+    "Game2": "4.1.1.97",
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97"
+  },
+  "$Type": "Game2:Keen.Game2.Simulation.WorldObjects.Items.ItemDefinitionObjectBuilder",
+  "$Value": {
+    "Guid": "d8ee0bb6-81f3-5bdf-875b-4ea707583c51",
+    "DisplayName": "HaxHarvest_PeanutCartridgeName",
+    "Description": "HaxHarvest_PeanutCartridgeDescription",
+    "Icon": "{G}d2cc048d-8435-537a-b5fc-f2ba21c0dabc",
+    "MassPerUnit": 0.15,
+    "Flags": "Stackable",
+    "Type": "Component",
+    "DefaultMetaData": null,
+    "IsRareLoot": false,
+    "ShouldAutoEquip": false,
+    "ShowDiscoveryFanfare": false,
+    "ExplosiveRisk": 0
+  }
+}

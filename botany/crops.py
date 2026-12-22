@@ -5,7 +5,11 @@ from random import Random
 
 COLORS = {
     "Coir": "754425", "Pith": "CCD967", "Forest": "397927", "Leaf": "71AF34",
-    "Heart": "B4D942", "Fruit": "DF3518", "Straw": "E5AE41", "Grain": "F9D883"
+    "Heart": "B4D942", "Fruit": "DF3518", "Straw": "E5AE41", "Grain": "F9D883",
+    "Bark":"563729", "Pearl":"F6EACC", "Plum":"643983", "Ruby":"B6244C", "Indigo":"39396A",
+    "Amber":"B16526", "Sun":"F9C519", "Ember":"F37519", "Wine":"6E223F", "Tea":"165741",
+    "Mint":"4EAE79", "Aqua":"5EDFC5", "Lagoon":"15788C", "Cornflower":"3076CA", "Lilac":"AF83E5",
+    "Soft":"F8A6AF", "Moon":"BDEDED", "Bronze":"997253"
 }
 STAGES = ("Seed", "Sprout", "Growth", "Set", "Harvest")
 
@@ -260,6 +264,9 @@ def wheat(m,stage):
 def make(crop,stage,lod):
     if stage not in range(5) or lod not in range(4):
         raise ValueError("Only growth stages 0..4 and LOD 0..3 are available")
+    if crop not in ('lettuce','tomato','wheat'):
+        import flora
+        return flora.make(crop,stage,lod)
     m=Mesh(lod)
     {"lettuce":lettuce,"tomato":tomato,"wheat":wheat}[crop](m,stage)
     return m.v,m.f,m.c

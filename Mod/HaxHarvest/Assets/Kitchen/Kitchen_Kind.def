@@ -9,11 +9,11 @@
     "Guid": "63ac8e4c-def4-58d0-990e-eb177cea255d",
     "Name": "HaxHarvest_KitchenName",
     "Description": "HaxHarvest_KitchenDescription",
-    "OrderingPriority": 6,
+    "OrderingPriority": 1,
     "BlockGroups": [
       {
         "Key": "9f10f36e-c14f-5b28-a36a-9d8ed4a13419",
-        "Value": "52f0b307-d86d-5a80-bea5-d118a3028e03"
+        "Value": "b742071e-4ab8-5ad8-8878-99043c4d3879"
       }
     ]
   }

@@ -1,0 +1,22 @@
+{
+  "$Bundles": {
+    "System.Runtime": "1.0.0.0",
+    "VRage": "4.1.1.97",
+    "Game2": "4.1.1.97"
+  },
+  "$Type": "VRage:Keen.VRage.ContentPipeline.Definitions.PartialDefinitionDiff",
+  "$Value": {
+    "BaseDefinition": "9bc551c6-54eb-4064-84b6-62ed87018dec",
+    "PartialDefinitionKind": "Copy",
+    "Manipulator": {
+      "Guid": "31783992-c30c-5e1d-a4de-790f380e5571",
+      "UIData": {
+        "Name": "HaxHarvest_CompactGardenBedName",
+        "Icon": "{G}dab550a3-3698-5779-b566-d402bc37045d"
+      },
+      "BlockKind": "b88f0679-9d3b-5cff-bacb-1e73e25cf056"
+    },
+    "DefinitionType": "Game2:Keen.Game2.Simulation.WorldObjects.CubeBlocks.FunctionalBlockDefinition",
+    "PriorityOverride": false
+  }
+}

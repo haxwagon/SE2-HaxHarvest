@@ -1,398 +1,58 @@
 {
-  "lettuce": [
-    [
-      {
-        "radius": 0.037,
-        "height": 0.031,
-        "vertices": 200,
-        "triangles": 392
-      },
-      {
-        "radius": 0.035189,
-        "height": 0.031,
-        "vertices": 88,
-        "triangles": 168
-      },
-      {
-        "radius": 0.037,
-        "height": 0.031,
-        "vertices": 42,
-        "triangles": 76
-      },
-      {
-        "radius": 0.032043,
-        "height": 0.031,
-        "vertices": 26,
-        "triangles": 44
-      }
-    ],
-    [
-      {
-        "radius": 0.056849,
-        "height": 0.093523,
-        "vertices": 1112,
-        "triangles": 2204
-      },
-      {
-        "radius": 0.05669,
-        "height": 0.093552,
-        "vertices": 372,
-        "triangles": 724
-      },
-      {
-        "radius": 0.056524,
-        "height": 0.093343,
-        "vertices": 160,
-        "triangles": 300
-      },
-      {
-        "radius": 0.056524,
-        "height": 0.093114,
-        "vertices": 112,
-        "triangles": 204
-      }
-    ],
-    [
-      {
-        "radius": 0.128622,
-        "height": 0.179059,
-        "vertices": 3394,
-        "triangles": 6740
-      },
-      {
-        "radius": 0.128622,
-        "height": 0.17886,
-        "vertices": 1086,
-        "triangles": 2124
-      },
-      {
-        "radius": 0.126509,
-        "height": 0.170302,
-        "vertices": 350,
-        "triangles": 660
-      },
-      {
-        "radius": 0.125795,
-        "height": 0.166431,
-        "vertices": 190,
-        "triangles": 348
-      }
-    ],
-    [
-      {
-        "radius": 0.206911,
-        "height": 0.262077,
-        "vertices": 5676,
-        "triangles": 11276
-      },
-      {
-        "radius": 0.206351,
-        "height": 0.262212,
-        "vertices": 1800,
-        "triangles": 3524
-      },
-      {
-        "radius": 0.20134,
-        "height": 0.258628,
-        "vertices": 502,
-        "triangles": 948
-      },
-      {
-        "radius": 0.197354,
-        "height": 0.250257,
-        "vertices": 242,
-        "triangles": 444
-      }
-    ],
-    [
-      {
-        "radius": 0.270979,
-        "height": 0.324566,
-        "vertices": 8610,
-        "triangles": 17108
-      },
-      {
-        "radius": 0.269904,
-        "height": 0.332468,
-        "vertices": 2310,
-        "triangles": 4524
-      },
-      {
-        "radius": 0.262374,
-        "height": 0.32849,
-        "vertices": 654,
-        "triangles": 1236
-      },
-      {
-        "radius": 0.257894,
-        "height": 0.332581,
-        "vertices": 320,
-        "triangles": 588
-      }
-    ]
-  ],
-  "tomato": [
-    [
-      {
-        "radius": 0.037,
-        "height": 0.029,
-        "vertices": 200,
-        "triangles": 392
-      },
-      {
-        "radius": 0.035189,
-        "height": 0.029,
-        "vertices": 88,
-        "triangles": 168
-      },
-      {
-        "radius": 0.037,
-        "height": 0.029,
-        "vertices": 42,
-        "triangles": 76
-      },
-      {
-        "radius": 0.032043,
-        "height": 0.029,
-        "vertices": 26,
-        "triangles": 44
-      }
-    ],
-    [
-      {
-        "radius": 0.073076,
-        "height": 0.132252,
-        "vertices": 970,
-        "triangles": 1916
-      },
-      {
-        "radius": 0.073076,
-        "height": 0.132341,
-        "vertices": 346,
-        "triangles": 668
-      },
-      {
-        "radius": 0.073076,
-        "height": 0.131419,
-        "vertices": 174,
-        "triangles": 324
-      },
-      {
-        "radius": 0.073076,
-        "height": 0.130958,
-        "vertices": 126,
-        "triangles": 228
-      }
-    ],
-    [
-      {
-        "radius": 0.137797,
-        "height": 0.417338,
-        "vertices": 3598,
-        "triangles": 7020
-      },
-      {
-        "radius": 0.137797,
-        "height": 0.417403,
-        "vertices": 1578,
-        "triangles": 2980
-      },
-      {
-        "radius": 0.138945,
-        "height": 0.407027,
-        "vertices": 648,
-        "triangles": 1192
-      },
-      {
-        "radius": 0.137476,
-        "height": 0.403101,
-        "vertices": 326,
-        "triangles": 584
-      }
-    ],
-    [
-      {
-        "radius": 0.206595,
-        "height": 0.626639,
-        "vertices": 10714,
-        "triangles": 20880
-      },
-      {
-        "radius": 0.206595,
-        "height": 0.627939,
-        "vertices": 4746,
-        "triangles": 8944
-      },
-      {
-        "radius": 0.208318,
-        "height": 0.636329,
-        "vertices": 2635,
-        "triangles": 4818
-      },
-      {
-        "radius": 0.206115,
-        "height": 0.625185,
-        "vertices": 712,
-        "triangles": 1240
-      }
-    ],
-    [
-      {
-        "radius": 0.255009,
-        "height": 0.769641,
-        "vertices": 11066,
-        "triangles": 21584
-      },
-      {
-        "radius": 0.255009,
-        "height": 0.771246,
-        "vertices": 4938,
-        "triangles": 9328
-      },
-      {
-        "radius": 0.257136,
-        "height": 0.781604,
-        "vertices": 2703,
-        "triangles": 4954
-      },
-      {
-        "radius": 0.254416,
-        "height": 0.767846,
-        "vertices": 720,
-        "triangles": 1256
-      }
-    ]
-  ],
-  "wheat": [
-    [
-      {
-        "radius": 0.037,
-        "height": 0.032,
-        "vertices": 200,
-        "triangles": 392
-      },
-      {
-        "radius": 0.035189,
-        "height": 0.032,
-        "vertices": 88,
-        "triangles": 168
-      },
-      {
-        "radius": 0.037,
-        "height": 0.032,
-        "vertices": 42,
-        "triangles": 76
-      },
-      {
-        "radius": 0.032043,
-        "height": 0.032,
-        "vertices": 26,
-        "triangles": 44
-      }
-    ],
-    [
-      {
-        "radius": 0.071275,
-        "height": 0.127734,
-        "vertices": 574,
-        "triangles": 1124
-      },
-      {
-        "radius": 0.071275,
-        "height": 0.127635,
-        "vertices": 198,
-        "triangles": 376
-      },
-      {
-        "radius": 0.071275,
-        "height": 0.127635,
-        "vertices": 104,
-        "triangles": 192
-      },
-      {
-        "radius": 0.071275,
-        "height": 0.127635,
-        "vertices": 54,
-        "triangles": 96
-      }
-    ],
-    [
-      {
-        "radius": 0.174493,
-        "height": 0.412276,
-        "vertices": 4569,
-        "triangles": 8914
-      },
-      {
-        "radius": 0.174256,
-        "height": 0.412276,
-        "vertices": 1360,
-        "triangles": 2572
-      },
-      {
-        "radius": 0.174343,
-        "height": 0.412276,
-        "vertices": 761,
-        "triangles": 1406
-      },
-      {
-        "radius": 0.174521,
-        "height": 0.412276,
-        "vertices": 324,
-        "triangles": 584
-      }
-    ],
-    [
-      {
-        "radius": 0.210429,
-        "height": 0.824635,
-        "vertices": 9684,
-        "triangles": 18044
-      },
-      {
-        "radius": 0.207525,
-        "height": 0.79221,
-        "vertices": 3655,
-        "triangles": 6622
-      },
-      {
-        "radius": 0.207727,
-        "height": 0.790002,
-        "vertices": 1860,
-        "triangles": 3296
-      },
-      {
-        "radius": 0.205123,
-        "height": 0.784849,
-        "vertices": 829,
-        "triangles": 1454
-      }
-    ],
-    [
-      {
-        "radius": 0.221992,
-        "height": 0.854666,
-        "vertices": 9684,
-        "triangles": 18044
-      },
-      {
-        "radius": 0.219132,
-        "height": 0.824079,
-        "vertices": 3655,
-        "triangles": 6622
-      },
-      {
-        "radius": 0.218559,
-        "height": 0.820891,
-        "vertices": 1860,
-        "triangles": 3296
-      },
-      {
-        "radius": 0.218475,
-        "height": 0.81345,
-        "vertices": 829,
-        "triangles": 1454
-      }
-    ]
-  ]
+  "wheat": [[{"radius":0.037,"height":0.032,"vertices":200,"triangles":392},{"radius":0.035189,"height":0.032,"vertices":88,"triangles":168},{"radius":0.037,"height":0.032,"vertices":42,"triangles":76},{"radius":0.032043,"height":0.032,"vertices":26,"triangles":44}],[{"radius":0.071275,"height":0.127734,"vertices":574,"triangles":1124},{"radius":0.071275,"height":0.127635,"vertices":198,"triangles":376},{"radius":0.071275,"height":0.127635,"vertices":104,"triangles":192},{"radius":0.071275,"height":0.127635,"vertices":54,"triangles":96}],[{"radius":0.174493,"height":0.412276,"vertices":4569,"triangles":8914},{"radius":0.174256,"height":0.412276,"vertices":1360,"triangles":2572},{"radius":0.174343,"height":0.412276,"vertices":761,"triangles":1406},{"radius":0.174521,"height":0.412276,"vertices":324,"triangles":584}],[{"radius":0.210429,"height":0.824635,"vertices":9684,"triangles":18044},{"radius":0.207525,"height":0.79221,"vertices":3655,"triangles":6622},{"radius":0.207727,"height":0.790002,"vertices":1860,"triangles":3296},{"radius":0.205123,"height":0.784849,"vertices":829,"triangles":1454}],[{"radius":0.221992,"height":0.854666,"vertices":9684,"triangles":18044},{"radius":0.219132,"height":0.824079,"vertices":3655,"triangles":6622},{"radius":0.218559,"height":0.820891,"vertices":1860,"triangles":3296},{"radius":0.218475,"height":0.81345,"vertices":829,"triangles":1454}]],
+  "potato": [[{"radius":0.037,"height":0.032,"vertices":438,"triangles":864},{"radius":0.037,"height":0.032,"vertices":258,"triangles":504},{"radius":0.037,"height":0.032,"vertices":126,"triangles":240},{"radius":0.037,"height":0.032,"vertices":60,"triangles":108}],[{"radius":0.054031,"height":0.108,"vertices":646,"triangles":1272},{"radius":0.054031,"height":0.108,"vertices":322,"triangles":624},{"radius":0.054031,"height":0.108,"vertices":168,"triangles":316},{"radius":0.054031,"height":0.108,"vertices":84,"triangles":148}],[{"radius":0.13991,"height":0.266925,"vertices":6546,"triangles":12888},{"radius":0.13991,"height":0.266954,"vertices":3174,"triangles":6144},{"radius":0.13991,"height":0.266775,"vertices":1672,"triangles":3140},{"radius":0.13991,"height":0.26644,"vertices":840,"triangles":1476}],[{"radius":0.212556,"height":0.412423,"vertices":9906,"triangles":19512},{"radius":0.212556,"height":0.412467,"vertices":4782,"triangles":9264},{"radius":0.212556,"height":0.412196,"vertices":2500,"triangles":4700},{"radius":0.212556,"height":0.411686,"vertices":1240,"triangles":2180}],[{"radius":0.268,"height":0.530846,"vertices":6546,"triangles":12888},{"radius":0.268,"height":0.530902,"vertices":3174,"triangles":6144},{"radius":0.268,"height":0.530559,"vertices":1672,"triangles":3140},{"radius":0.268,"height":0.529917,"vertices":840,"triangles":1476}]],
+  "carrot": [[{"radius":0.037,"height":0.033,"vertices":584,"triangles":1152},{"radius":0.037,"height":0.033,"vertices":344,"triangles":672},{"radius":0.037,"height":0.033,"vertices":168,"triangles":320},{"radius":0.037,"height":0.033,"vertices":80,"triangles":144}],[{"radius":0.058037,"height":0.119106,"vertices":646,"triangles":1272},{"radius":0.058037,"height":0.119167,"vertices":322,"triangles":624},{"radius":0.058037,"height":0.118845,"vertices":168,"triangles":316},{"radius":0.058037,"height":0.118,"vertices":84,"triangles":148}],[{"radius":0.140432,"height":0.234906,"vertices":8360,"triangles":16488},{"radius":0.140107,"height":0.235134,"vertices":3956,"triangles":7680},{"radius":0.13991,"height":0.234444,"vertices":2062,"triangles":3892},{"radius":0.13991,"height":0.23316,"vertices":1006,"triangles":1780}],[{"radius":0.213349,"height":0.367936,"vertices":8360,"triangles":16488},{"radius":0.212854,"height":0.368283,"vertices":3956,"triangles":7680},{"radius":0.212556,"height":0.367235,"vertices":2062,"triangles":3892},{"radius":0.212556,"height":0.365284,"vertices":1006,"triangles":1780}],[{"radius":0.268623,"height":0.475749,"vertices":8360,"triangles":16488},{"radius":0.268,"height":0.476186,"vertices":3956,"triangles":7680},{"radius":0.267625,"height":0.474866,"vertices":2062,"triangles":3892},{"radius":0.267625,"height":0.472409,"vertices":1006,"triangles":1780}]],
+  "onion": [[{"radius":0.037,"height":0.034,"vertices":196,"triangles":384},{"radius":0.037,"height":0.034,"vertices":118,"triangles":228},{"radius":0.037,"height":0.034,"vertices":59,"triangles":110},{"radius":0.037,"height":0.034,"vertices":30,"triangles":52}],[{"radius":0.050006,"height":0.148,"vertices":646,"triangles":1272},{"radius":0.050006,"height":0.148,"vertices":322,"triangles":624},{"radius":0.050006,"height":0.148,"vertices":168,"triangles":316},{"radius":0.050006,"height":0.148,"vertices":84,"triangles":148}],[{"radius":0.093767,"height":0.21132,"vertices":1354,"triangles":2640},{"radius":0.093143,"height":0.21132,"vertices":706,"triangles":1344},{"radius":0.093539,"height":0.21132,"vertices":420,"triangles":772},{"radius":0.093767,"height":0.21132,"vertices":252,"triangles":436}],[{"radius":0.142453,"height":0.330178,"vertices":1354,"triangles":2640},{"radius":0.141506,"height":0.330178,"vertices":706,"triangles":1344},{"radius":0.142108,"height":0.330178,"vertices":420,"triangles":772},{"radius":0.142453,"height":0.330178,"vertices":252,"triangles":436}],[{"radius":0.18032,"height":0.47473,"vertices":1500,"triangles":2928},{"radius":0.179121,"height":0.47473,"vertices":792,"triangles":1512},{"radius":0.179884,"height":0.47473,"vertices":462,"triangles":852},{"radius":0.18032,"height":0.47473,"vertices":272,"triangles":472}]],
+  "corn": [[{"radius":0.037,"height":0.031,"vertices":438,"triangles":864},{"radius":0.037,"height":0.031,"vertices":258,"triangles":504},{"radius":0.037,"height":0.031,"vertices":126,"triangles":240},{"radius":0.037,"height":0.031,"vertices":60,"triangles":108}],[{"radius":0.058008,"height":0.148,"vertices":804,"triangles":1584},{"radius":0.058008,"height":0.148,"vertices":396,"triangles":768},{"radius":0.058008,"height":0.148,"vertices":206,"triangles":388},{"radius":0.058008,"height":0.148,"vertices":102,"triangles":180}],[{"radius":0.131458,"height":0.448958,"vertices":1936,"triangles":3816},{"radius":0.131458,"height":0.449019,"vertices":928,"triangles":1800},{"radius":0.131458,"height":0.448958,"vertices":484,"triangles":912},{"radius":0.131458,"height":0.448402,"vertices":238,"triangles":420}],[{"radius":0.205553,"height":0.691861,"vertices":3590,"triangles":7032},{"radius":0.205553,"height":0.691956,"vertices":1754,"triangles":3360},{"radius":0.205553,"height":0.691861,"vertices":988,"triangles":1828},{"radius":0.205553,"height":0.690993,"vertices":468,"triangles":820}],[{"radius":0.228977,"height":0.767894,"vertices":3590,"triangles":7032},{"radius":0.228977,"height":0.768,"vertices":1754,"triangles":3360},{"radius":0.228977,"height":0.767894,"vertices":988,"triangles":1828},{"radius":0.228977,"height":0.766927,"vertices":468,"triangles":820}]],
+  "beet": [[{"radius":0.037,"height":0.032,"vertices":584,"triangles":1152},{"radius":0.037,"height":0.032,"vertices":344,"triangles":672},{"radius":0.037,"height":0.032,"vertices":168,"triangles":320},{"radius":0.037,"height":0.032,"vertices":80,"triangles":144}],[{"radius":0.05404,"height":0.107106,"vertices":646,"triangles":1272},{"radius":0.05404,"height":0.107167,"vertices":322,"triangles":624},{"radius":0.05404,"height":0.106845,"vertices":168,"triangles":316},{"radius":0.05404,"height":0.106,"vertices":84,"triangles":148}],[{"radius":0.104524,"height":0.189258,"vertices":2092,"triangles":4104},{"radius":0.103826,"height":0.188811,"vertices":1024,"triangles":1968},{"radius":0.103978,"height":0.189258,"vertices":566,"triangles":1052},{"radius":0.103489,"height":0.187293,"vertices":306,"triangles":532}],[{"radius":0.158796,"height":0.302182,"vertices":2092,"triangles":4104},{"radius":0.157736,"height":0.301503,"vertices":1024,"triangles":1968},{"radius":0.157967,"height":0.302182,"vertices":566,"triangles":1052},{"radius":0.157223,"height":0.299196,"vertices":306,"triangles":532}],[{"radius":0.201008,"height":0.397199,"vertices":2092,"triangles":4104},{"radius":0.199665,"height":0.396341,"vertices":1024,"triangles":1968},{"radius":0.199958,"height":0.397199,"vertices":566,"triangles":1052},{"radius":0.199017,"height":0.393421,"vertices":306,"triangles":532}]],
+  "rice": [[{"radius":0.037,"height":0.033,"vertices":196,"triangles":384},{"radius":0.037,"height":0.033,"vertices":118,"triangles":228},{"radius":0.037,"height":0.033,"vertices":59,"triangles":110},{"radius":0.037,"height":0.033,"vertices":30,"triangles":52}],[{"radius":0.050006,"height":0.148,"vertices":646,"triangles":1272},{"radius":0.050006,"height":0.148,"vertices":322,"triangles":624},{"radius":0.050006,"height":0.148,"vertices":168,"triangles":316},{"radius":0.050006,"height":0.148,"vertices":84,"triangles":148}],[{"radius":0.097787,"height":0.25505,"vertices":3302,"triangles":6480},{"radius":0.097787,"height":0.25505,"vertices":1586,"triangles":3048},{"radius":0.097787,"height":0.25505,"vertices":870,"triangles":1616},{"radius":0.097787,"height":0.25505,"vertices":464,"triangles":804}],[{"radius":0.25477,"height":0.497399,"vertices":8150,"triangles":15696},{"radius":0.254614,"height":0.497399,"vertices":4562,"triangles":8520},{"radius":0.254093,"height":0.497399,"vertices":2670,"triangles":4736},{"radius":0.253809,"height":0.493071,"vertices":1304,"triangles":2148}],[{"radius":0.268157,"height":0.549062,"vertices":8150,"triangles":15696},{"radius":0.268,"height":0.549062,"vertices":4562,"triangles":8520},{"radius":0.26749,"height":0.549062,"vertices":2670,"triangles":4736},{"radius":0.26721,"height":0.544802,"vertices":1304,"triangles":2148}]],
+  "tomato": [[{"radius":0.037,"height":0.029,"vertices":200,"triangles":392},{"radius":0.035189,"height":0.029,"vertices":88,"triangles":168},{"radius":0.037,"height":0.029,"vertices":42,"triangles":76},{"radius":0.032043,"height":0.029,"vertices":26,"triangles":44}],[{"radius":0.073076,"height":0.132252,"vertices":970,"triangles":1916},{"radius":0.073076,"height":0.132341,"vertices":346,"triangles":668},{"radius":0.073076,"height":0.131419,"vertices":174,"triangles":324},{"radius":0.073076,"height":0.130958,"vertices":126,"triangles":228}],[{"radius":0.137797,"height":0.417338,"vertices":3598,"triangles":7020},{"radius":0.137797,"height":0.417403,"vertices":1578,"triangles":2980},{"radius":0.138945,"height":0.407027,"vertices":648,"triangles":1192},{"radius":0.137476,"height":0.403101,"vertices":326,"triangles":584}],[{"radius":0.206595,"height":0.626639,"vertices":10714,"triangles":20880},{"radius":0.206595,"height":0.627939,"vertices":4746,"triangles":8944},{"radius":0.208318,"height":0.636329,"vertices":2635,"triangles":4818},{"radius":0.206115,"height":0.625185,"vertices":712,"triangles":1240}],[{"radius":0.255009,"height":0.769641,"vertices":11066,"triangles":21584},{"radius":0.255009,"height":0.771246,"vertices":4938,"triangles":9328},{"radius":0.257136,"height":0.781604,"vertices":2703,"triangles":4954},{"radius":0.254416,"height":0.767846,"vertices":720,"triangles":1256}]],
+  "soy": [[{"radius":0.037,"height":0.031,"vertices":584,"triangles":1152},{"radius":0.037,"height":0.031,"vertices":344,"triangles":672},{"radius":0.037,"height":0.031,"vertices":168,"triangles":320},{"radius":0.037,"height":0.031,"vertices":80,"triangles":144}],[{"radius":0.050043,"height":0.125106,"vertices":646,"triangles":1272},{"radius":0.050043,"height":0.125167,"vertices":322,"triangles":624},{"radius":0.050043,"height":0.124845,"vertices":168,"triangles":316},{"radius":0.050043,"height":0.124,"vertices":84,"triangles":148}],[{"radius":0.097222,"height":0.250324,"vertices":5618,"triangles":11040},{"radius":0.097219,"height":0.250462,"vertices":2678,"triangles":5160},{"radius":0.097057,"height":0.250324,"vertices":1450,"triangles":2704},{"radius":0.097219,"height":0.247711,"vertices":684,"triangles":1188}],[{"radius":0.172119,"height":0.399119,"vertices":10934,"triangles":21480},{"radius":0.17253,"height":0.399119,"vertices":5774,"triangles":11160},{"radius":0.172504,"height":0.399119,"vertices":3046,"triangles":5704},{"radius":0.169311,"height":0.399119,"vertices":1484,"triangles":2596}],[{"radius":0.212062,"height":0.486927,"vertices":9434,"triangles":18528},{"radius":0.212431,"height":0.487208,"vertices":4910,"triangles":9480},{"radius":0.212458,"height":0.486927,"vertices":2602,"triangles":4864},{"radius":0.210091,"height":0.481593,"vertices":1284,"triangles":2244}]],
+  "pepper": [[{"radius":0.037,"height":0.032,"vertices":196,"triangles":384},{"radius":0.037,"height":0.032,"vertices":118,"triangles":228},{"radius":0.037,"height":0.032,"vertices":59,"triangles":110},{"radius":0.037,"height":0.032,"vertices":30,"triangles":52}],[{"radius":0.054023,"height":0.123346,"vertices":646,"triangles":1272},{"radius":0.054023,"height":0.123431,"vertices":322,"triangles":624},{"radius":0.054023,"height":0.123163,"vertices":168,"triangles":316},{"radius":0.054023,"height":0.12215,"vertices":84,"triangles":148}],[{"radius":0.110359,"height":0.26933,"vertices":6404,"triangles":12552},{"radius":0.110359,"height":0.269078,"vertices":3068,"triangles":5880},{"radius":0.110359,"height":0.26933,"vertices":1708,"triangles":3160},{"radius":0.110359,"height":0.268881,"vertices":804,"triangles":1380}],[{"radius":0.195817,"height":0.443137,"vertices":10964,"triangles":21492},{"radius":0.195811,"height":0.442704,"vertices":6266,"triangles":12096},{"radius":0.195576,"height":0.443137,"vertices":3364,"triangles":6292},{"radius":0.195811,"height":0.442367,"vertices":1498,"triangles":2612}],[{"radius":0.233975,"height":0.522592,"vertices":10966,"triangles":21480},{"radius":0.233964,"height":0.522077,"vertices":6778,"triangles":13104},{"radius":0.233559,"height":0.522592,"vertices":3640,"triangles":6828},{"radius":0.233964,"height":0.521675,"vertices":1490,"triangles":2612}]],
+  "berry": [[{"radius":0.037,"height":0.033,"vertices":438,"triangles":864},{"radius":0.037,"height":0.033,"vertices":258,"triangles":504},{"radius":0.037,"height":0.033,"vertices":126,"triangles":240},{"radius":0.037,"height":0.033,"vertices":60,"triangles":108}],[{"radius":0.058029,"height":0.102,"vertices":646,"triangles":1272},{"radius":0.058029,"height":0.102,"vertices":322,"triangles":624},{"radius":0.058029,"height":0.102,"vertices":168,"triangles":316},{"radius":0.058029,"height":0.102,"vertices":84,"triangles":148}],[{"radius":0.152239,"height":0.292353,"vertices":6908,"triangles":13584},{"radius":0.152239,"height":0.292279,"vertices":3284,"triangles":6336},{"radius":0.152239,"height":0.291864,"vertices":1766,"triangles":3300},{"radius":0.152239,"height":0.291906,"vertices":766,"triangles":1332}],[{"radius":0.236842,"height":0.445638,"vertices":11024,"triangles":21480},{"radius":0.236842,"height":0.445522,"vertices":7532,"triangles":14496},{"radius":0.236842,"height":0.444874,"vertices":4014,"triangles":7460},{"radius":0.236842,"height":0.444939,"vertices":1766,"triangles":3076}],[{"radius":0.268,"height":0.501115,"vertices":11096,"triangles":21480},{"radius":0.268,"height":0.500983,"vertices":8564,"triangles":16416},{"radius":0.268,"height":0.500248,"vertices":4606,"triangles":8500},{"radius":0.268,"height":0.500322,"vertices":1966,"triangles":3412}]],
+  "squash": [[{"radius":0.037,"height":0.034,"vertices":584,"triangles":1152},{"radius":0.037,"height":0.034,"vertices":344,"triangles":672},{"radius":0.037,"height":0.034,"vertices":168,"triangles":320},{"radius":0.037,"height":0.034,"vertices":80,"triangles":144}],[{"radius":0.062035,"height":0.113106,"vertices":646,"triangles":1272},{"radius":0.062035,"height":0.113167,"vertices":322,"triangles":624},{"radius":0.062035,"height":0.112845,"vertices":168,"triangles":316},{"radius":0.062035,"height":0.112,"vertices":84,"triangles":148}],[{"radius":0.109537,"height":0.195817,"vertices":3722,"triangles":7296},{"radius":0.109481,"height":0.195825,"vertices":1790,"triangles":3432},{"radius":0.109481,"height":0.195817,"vertices":994,"triangles":1840},{"radius":0.109481,"height":0.194328,"vertices":468,"triangles":804}],[{"radius":0.235669,"height":0.317115,"vertices":7614,"triangles":14976},{"radius":0.236012,"height":0.317128,"vertices":3654,"triangles":7056},{"radius":0.23483,"height":0.317115,"vertices":1960,"triangles":3668},{"radius":0.2337,"height":0.314562,"vertices":864,"triangles":1508}],[{"radius":0.267477,"height":0.329179,"vertices":8146,"triangles":16032},{"radius":0.268,"height":0.329193,"vertices":3910,"triangles":7560},{"radius":0.266199,"height":0.329179,"vertices":2098,"triangles":3936},{"radius":0.264476,"height":0.326494,"vertices":860,"triangles":1508}]],
+  "cocoa": [[{"radius":0.037,"height":0.031,"vertices":196,"triangles":384},{"radius":0.037,"height":0.031,"vertices":118,"triangles":228},{"radius":0.037,"height":0.031,"vertices":59,"triangles":110},{"radius":0.037,"height":0.031,"vertices":30,"triangles":52}],[{"radius":0.050024,"height":0.111346,"vertices":646,"triangles":1272},{"radius":0.050024,"height":0.111431,"vertices":322,"triangles":624},{"radius":0.050024,"height":0.111163,"vertices":168,"triangles":316},{"radius":0.050024,"height":0.11015,"vertices":84,"triangles":148}],[{"radius":0.155157,"height":0.385778,"vertices":6066,"triangles":11928},{"radius":0.15495,"height":0.38546,"vertices":2886,"triangles":5568},{"radius":0.15495,"height":0.385763,"vertices":1552,"triangles":2900},{"radius":0.15495,"height":0.38546,"vertices":674,"triangles":1172}],[{"radius":0.239854,"height":0.591953,"vertices":9850,"triangles":19392},{"radius":0.239568,"height":0.591455,"vertices":4732,"triangles":9156},{"radius":0.239568,"height":0.59193,"vertices":2517,"triangles":4726},{"radius":0.239568,"height":0.591455,"vertices":1150,"triangles":2020}],[{"radius":0.268308,"height":0.660662,"vertices":8278,"triangles":16296},{"radius":0.268,"height":0.660103,"vertices":4006,"triangles":7752},{"radius":0.268,"height":0.660637,"vertices":2154,"triangles":4048},{"radius":0.268,"height":0.660103,"vertices":982,"triangles":1732}]],
+  "sunflower": [[{"radius":0.037,"height":0.032,"vertices":438,"triangles":864},{"radius":0.037,"height":0.032,"vertices":258,"triangles":504},{"radius":0.037,"height":0.032,"vertices":126,"triangles":240},{"radius":0.037,"height":0.032,"vertices":60,"triangles":108}],[{"radius":0.054031,"height":0.12,"vertices":646,"triangles":1272},{"radius":0.054031,"height":0.12,"vertices":322,"triangles":624},{"radius":0.054031,"height":0.12,"vertices":168,"triangles":316},{"radius":0.054031,"height":0.12,"vertices":84,"triangles":148}],[{"radius":0.092092,"height":0.27606,"vertices":2726,"triangles":5376},{"radius":0.092092,"height":0.27606,"vertices":1298,"triangles":2520},{"radius":0.092092,"height":0.27606,"vertices":674,"triangles":1272},{"radius":0.092092,"height":0.27606,"vertices":328,"triangles":580}],[{"radius":0.162162,"height":0.53208,"vertices":4570,"triangles":9024},{"radius":0.162162,"height":0.53208,"vertices":2182,"triangles":4248},{"radius":0.162162,"height":0.53208,"vertices":1126,"triangles":2136},{"radius":0.162162,"height":0.53208,"vertices":540,"triangles":964}],[{"radius":0.2002,"height":0.690131,"vertices":10976,"triangles":21492},{"radius":0.2002,"height":0.69008,"vertices":6074,"triangles":11688},{"radius":0.2002,"height":0.69008,"vertices":3154,"triangles":5848},{"radius":0.2002,"height":0.68785,"vertices":748,"triangles":1324}]],
+  "lettuce": [[{"radius":0.037,"height":0.031,"vertices":200,"triangles":392},{"radius":0.035189,"height":0.031,"vertices":88,"triangles":168},{"radius":0.037,"height":0.031,"vertices":42,"triangles":76},{"radius":0.032043,"height":0.031,"vertices":26,"triangles":44}],[{"radius":0.056849,"height":0.093523,"vertices":1112,"triangles":2204},{"radius":0.05669,"height":0.093552,"vertices":372,"triangles":724},{"radius":0.056524,"height":0.093343,"vertices":160,"triangles":300},{"radius":0.056524,"height":0.093114,"vertices":112,"triangles":204}],[{"radius":0.128622,"height":0.179059,"vertices":3394,"triangles":6740},{"radius":0.128622,"height":0.17886,"vertices":1086,"triangles":2124},{"radius":0.126509,"height":0.170302,"vertices":350,"triangles":660},{"radius":0.125795,"height":0.166431,"vertices":190,"triangles":348}],[{"radius":0.206911,"height":0.262077,"vertices":5676,"triangles":11276},{"radius":0.206351,"height":0.262212,"vertices":1800,"triangles":3524},{"radius":0.20134,"height":0.258628,"vertices":502,"triangles":948},{"radius":0.197354,"height":0.250257,"vertices":242,"triangles":444}],[{"radius":0.270979,"height":0.324566,"vertices":8610,"triangles":17108},{"radius":0.269904,"height":0.332468,"vertices":2310,"triangles":4524},{"radius":0.262374,"height":0.32849,"vertices":654,"triangles":1236},{"radius":0.257894,"height":0.332581,"vertices":320,"triangles":588}]],
+  "basil": [[{"radius":0.037,"height":0.034,"vertices":196,"triangles":384},{"radius":0.037,"height":0.034,"vertices":118,"triangles":228},{"radius":0.037,"height":0.034,"vertices":59,"triangles":110},{"radius":0.037,"height":0.034,"vertices":30,"triangles":52}],[{"radius":0.06202,"height":0.099346,"vertices":646,"triangles":1272},{"radius":0.06202,"height":0.099431,"vertices":322,"triangles":624},{"radius":0.06202,"height":0.099163,"vertices":168,"triangles":316},{"radius":0.06202,"height":0.09815,"vertices":84,"triangles":148}],[{"radius":0.08602,"height":0.1868,"vertices":3068,"triangles":6048},{"radius":0.08602,"height":0.1868,"vertices":1460,"triangles":2832},{"radius":0.08602,"height":0.1868,"vertices":762,"triangles":1436},{"radius":0.08602,"height":0.1868,"vertices":374,"triangles":660}],[{"radius":0.147463,"height":0.4048,"vertices":4678,"triangles":9168},{"radius":0.147463,"height":0.4048,"vertices":2374,"triangles":4560},{"radius":0.147463,"height":0.4048,"vertices":1256,"triangles":2324},{"radius":0.147463,"height":0.4048,"vertices":656,"triangles":1124}],[{"radius":0.20481,"height":0.514,"vertices":5310,"triangles":10416},{"radius":0.20481,"height":0.514,"vertices":2670,"triangles":5136},{"radius":0.20481,"height":0.514,"vertices":1408,"triangles":2612},{"radius":0.20481,"height":0.514,"vertices":728,"triangles":1252}]],
+  "kelp": [[{"radius":0.037,"height":0.031,"vertices":438,"triangles":864},{"radius":0.037,"height":0.031,"vertices":258,"triangles":504},{"radius":0.037,"height":0.031,"vertices":126,"triangles":240},{"radius":0.037,"height":0.031,"vertices":60,"triangles":108}],[{"radius":0.050033,"height":0.108,"vertices":646,"triangles":1272},{"radius":0.050033,"height":0.108,"vertices":322,"triangles":624},{"radius":0.050033,"height":0.108,"vertices":168,"triangles":316},{"radius":0.050033,"height":0.108,"vertices":84,"triangles":148}],[{"radius":0.086864,"height":0.23635,"vertices":1568,"triangles":3096},{"radius":0.086503,"height":0.23635,"vertices":752,"triangles":1464},{"radius":0.086491,"height":0.23635,"vertices":384,"triangles":728},{"radius":0.086503,"height":0.23635,"vertices":182,"triangles":324}],[{"radius":0.148911,"height":0.40698,"vertices":3490,"triangles":6888},{"radius":0.148292,"height":0.40698,"vertices":1846,"triangles":3600},{"radius":0.148271,"height":0.40698,"vertices":922,"triangles":1752},{"radius":0.148292,"height":0.40698,"vertices":438,"triangles":784}],[{"radius":0.20682,"height":0.594744,"vertices":4098,"triangles":8088},{"radius":0.205961,"height":0.594744,"vertices":2166,"triangles":4224},{"radius":0.205932,"height":0.594744,"vertices":1082,"triangles":2056},{"radius":0.205961,"height":0.594744,"vertices":514,"triangles":920}]],
+  "pea": [[{"radius":0.037,"height":0.032,"vertices":584,"triangles":1152},{"radius":0.037,"height":0.032,"vertices":344,"triangles":672},{"radius":0.037,"height":0.032,"vertices":168,"triangles":320},{"radius":0.037,"height":0.032,"vertices":80,"triangles":144}],[{"radius":0.05404,"height":0.119106,"vertices":646,"triangles":1272},{"radius":0.05404,"height":0.119167,"vertices":322,"triangles":624},{"radius":0.05404,"height":0.118845,"vertices":168,"triangles":316},{"radius":0.05404,"height":0.118,"vertices":84,"triangles":148}],[{"radius":0.096076,"height":0.365178,"vertices":4952,"triangles":9648},{"radius":0.096032,"height":0.364999,"vertices":2408,"triangles":4560},{"radius":0.095766,"height":0.365113,"vertices":1422,"triangles":2588},{"radius":0.095673,"height":0.342958,"vertices":518,"triangles":900}],[{"radius":0.172746,"height":0.558689,"vertices":8504,"triangles":16632},{"radius":0.173287,"height":0.558689,"vertices":4214,"triangles":8052},{"radius":0.173413,"height":0.558689,"vertices":2367,"triangles":4358},{"radius":0.170151,"height":0.558689,"vertices":998,"triangles":1740}],[{"radius":0.217359,"height":0.680214,"vertices":8300,"triangles":16128},{"radius":0.217851,"height":0.680649,"vertices":4460,"triangles":8448},{"radius":0.217139,"height":0.680214,"vertices":2520,"triangles":4568},{"radius":0.210604,"height":0.675975,"vertices":788,"triangles":1368}]],
+  "mint": [[{"radius":0.037,"height":0.033,"vertices":196,"triangles":384},{"radius":0.037,"height":0.033,"vertices":118,"triangles":228},{"radius":0.037,"height":0.033,"vertices":59,"triangles":110},{"radius":0.037,"height":0.033,"vertices":30,"triangles":52}],[{"radius":0.058021,"height":0.117346,"vertices":646,"triangles":1272},{"radius":0.058021,"height":0.117431,"vertices":322,"triangles":624},{"radius":0.058021,"height":0.117163,"vertices":168,"triangles":316},{"radius":0.058021,"height":0.11615,"vertices":84,"triangles":148}],[{"radius":0.074724,"height":0.171489,"vertices":4016,"triangles":7920},{"radius":0.074724,"height":0.170571,"vertices":1904,"triangles":3696},{"radius":0.074724,"height":0.171489,"vertices":990,"triangles":1868},{"radius":0.074724,"height":0.170571,"vertices":482,"triangles":852}],[{"radius":0.128098,"height":0.35944,"vertices":5626,"triangles":11040},{"radius":0.128098,"height":0.35944,"vertices":2818,"triangles":5424},{"radius":0.128098,"height":0.35944,"vertices":1484,"triangles":2756},{"radius":0.128098,"height":0.35944,"vertices":764,"triangles":1316}],[{"radius":0.214536,"height":0.451,"vertices":6258,"triangles":12288},{"radius":0.214536,"height":0.451,"vertices":3114,"triangles":6000},{"radius":0.214536,"height":0.451,"vertices":1636,"triangles":3044},{"radius":0.214536,"height":0.451,"vertices":836,"triangles":1444}]],
+  "strawberry": [[{"radius":0.037,"height":0.034,"vertices":438,"triangles":864},{"radius":0.037,"height":0.034,"vertices":258,"triangles":504},{"radius":0.037,"height":0.034,"vertices":126,"triangles":240},{"radius":0.037,"height":0.034,"vertices":60,"triangles":108}],[{"radius":0.062027,"height":0.126,"vertices":646,"triangles":1272},{"radius":0.062027,"height":0.126,"vertices":322,"triangles":624},{"radius":0.062027,"height":0.126,"vertices":168,"triangles":316},{"radius":0.062027,"height":0.126,"vertices":84,"triangles":148}],[{"radius":0.110359,"height":0.174257,"vertices":9722,"triangles":19104},{"radius":0.110359,"height":0.173155,"vertices":4622,"triangles":8904},{"radius":0.110359,"height":0.174257,"vertices":2506,"triangles":4672},{"radius":0.110359,"height":0.173155,"vertices":804,"triangles":1380}],[{"radius":0.204063,"height":0.280156,"vertices":11044,"triangles":21492},{"radius":0.204063,"height":0.278266,"vertices":8212,"triangles":15828},{"radius":0.204248,"height":0.280156,"vertices":4369,"triangles":8142},{"radius":0.200471,"height":0.278266,"vertices":1472,"triangles":2556}],[{"radius":0.247531,"height":0.326317,"vertices":11132,"triangles":21492},{"radius":0.247531,"height":0.326317,"vertices":9764,"triangles":18756},{"radius":0.247494,"height":0.328566,"vertices":5197,"triangles":9622},{"radius":0.242005,"height":0.326317,"vertices":1408,"triangles":2444}]],
+  "fungus": [[{"radius":0.068179,"height":0.047,"vertices":686,"triangles":1344},{"radius":0.06868,"height":0.047,"vertices":392,"triangles":756},{"radius":0.066958,"height":0.047,"vertices":201,"triangles":374},{"radius":0.065319,"height":0.047,"vertices":104,"triangles":180}],[{"radius":0.085064,"height":0.101714,"vertices":2146,"triangles":4224},{"radius":0.085688,"height":0.101714,"vertices":1102,"triangles":2136},{"radius":0.08354,"height":0.101714,"vertices":606,"triangles":1144},{"radius":0.081495,"height":0.101714,"vertices":324,"triangles":580}],[{"radius":0.095892,"height":0.192202,"vertices":2830,"triangles":5568},{"radius":0.096596,"height":0.192202,"vertices":1450,"triangles":2808},{"radius":0.094175,"height":0.192202,"vertices":802,"triangles":1512},{"radius":0.091869,"height":0.192202,"vertices":432,"triangles":772}],[{"radius":0.123597,"height":0.273641,"vertices":4864,"triangles":9504},{"radius":0.12284,"height":0.273641,"vertices":2662,"triangles":5100},{"radius":0.1233,"height":0.273641,"vertices":1457,"triangles":2690},{"radius":0.12284,"height":0.273641,"vertices":540,"triangles":964}],[{"radius":0.164809,"height":0.346032,"vertices":5848,"triangles":11424},{"radius":0.163907,"height":0.346032,"vertices":3202,"triangles":6132},{"radius":0.164495,"height":0.346032,"vertices":1755,"triangles":3238},{"radius":0.163907,"height":0.346032,"vertices":648,"triangles":1156}]],
+  "miso": [[{"radius":0.068179,"height":0.047,"vertices":586,"triangles":1152},{"radius":0.06868,"height":0.047,"vertices":328,"triangles":636},{"radius":0.066958,"height":0.047,"vertices":167,"triangles":314},{"radius":0.065319,"height":0.047,"vertices":84,"triangles":148}],[{"radius":0.102027,"height":0.07215,"vertices":2396,"triangles":4704},{"radius":0.102359,"height":0.07215,"vertices":1412,"triangles":2736},{"radius":0.102083,"height":0.07215,"vertices":706,"triangles":1324},{"radius":0.099805,"height":0.07215,"vertices":354,"triangles":620}],[{"radius":0.124501,"height":0.091996,"vertices":3572,"triangles":7008},{"radius":0.124928,"height":0.091996,"vertices":2120,"triangles":4104},{"radius":0.124573,"height":0.091996,"vertices":1060,"triangles":1984},{"radius":0.121646,"height":0.091996,"vertices":534,"triangles":932}],[{"radius":0.144874,"height":0.111093,"vertices":6948,"triangles":13536},{"radius":0.145382,"height":0.111093,"vertices":4236,"triangles":8112},{"radius":0.144959,"height":0.111093,"vertices":2162,"triangles":3964},{"radius":0.141477,"height":0.111093,"vertices":714,"triangles":1244}],[{"radius":0.168271,"height":0.128507,"vertices":8724,"triangles":16992},{"radius":0.168794,"height":0.128507,"vertices":5328,"triangles":10200},{"radius":0.168358,"height":0.128507,"vertices":2720,"triangles":4984},{"radius":0.164774,"height":0.128507,"vertices":894,"triangles":1556}]],
+  "spirulina": [[{"radius":0.037,"height":0.033,"vertices":438,"triangles":864},{"radius":0.037,"height":0.033,"vertices":258,"triangles":504},{"radius":0.037,"height":0.033,"vertices":126,"triangles":240},{"radius":0.037,"height":0.033,"vertices":60,"triangles":108}],[{"radius":0.058029,"height":0.114,"vertices":646,"triangles":1272},{"radius":0.058029,"height":0.114,"vertices":322,"triangles":624},{"radius":0.058029,"height":0.114,"vertices":168,"triangles":316},{"radius":0.058029,"height":0.114,"vertices":84,"triangles":148}],[{"radius":0.113103,"height":0.294395,"vertices":7816,"triangles":15288},{"radius":0.112954,"height":0.29455,"vertices":4336,"triangles":8328},{"radius":0.112984,"height":0.29436,"vertices":2302,"triangles":4260},{"radius":0.112954,"height":0.29341,"vertices":1240,"triangles":2136}],[{"radius":0.185296,"height":0.467625,"vertices":8066,"triangles":15768},{"radius":0.185052,"height":0.467879,"vertices":4496,"triangles":8628},{"radius":0.185102,"height":0.467568,"vertices":2387,"triangles":4410},{"radius":0.185052,"height":0.466012,"vertices":1290,"triangles":2216}],[{"radius":0.240644,"height":0.600435,"vertices":8316,"triangles":16248},{"radius":0.240327,"height":0.600765,"vertices":4656,"triangles":8928},{"radius":0.240392,"height":0.600361,"vertices":2472,"triangles":4560},{"radius":0.240327,"height":0.59834,"vertices":1340,"triangles":2296}]],
+  "sky": [[{"radius":0.037,"height":0.034,"vertices":584,"triangles":1152},{"radius":0.037,"height":0.034,"vertices":344,"triangles":672},{"radius":0.037,"height":0.034,"vertices":168,"triangles":320},{"radius":0.037,"height":0.034,"vertices":80,"triangles":144}],[{"radius":0.062035,"height":0.125106,"vertices":646,"triangles":1272},{"radius":0.062035,"height":0.125167,"vertices":322,"triangles":624},{"radius":0.062035,"height":0.124845,"vertices":168,"triangles":316},{"radius":0.062035,"height":0.124,"vertices":84,"triangles":148}],[{"radius":0.124001,"height":0.323522,"vertices":3722,"triangles":7296},{"radius":0.123826,"height":0.323303,"vertices":1790,"triangles":3432},{"radius":0.123009,"height":0.323522,"vertices":994,"triangles":1840},{"radius":0.111695,"height":0.322938,"vertices":468,"triangles":804}],[{"radius":0.245285,"height":0.536038,"vertices":7846,"triangles":15360},{"radius":0.245285,"height":0.535662,"vertices":3814,"triangles":7296},{"radius":0.245285,"height":0.536038,"vertices":2136,"triangles":3940},{"radius":0.233479,"height":0.535036,"vertices":836,"triangles":1452}],[{"radius":0.268,"height":0.531424,"vertices":8610,"triangles":16800},{"radius":0.268,"height":0.531048,"vertices":4230,"triangles":8040},{"radius":0.268,"height":0.531424,"vertices":2450,"triangles":4480},{"radius":0.250906,"height":0.530423,"vertices":804,"triangles":1396}]],
+  "oats": [[{"radius":0.037,"height":0.031,"vertices":196,"triangles":384},{"radius":0.037,"height":0.031,"vertices":118,"triangles":228},{"radius":0.037,"height":0.031,"vertices":59,"triangles":110},{"radius":0.037,"height":0.031,"vertices":30,"triangles":52}],[{"radius":0.050006,"height":0.148,"vertices":646,"triangles":1272},{"radius":0.050006,"height":0.148,"vertices":322,"triangles":624},{"radius":0.050006,"height":0.148,"vertices":168,"triangles":316},{"radius":0.050006,"height":0.148,"vertices":84,"triangles":148}],[{"radius":0.097787,"height":0.2941,"vertices":2776,"triangles":5448},{"radius":0.097787,"height":0.2941,"vertices":1336,"triangles":2568},{"radius":0.097787,"height":0.2941,"vertices":732,"triangles":1360},{"radius":0.097787,"height":0.2941,"vertices":390,"triangles":676}],[{"radius":0.267721,"height":0.549734,"vertices":5316,"triangles":10248},{"radius":0.268,"height":0.549458,"vertices":2856,"triangles":5328},{"radius":0.267998,"height":0.549634,"vertices":1722,"triangles":3060},{"radius":0.26651,"height":0.549734,"vertices":1090,"triangles":1796}],[{"radius":0.267738,"height":0.579993,"vertices":5316,"triangles":10248},{"radius":0.268,"height":0.579733,"vertices":2856,"triangles":5328},{"radius":0.268006,"height":0.579898,"vertices":1722,"triangles":3060},{"radius":0.266598,"height":0.579993,"vertices":1090,"triangles":1796}]],
+  "barley": [[{"radius":0.037,"height":0.032,"vertices":438,"triangles":864},{"radius":0.037,"height":0.032,"vertices":258,"triangles":504},{"radius":0.037,"height":0.032,"vertices":126,"triangles":240},{"radius":0.037,"height":0.032,"vertices":60,"triangles":108}],[{"radius":0.058008,"height":0.148,"vertices":804,"triangles":1584},{"radius":0.058008,"height":0.148,"vertices":396,"triangles":768},{"radius":0.058008,"height":0.148,"vertices":206,"triangles":388},{"radius":0.058008,"height":0.148,"vertices":102,"triangles":180}],[{"radius":0.097787,"height":0.2666,"vertices":2250,"triangles":4416},{"radius":0.097787,"height":0.2666,"vertices":1086,"triangles":2088},{"radius":0.097787,"height":0.2666,"vertices":594,"triangles":1104},{"radius":0.097787,"height":0.2666,"vertices":316,"triangles":548}],[{"radius":0.268,"height":0.548629,"vertices":6002,"triangles":11520},{"radius":0.268,"height":0.548629,"vertices":3350,"triangles":6216},{"radius":0.268,"height":0.548629,"vertices":2034,"triangles":3584},{"radius":0.208739,"height":0.50219,"vertices":836,"triangles":1380}],[{"radius":0.268,"height":0.573867,"vertices":6002,"triangles":11520},{"radius":0.268,"height":0.573867,"vertices":3350,"triangles":6216},{"radius":0.268,"height":0.573867,"vertices":2034,"triangles":3584},{"radius":0.212355,"height":0.530261,"vertices":836,"triangles":1380}]],
+  "rye": [[{"radius":0.037,"height":0.033,"vertices":584,"triangles":1152},{"radius":0.037,"height":0.033,"vertices":344,"triangles":672},{"radius":0.037,"height":0.033,"vertices":168,"triangles":320},{"radius":0.037,"height":0.033,"vertices":80,"triangles":144}],[{"radius":0.06601,"height":0.148,"vertices":962,"triangles":1896},{"radius":0.06601,"height":0.148,"vertices":470,"triangles":912},{"radius":0.06601,"height":0.148,"vertices":244,"triangles":460},{"radius":0.06601,"height":0.148,"vertices":120,"triangles":212}],[{"radius":0.097787,"height":0.3282,"vertices":2776,"triangles":5448},{"radius":0.097787,"height":0.3282,"vertices":1336,"triangles":2568},{"radius":0.097787,"height":0.3282,"vertices":732,"triangles":1360},{"radius":0.097787,"height":0.3282,"vertices":390,"triangles":676}],[{"radius":0.170321,"height":0.689963,"vertices":6686,"triangles":12888},{"radius":0.170053,"height":0.689963,"vertices":3746,"triangles":7008},{"radius":0.170432,"height":0.689963,"vertices":2172,"triangles":3860},{"radius":0.170136,"height":0.653655,"vertices":1040,"triangles":1716}],[{"radius":0.187717,"height":0.768,"vertices":6686,"triangles":12888},{"radius":0.187451,"height":0.768,"vertices":3746,"triangles":7008},{"radius":0.18783,"height":0.768,"vertices":2172,"triangles":3860},{"radius":0.187533,"height":0.731736,"vertices":1040,"triangles":1716}]],
+  "garlic": [[{"radius":0.037,"height":0.034,"vertices":196,"triangles":384},{"radius":0.037,"height":0.034,"vertices":118,"triangles":228},{"radius":0.037,"height":0.034,"vertices":59,"triangles":110},{"radius":0.037,"height":0.034,"vertices":30,"triangles":52}],[{"radius":0.050006,"height":0.148,"vertices":646,"triangles":1272},{"radius":0.050006,"height":0.148,"vertices":322,"triangles":624},{"radius":0.050006,"height":0.148,"vertices":168,"triangles":316},{"radius":0.050006,"height":0.148,"vertices":84,"triangles":148}],[{"radius":0.091541,"height":0.19676,"vertices":3622,"triangles":7152},{"radius":0.091541,"height":0.19676,"vertices":1798,"triangles":3504},{"radius":0.091541,"height":0.19676,"vertices":948,"triangles":1804},{"radius":0.091541,"height":0.19676,"vertices":472,"triangles":852}],[{"radius":0.139073,"height":0.291318,"vertices":3622,"triangles":7152},{"radius":0.139073,"height":0.291318,"vertices":1798,"triangles":3504},{"radius":0.139073,"height":0.291318,"vertices":948,"triangles":1804},{"radius":0.139073,"height":0.291318,"vertices":472,"triangles":852}],[{"radius":0.176041,"height":0.409265,"vertices":4962,"triangles":9792},{"radius":0.176041,"height":0.409329,"vertices":2436,"triangles":4740},{"radius":0.176041,"height":0.40914,"vertices":1281,"triangles":2430},{"radius":0.176041,"height":0.408482,"vertices":636,"triangles":1140}]],
+  "ginger": [[{"radius":0.037,"height":0.031,"vertices":438,"triangles":864},{"radius":0.037,"height":0.031,"vertices":258,"triangles":504},{"radius":0.037,"height":0.031,"vertices":126,"triangles":240},{"radius":0.037,"height":0.031,"vertices":60,"triangles":108}],[{"radius":0.058008,"height":0.148,"vertices":804,"triangles":1584},{"radius":0.058008,"height":0.148,"vertices":396,"triangles":768},{"radius":0.058008,"height":0.148,"vertices":206,"triangles":388},{"radius":0.058008,"height":0.148,"vertices":102,"triangles":180}],[{"radius":0.13991,"height":0.325041,"vertices":6122,"triangles":12072},{"radius":0.13991,"height":0.325061,"vertices":2966,"triangles":5760},{"radius":0.13991,"height":0.324921,"vertices":1568,"triangles":2964},{"radius":0.13991,"height":0.32468,"vertices":784,"triangles":1396}],[{"radius":0.212556,"height":0.482908,"vertices":6122,"triangles":12072},{"radius":0.212556,"height":0.482939,"vertices":2966,"triangles":5760},{"radius":0.212556,"height":0.482727,"vertices":1568,"triangles":2964},{"radius":0.212556,"height":0.48236,"vertices":784,"triangles":1396}],[{"radius":0.268,"height":0.612027,"vertices":6122,"triangles":12072},{"radius":0.268,"height":0.612065,"vertices":2966,"triangles":5760},{"radius":0.268,"height":0.611798,"vertices":1568,"triangles":2964},{"radius":0.268,"height":0.611335,"vertices":784,"triangles":1396}]],
+  "yam": [[{"radius":0.037,"height":0.032,"vertices":584,"triangles":1152},{"radius":0.037,"height":0.032,"vertices":344,"triangles":672},{"radius":0.037,"height":0.032,"vertices":168,"triangles":320},{"radius":0.037,"height":0.032,"vertices":80,"triangles":144}],[{"radius":0.05404,"height":0.131106,"vertices":646,"triangles":1272},{"radius":0.05404,"height":0.131167,"vertices":322,"triangles":624},{"radius":0.05404,"height":0.130845,"vertices":168,"triangles":316},{"radius":0.05404,"height":0.13,"vertices":84,"triangles":148}],[{"radius":0.103388,"height":0.157391,"vertices":2318,"triangles":4536},{"radius":0.103388,"height":0.157149,"vertices":1178,"triangles":2256},{"radius":0.103388,"height":0.157391,"vertices":654,"triangles":1208},{"radius":0.103388,"height":0.15708,"vertices":362,"triangles":624}],[{"radius":0.15707,"height":0.242626,"vertices":2318,"triangles":4536},{"radius":0.15707,"height":0.242258,"vertices":1178,"triangles":2256},{"radius":0.15707,"height":0.242626,"vertices":654,"triangles":1208},{"radius":0.15707,"height":0.242152,"vertices":362,"triangles":624}],[{"radius":0.198823,"height":0.316651,"vertices":2318,"triangles":4536},{"radius":0.198823,"height":0.316185,"vertices":1178,"triangles":2256},{"radius":0.198823,"height":0.316651,"vertices":654,"triangles":1208},{"radius":0.198823,"height":0.316052,"vertices":362,"triangles":624}]],
+  "radish": [[{"radius":0.037,"height":0.033,"vertices":196,"triangles":384},{"radius":0.037,"height":0.033,"vertices":118,"triangles":228},{"radius":0.037,"height":0.033,"vertices":59,"triangles":110},{"radius":0.037,"height":0.033,"vertices":30,"triangles":52}],[{"radius":0.058021,"height":0.099346,"vertices":646,"triangles":1272},{"radius":0.058021,"height":0.099431,"vertices":322,"triangles":624},{"radius":0.058021,"height":0.099163,"vertices":168,"triangles":316},{"radius":0.058021,"height":0.09815,"vertices":84,"triangles":148}],[{"radius":0.103388,"height":0.154164,"vertices":1764,"triangles":3456},{"radius":0.103388,"height":0.15247,"vertices":876,"triangles":1680},{"radius":0.103388,"height":0.154164,"vertices":484,"triangles":896},{"radius":0.103388,"height":0.15247,"vertices":264,"triangles":456}],[{"radius":0.15707,"height":0.248867,"vertices":1764,"triangles":3456},{"radius":0.15707,"height":0.246292,"vertices":876,"triangles":1680},{"radius":0.15707,"height":0.248867,"vertices":484,"triangles":896},{"radius":0.15707,"height":0.246292,"vertices":264,"triangles":456}],[{"radius":0.198823,"height":0.329712,"vertices":1764,"triangles":3456},{"radius":0.198823,"height":0.326453,"vertices":876,"triangles":1680},{"radius":0.198823,"height":0.329712,"vertices":484,"triangles":896},{"radius":0.198823,"height":0.326453,"vertices":264,"triangles":456}]],
+  "peanut": [[{"radius":0.037,"height":0.034,"vertices":438,"triangles":864},{"radius":0.037,"height":0.034,"vertices":258,"triangles":504},{"radius":0.037,"height":0.034,"vertices":126,"triangles":240},{"radius":0.037,"height":0.034,"vertices":60,"triangles":108}],[{"radius":0.062027,"height":0.108,"vertices":646,"triangles":1272},{"radius":0.062027,"height":0.108,"vertices":322,"triangles":624},{"radius":0.062027,"height":0.108,"vertices":168,"triangles":316},{"radius":0.062027,"height":0.108,"vertices":84,"triangles":148}],[{"radius":0.13991,"height":0.204525,"vertices":6074,"triangles":11952},{"radius":0.13991,"height":0.204554,"vertices":2990,"triangles":5784},{"radius":0.13991,"height":0.204375,"vertices":1578,"triangles":2960},{"radius":0.13991,"height":0.20404,"vertices":800,"triangles":1404}],[{"radius":0.212556,"height":0.303673,"vertices":8594,"triangles":16920},{"radius":0.212556,"height":0.303717,"vertices":4196,"triangles":8124},{"radius":0.212556,"height":0.303446,"vertices":2199,"triangles":4130},{"radius":0.212556,"height":0.302936,"vertices":1100,"triangles":1932}],[{"radius":0.268,"height":0.388159,"vertices":6074,"triangles":11952},{"radius":0.268,"height":0.388215,"vertices":2990,"triangles":5784},{"radius":0.268,"height":0.387873,"vertices":1578,"triangles":2960},{"radius":0.268,"height":0.38723,"vertices":800,"triangles":1404}]],
+  "chickpea": [[{"radius":0.037,"height":0.031,"vertices":584,"triangles":1152},{"radius":0.037,"height":0.031,"vertices":344,"triangles":672},{"radius":0.037,"height":0.031,"vertices":168,"triangles":320},{"radius":0.037,"height":0.031,"vertices":80,"triangles":144}],[{"radius":0.050043,"height":0.119106,"vertices":646,"triangles":1272},{"radius":0.050043,"height":0.119167,"vertices":322,"triangles":624},{"radius":0.050043,"height":0.118845,"vertices":168,"triangles":316},{"radius":0.050043,"height":0.118,"vertices":84,"triangles":148}],[{"radius":0.096337,"height":0.217091,"vertices":6986,"triangles":13728},{"radius":0.096159,"height":0.216266,"vertices":3326,"triangles":6408},{"radius":0.096128,"height":0.217091,"vertices":1802,"triangles":3360},{"radius":0.096128,"height":0.215225,"vertices":850,"triangles":1476}],[{"radius":0.171025,"height":0.348899,"vertices":10968,"triangles":21492},{"radius":0.171215,"height":0.348899,"vertices":6336,"triangles":12228},{"radius":0.171083,"height":0.348899,"vertices":3377,"triangles":6310},{"radius":0.168743,"height":0.348899,"vertices":1650,"triangles":2876}],[{"radius":0.211033,"height":0.419104,"vertices":9566,"triangles":18768},{"radius":0.211188,"height":0.417421,"vertices":4826,"triangles":9288},{"radius":0.211115,"height":0.419104,"vertices":2612,"triangles":4860},{"radius":0.209728,"height":0.415296,"vertices":1300,"triangles":2256}]],
+  "lentil": [[{"radius":0.037,"height":0.032,"vertices":196,"triangles":384},{"radius":0.037,"height":0.032,"vertices":118,"triangles":228},{"radius":0.037,"height":0.032,"vertices":59,"triangles":110},{"radius":0.037,"height":0.032,"vertices":30,"triangles":52}],[{"radius":0.054023,"height":0.117346,"vertices":646,"triangles":1272},{"radius":0.054023,"height":0.117431,"vertices":322,"triangles":624},{"radius":0.054023,"height":0.117163,"vertices":168,"triangles":316},{"radius":0.054023,"height":0.11615,"vertices":84,"triangles":148}],[{"radius":0.097157,"height":0.191756,"vertices":5618,"triangles":11040},{"radius":0.097194,"height":0.192446,"vertices":2678,"triangles":5160},{"radius":0.096485,"height":0.191017,"vertices":1450,"triangles":2704},{"radius":0.096128,"height":0.188599,"vertices":684,"triangles":1188}],[{"radius":0.171532,"height":0.307589,"vertices":10934,"triangles":21480},{"radius":0.171532,"height":0.307589,"vertices":5774,"triangles":11160},{"radius":0.171306,"height":0.307589,"vertices":3046,"triangles":5704},{"radius":0.168512,"height":0.307589,"vertices":1484,"triangles":2596}],[{"radius":0.211424,"height":0.3674,"vertices":9434,"triangles":18528},{"radius":0.211792,"height":0.368808,"vertices":4910,"triangles":9480},{"radius":0.211568,"height":0.365891,"vertices":2602,"triangles":4864},{"radius":0.209271,"height":0.360958,"vertices":1284,"triangles":2244}]],
+  "apple": [[{"radius":0.037,"height":0.033,"vertices":438,"triangles":864},{"radius":0.037,"height":0.033,"vertices":258,"triangles":504},{"radius":0.037,"height":0.033,"vertices":126,"triangles":240},{"radius":0.037,"height":0.033,"vertices":60,"triangles":108}],[{"radius":0.058029,"height":0.126,"vertices":646,"triangles":1272},{"radius":0.058029,"height":0.126,"vertices":322,"triangles":624},{"radius":0.058029,"height":0.126,"vertices":168,"triangles":316},{"radius":0.058029,"height":0.126,"vertices":84,"triangles":148}],[{"radius":0.152243,"height":0.367716,"vertices":6066,"triangles":11928},{"radius":0.152243,"height":0.367755,"vertices":2886,"triangles":5568},{"radius":0.152243,"height":0.367716,"vertices":1552,"triangles":2900},{"radius":0.152243,"height":0.367487,"vertices":674,"triangles":1172}],[{"radius":0.236855,"height":0.56371,"vertices":10482,"triangles":20640},{"radius":0.236855,"height":0.563771,"vertices":5028,"triangles":9732},{"radius":0.236855,"height":0.56371,"vertices":2669,"triangles":5014},{"radius":0.236855,"height":0.563351,"vertices":1222,"triangles":2148}],[{"radius":0.268,"height":0.634964,"vertices":9384,"triangles":18480},{"radius":0.268,"height":0.635034,"vertices":4524,"triangles":8760},{"radius":0.268,"height":0.634964,"vertices":2420,"triangles":4552},{"radius":0.268,"height":0.634558,"vertices":1108,"triangles":1956}]],
+  "lemon": [[{"radius":0.037,"height":0.034,"vertices":584,"triangles":1152},{"radius":0.037,"height":0.034,"vertices":344,"triangles":672},{"radius":0.037,"height":0.034,"vertices":168,"triangles":320},{"radius":0.037,"height":0.034,"vertices":80,"triangles":144}],[{"radius":0.062035,"height":0.107106,"vertices":646,"triangles":1272},{"radius":0.062035,"height":0.107167,"vertices":322,"triangles":624},{"radius":0.062035,"height":0.106845,"vertices":168,"triangles":316},{"radius":0.062035,"height":0.106,"vertices":84,"triangles":148}],[{"radius":0.152239,"height":0.359655,"vertices":6908,"triangles":13584},{"radius":0.152239,"height":0.359717,"vertices":3284,"triangles":6336},{"radius":0.152239,"height":0.359655,"vertices":1766,"triangles":3300},{"radius":0.152239,"height":0.359258,"vertices":766,"triangles":1332}],[{"radius":0.236842,"height":0.551036,"vertices":10928,"triangles":21480},{"radius":0.236842,"height":0.551133,"vertices":5588,"triangles":10800},{"radius":0.236842,"height":0.551036,"vertices":2962,"triangles":5548},{"radius":0.236842,"height":0.550414,"vertices":1358,"triangles":2372}],[{"radius":0.268,"height":0.620616,"vertices":9548,"triangles":18768},{"radius":0.268,"height":0.620725,"vertices":4676,"triangles":9024},{"radius":0.268,"height":0.620616,"vertices":2502,"triangles":4676},{"radius":0.268,"height":0.61991,"vertices":1150,"triangles":2004}]],
+  "coffee": [[{"radius":0.037,"height":0.031,"vertices":196,"triangles":384},{"radius":0.037,"height":0.031,"vertices":118,"triangles":228},{"radius":0.037,"height":0.031,"vertices":59,"triangles":110},{"radius":0.037,"height":0.031,"vertices":30,"triangles":52}],[{"radius":0.050024,"height":0.105346,"vertices":646,"triangles":1272},{"radius":0.050024,"height":0.105431,"vertices":322,"triangles":624},{"radius":0.050024,"height":0.105163,"vertices":168,"triangles":316},{"radius":0.050024,"height":0.10415,"vertices":84,"triangles":148}],[{"radius":0.1523,"height":0.359979,"vertices":7750,"triangles":15240},{"radius":0.1523,"height":0.359912,"vertices":3682,"triangles":7104},{"radius":0.1523,"height":0.359171,"vertices":1980,"triangles":3700},{"radius":0.1523,"height":0.359912,"vertices":858,"triangles":1492}],[{"radius":0.23691,"height":0.551505,"vertices":11018,"triangles":21480},{"radius":0.23691,"height":0.551401,"vertices":7790,"triangles":15024},{"radius":0.23691,"height":0.550241,"vertices":4158,"triangles":7760},{"radius":0.23691,"height":0.551401,"vertices":2008,"triangles":3496}],[{"radius":0.268,"height":0.620979,"vertices":11050,"triangles":21480},{"radius":0.268,"height":0.620862,"vertices":8182,"triangles":15744},{"radius":0.268,"height":0.619546,"vertices":4410,"triangles":8200},{"radius":0.268,"height":0.620862,"vertices":2208,"triangles":3832}]],
+  "cucumber": [[{"radius":0.037,"height":0.032,"vertices":438,"triangles":864},{"radius":0.037,"height":0.032,"vertices":258,"triangles":504},{"radius":0.037,"height":0.032,"vertices":126,"triangles":240},{"radius":0.037,"height":0.032,"vertices":60,"triangles":108}],[{"radius":0.054031,"height":0.114,"vertices":646,"triangles":1272},{"radius":0.054031,"height":0.114,"vertices":322,"triangles":624},{"radius":0.054031,"height":0.114,"vertices":168,"triangles":316},{"radius":0.054031,"height":0.114,"vertices":84,"triangles":148}],[{"radius":0.110359,"height":0.343797,"vertices":6404,"triangles":12552},{"radius":0.110359,"height":0.342695,"vertices":3068,"triangles":5880},{"radius":0.110359,"height":0.343797,"vertices":1708,"triangles":3160},{"radius":0.110359,"height":0.342695,"vertices":804,"triangles":1380}],[{"radius":0.201261,"height":0.570796,"vertices":10964,"triangles":21492},{"radius":0.201384,"height":0.568906,"vertices":6266,"triangles":12096},{"radius":0.200959,"height":0.570796,"vertices":3364,"triangles":6292},{"radius":0.200551,"height":0.568906,"vertices":1498,"triangles":2612}],[{"radius":0.243367,"height":0.674566,"vertices":10966,"triangles":21480},{"radius":0.24358,"height":0.672317,"vertices":6778,"triangles":13104},{"radius":0.242847,"height":0.674566,"vertices":3640,"triangles":6828},{"radius":0.242144,"height":0.672317,"vertices":1490,"triangles":2612}]],
+  "sesame": [[{"radius":0.037,"height":0.033,"vertices":584,"triangles":1152},{"radius":0.037,"height":0.033,"vertices":344,"triangles":672},{"radius":0.037,"height":0.033,"vertices":168,"triangles":320},{"radius":0.037,"height":0.033,"vertices":80,"triangles":144}],[{"radius":0.06601,"height":0.148,"vertices":962,"triangles":1896},{"radius":0.06601,"height":0.148,"vertices":470,"triangles":912},{"radius":0.06601,"height":0.148,"vertices":244,"triangles":460},{"radius":0.06601,"height":0.148,"vertices":120,"triangles":212}],[{"radius":0.094006,"height":0.351582,"vertices":2198,"triangles":4320},{"radius":0.094006,"height":0.351241,"vertices":1058,"triangles":2040},{"radius":0.094006,"height":0.351179,"vertices":570,"triangles":1064},{"radius":0.094006,"height":0.351179,"vertices":296,"triangles":516}],[{"radius":0.146991,"height":0.540427,"vertices":7346,"triangles":14472},{"radius":0.146991,"height":0.540374,"vertices":3812,"triangles":7404},{"radius":0.146991,"height":0.540374,"vertices":1947,"triangles":3674},{"radius":0.146991,"height":0.540374,"vertices":956,"triangles":1692}],[{"radius":0.17092,"height":0.624512,"vertices":7346,"triangles":14472},{"radius":0.17092,"height":0.623892,"vertices":3812,"triangles":7404},{"radius":0.17092,"height":0.62378,"vertices":1947,"triangles":3674},{"radius":0.17092,"height":0.62378,"vertices":956,"triangles":1692}]],
+  "spinach": [[{"radius":0.037,"height":0.034,"vertices":196,"triangles":384},{"radius":0.037,"height":0.034,"vertices":118,"triangles":228},{"radius":0.037,"height":0.034,"vertices":59,"triangles":110},{"radius":0.037,"height":0.034,"vertices":30,"triangles":52}],[{"radius":0.06202,"height":0.123346,"vertices":646,"triangles":1272},{"radius":0.06202,"height":0.123431,"vertices":322,"triangles":624},{"radius":0.06202,"height":0.123163,"vertices":168,"triangles":316},{"radius":0.06202,"height":0.12215,"vertices":84,"triangles":148}],[{"radius":0.098233,"height":0.137656,"vertices":2200,"triangles":4344},{"radius":0.098233,"height":0.137335,"vertices":1048,"triangles":2040},{"radius":0.098233,"height":0.136481,"vertices":536,"triangles":1016},{"radius":0.098233,"height":0.136481,"vertices":254,"triangles":452}],[{"radius":0.168399,"height":0.231337,"vertices":2674,"triangles":5280},{"radius":0.168399,"height":0.230979,"vertices":1270,"triangles":2472},{"radius":0.168399,"height":0.22898,"vertices":650,"triangles":1232},{"radius":0.168399,"height":0.228533,"vertices":308,"triangles":548}],[{"radius":0.233888,"height":0.306119,"vertices":2990,"triangles":5904},{"radius":0.233888,"height":0.304772,"vertices":1418,"triangles":2760},{"radius":0.233888,"height":0.304641,"vertices":726,"triangles":1376},{"radius":0.233888,"height":0.304641,"vertices":344,"triangles":612}]],
+  "cabbage": [[{"radius":0.037,"height":0.031,"vertices":438,"triangles":864},{"radius":0.037,"height":0.031,"vertices":258,"triangles":504},{"radius":0.037,"height":0.031,"vertices":126,"triangles":240},{"radius":0.037,"height":0.031,"vertices":60,"triangles":108}],[{"radius":0.050033,"height":0.102,"vertices":646,"triangles":1272},{"radius":0.050033,"height":0.102,"vertices":322,"triangles":624},{"radius":0.050033,"height":0.102,"vertices":168,"triangles":316},{"radius":0.050033,"height":0.102,"vertices":84,"triangles":148}],[{"radius":0.104556,"height":0.148066,"vertices":4544,"triangles":8976},{"radius":0.104035,"height":0.148414,"vertices":2156,"triangles":4200},{"radius":0.103382,"height":0.14793,"vertices":1104,"triangles":2096},{"radius":0.103382,"height":0.145291,"vertices":522,"triangles":932}],[{"radius":0.179239,"height":0.227511,"vertices":5492,"triangles":10848},{"radius":0.178346,"height":0.226041,"vertices":2600,"triangles":5064},{"radius":0.177226,"height":0.227511,"vertices":1332,"triangles":2528},{"radius":0.177226,"height":0.225936,"vertices":630,"triangles":1124}],[{"radius":0.248943,"height":0.299876,"vertices":6282,"triangles":12408},{"radius":0.247703,"height":0.299926,"vertices":2970,"triangles":5784},{"radius":0.246147,"height":0.299876,"vertices":1522,"triangles":2888},{"radius":0.246147,"height":0.299926,"vertices":720,"triangles":1284}]],
+  "cilantro": [[{"radius":0.037,"height":0.032,"vertices":584,"triangles":1152},{"radius":0.037,"height":0.032,"vertices":344,"triangles":672},{"radius":0.037,"height":0.032,"vertices":168,"triangles":320},{"radius":0.037,"height":0.032,"vertices":80,"triangles":144}],[{"radius":0.05404,"height":0.113106,"vertices":646,"triangles":1272},{"radius":0.05404,"height":0.113167,"vertices":322,"triangles":624},{"radius":0.05404,"height":0.112845,"vertices":168,"triangles":316},{"radius":0.05404,"height":0.112,"vertices":84,"triangles":148}],[{"radius":0.099357,"height":0.126841,"vertices":4646,"triangles":9144},{"radius":0.099147,"height":0.127548,"vertices":2210,"triangles":4272},{"radius":0.099147,"height":0.126046,"vertices":1176,"triangles":2204},{"radius":0.099147,"height":0.123493,"vertices":596,"triangles":1044}],[{"radius":0.170326,"height":0.220766,"vertices":5146,"triangles":10128},{"radius":0.169967,"height":0.221979,"vertices":2446,"triangles":4728},{"radius":0.169967,"height":0.219404,"vertices":1302,"triangles":2440},{"radius":0.169967,"height":0.215028,"vertices":660,"triangles":1156}],[{"radius":0.236564,"height":0.322442,"vertices":6146,"triangles":12096},{"radius":0.236065,"height":0.324127,"vertices":2918,"triangles":5640},{"radius":0.236065,"height":0.32055,"vertices":1554,"triangles":2912},{"radius":0.236065,"height":0.314472,"vertices":788,"triangles":1380}]],
+  "tea": [[{"radius":0.037,"height":0.033,"vertices":196,"triangles":384},{"radius":0.037,"height":0.033,"vertices":118,"triangles":228},{"radius":0.037,"height":0.033,"vertices":59,"triangles":110},{"radius":0.037,"height":0.033,"vertices":30,"triangles":52}],[{"radius":0.058021,"height":0.111346,"vertices":646,"triangles":1272},{"radius":0.058021,"height":0.111431,"vertices":322,"triangles":624},{"radius":0.058021,"height":0.111163,"vertices":168,"triangles":316},{"radius":0.058021,"height":0.11015,"vertices":84,"triangles":148}],[{"radius":0.088189,"height":0.23426,"vertices":3384,"triangles":6672},{"radius":0.088189,"height":0.23426,"vertices":1608,"triangles":3120},{"radius":0.088189,"height":0.23426,"vertices":838,"triangles":1580},{"radius":0.088189,"height":0.23426,"vertices":410,"triangles":724}],[{"radius":0.151181,"height":0.405947,"vertices":7010,"triangles":13824},{"radius":0.151181,"height":0.40597,"vertices":3332,"triangles":6468},{"radius":0.151181,"height":0.405892,"vertices":1725,"triangles":3254},{"radius":0.151181,"height":0.40597,"vertices":836,"triangles":1476}],[{"radius":0.209974,"height":0.603637,"vertices":7642,"triangles":15072},{"radius":0.209974,"height":0.602711,"vertices":3628,"triangles":7044},{"radius":0.209974,"height":0.603014,"vertices":1877,"triangles":3542},{"radius":0.209974,"height":0.602711,"vertices":908,"triangles":1604}]],
+  "chive": [[{"radius":0.037,"height":0.034,"vertices":438,"triangles":864},{"radius":0.037,"height":0.034,"vertices":258,"triangles":504},{"radius":0.037,"height":0.034,"vertices":126,"triangles":240},{"radius":0.037,"height":0.034,"vertices":60,"triangles":108}],[{"radius":0.058008,"height":0.148,"vertices":804,"triangles":1584},{"radius":0.058008,"height":0.148,"vertices":396,"triangles":768},{"radius":0.058008,"height":0.148,"vertices":206,"triangles":388},{"radius":0.058008,"height":0.148,"vertices":102,"triangles":180}],[{"radius":0.060433,"height":0.194851,"vertices":588,"triangles":1104},{"radius":0.060145,"height":0.194851,"vertices":324,"triangles":576},{"radius":0.060328,"height":0.194851,"vertices":246,"triangles":420},{"radius":0.060433,"height":0.194851,"vertices":190,"triangles":308}],[{"radius":0.128177,"height":0.333155,"vertices":2016,"triangles":3840},{"radius":0.127818,"height":0.33247,"vertices":1230,"triangles":2268},{"radius":0.127371,"height":0.332042,"vertices":741,"triangles":1290},{"radius":0.127371,"height":0.332042,"vertices":490,"triangles":788}],[{"radius":0.166625,"height":0.412822,"vertices":2094,"triangles":3984},{"radius":0.166273,"height":0.412137,"vertices":1272,"triangles":2340},{"radius":0.16582,"height":0.411709,"vertices":777,"triangles":1350},{"radius":0.16582,"height":0.411709,"vertices":520,"triangles":836}]],
+  "oyster": [[{"radius":0.068179,"height":0.047,"vertices":686,"triangles":1344},{"radius":0.06868,"height":0.047,"vertices":392,"triangles":756},{"radius":0.066958,"height":0.047,"vertices":201,"triangles":374},{"radius":0.065319,"height":0.047,"vertices":104,"triangles":180}],[{"radius":0.085064,"height":0.103048,"vertices":2146,"triangles":4224},{"radius":0.085688,"height":0.103,"vertices":1102,"triangles":2136},{"radius":0.08354,"height":0.102822,"vertices":606,"triangles":1144},{"radius":0.081495,"height":0.102822,"vertices":324,"triangles":580}],[{"radius":0.095892,"height":0.201259,"vertices":2830,"triangles":5568},{"radius":0.096596,"height":0.201326,"vertices":1450,"triangles":2808},{"radius":0.094175,"height":0.200728,"vertices":802,"triangles":1512},{"radius":0.091869,"height":0.200429,"vertices":432,"triangles":772}],[{"radius":0.122616,"height":0.289631,"vertices":3514,"triangles":6912},{"radius":0.122868,"height":0.289796,"vertices":1798,"triangles":3480},{"radius":0.122622,"height":0.289075,"vertices":998,"triangles":1880},{"radius":0.119285,"height":0.288275,"vertices":540,"triangles":964}],[{"radius":0.163771,"height":0.36818,"vertices":4198,"triangles":8256},{"radius":0.164659,"height":0.36843,"vertices":2146,"triangles":4152},{"radius":0.164017,"height":0.367598,"vertices":1194,"triangles":2248},{"radius":0.160359,"height":0.366361,"vertices":648,"triangles":1156}]],
+  "yeast": [[{"radius":0.068179,"height":0.047,"vertices":586,"triangles":1152},{"radius":0.06868,"height":0.047,"vertices":328,"triangles":636},{"radius":0.066958,"height":0.047,"vertices":167,"triangles":314},{"radius":0.065319,"height":0.047,"vertices":84,"triangles":148}],[{"radius":0.107772,"height":0.09798,"vertices":2686,"triangles":5280},{"radius":0.107528,"height":0.09798,"vertices":1558,"triangles":3024},{"radius":0.107772,"height":0.09798,"vertices":780,"triangles":1468},{"radius":0.1068,"height":0.09798,"vertices":288,"triangles":524}],[{"radius":0.131854,"height":0.14058,"vertices":3862,"triangles":7584},{"radius":0.131379,"height":0.14058,"vertices":2266,"triangles":4392},{"radius":0.130961,"height":0.14058,"vertices":1134,"triangles":2128},{"radius":0.131379,"height":0.14058,"vertices":408,"triangles":740}],[{"radius":0.15354,"height":0.17892,"vertices":5038,"triangles":9888},{"radius":0.152881,"height":0.17892,"vertices":2974,"triangles":5760},{"radius":0.152777,"height":0.17892,"vertices":1488,"triangles":2788},{"radius":0.152881,"height":0.17892,"vertices":528,"triangles":956}],[{"radius":0.177307,"height":0.218662,"vertices":6214,"triangles":12192},{"radius":0.177307,"height":0.218662,"vertices":3682,"triangles":7128},{"radius":0.177307,"height":0.218662,"vertices":1842,"triangles":3448},{"radius":0.174642,"height":0.217776,"vertices":648,"triangles":1172}]],
+  "cloud": [[{"radius":0.037,"height":0.033,"vertices":438,"triangles":864},{"radius":0.037,"height":0.033,"vertices":258,"triangles":504},{"radius":0.037,"height":0.033,"vertices":126,"triangles":240},{"radius":0.037,"height":0.033,"vertices":60,"triangles":108}],[{"radius":0.058029,"height":0.108,"vertices":646,"triangles":1272},{"radius":0.058029,"height":0.108,"vertices":322,"triangles":624},{"radius":0.058029,"height":0.108,"vertices":168,"triangles":316},{"radius":0.058029,"height":0.108,"vertices":84,"triangles":148}],[{"radius":0.117912,"height":0.286195,"vertices":6250,"triangles":12216},{"radius":0.118241,"height":0.286195,"vertices":3502,"triangles":6720},{"radius":0.117967,"height":0.286195,"vertices":1904,"triangles":3524},{"radius":0.115708,"height":0.286195,"vertices":1056,"triangles":1828}],[{"radius":0.193175,"height":0.456292,"vertices":7272,"triangles":14232},{"radius":0.193715,"height":0.456292,"vertices":4104,"triangles":7896},{"radius":0.193265,"height":0.456292,"vertices":2198,"triangles":4084},{"radius":0.189564,"height":0.456292,"vertices":1196,"triangles":2080}],[{"radius":0.250876,"height":0.585717,"vertices":8294,"triangles":16248},{"radius":0.251577,"height":0.585717,"vertices":4706,"triangles":9072},{"radius":0.250994,"height":0.585717,"vertices":2492,"triangles":4644},{"radius":0.246187,"height":0.585717,"vertices":1336,"triangles":2332}]],
+  "veil": [[{"radius":0.037,"height":0.034,"vertices":584,"triangles":1152},{"radius":0.037,"height":0.034,"vertices":344,"triangles":672},{"radius":0.037,"height":0.034,"vertices":168,"triangles":320},{"radius":0.037,"height":0.034,"vertices":80,"triangles":144}],[{"radius":0.062035,"height":0.119106,"vertices":646,"triangles":1272},{"radius":0.062035,"height":0.119167,"vertices":322,"triangles":624},{"radius":0.062035,"height":0.118845,"vertices":168,"triangles":316},{"radius":0.062035,"height":0.118,"vertices":84,"triangles":148}],[{"radius":0.128635,"height":0.28338,"vertices":9302,"triangles":18288},{"radius":0.128802,"height":0.28338,"vertices":4490,"triangles":8664},{"radius":0.128635,"height":0.28338,"vertices":2442,"triangles":4568},{"radius":0.127385,"height":0.28338,"vertices":956,"triangles":1668}],[{"radius":0.19995,"height":0.44958,"vertices":9302,"triangles":18288},{"radius":0.200127,"height":0.44958,"vertices":4490,"triangles":8664},{"radius":0.199861,"height":0.44958,"vertices":2442,"triangles":4568},{"radius":0.198706,"height":0.44958,"vertices":956,"triangles":1668}],[{"radius":0.254715,"height":0.577,"vertices":9302,"triangles":18288},{"radius":0.254778,"height":0.577,"vertices":4490,"triangles":8664},{"radius":0.254435,"height":0.577,"vertices":2442,"triangles":4568},{"radius":0.253378,"height":0.577,"vertices":956,"triangles":1668}]],
+  "comet": [[{"radius":0.037,"height":0.031,"vertices":196,"triangles":384},{"radius":0.037,"height":0.031,"vertices":118,"triangles":228},{"radius":0.037,"height":0.031,"vertices":59,"triangles":110},{"radius":0.037,"height":0.031,"vertices":30,"triangles":52}],[{"radius":0.050024,"height":0.117346,"vertices":646,"triangles":1272},{"radius":0.050024,"height":0.117431,"vertices":322,"triangles":624},{"radius":0.050024,"height":0.117163,"vertices":168,"triangles":316},{"radius":0.050024,"height":0.11615,"vertices":84,"triangles":148}],[{"radius":0.159263,"height":0.358281,"vertices":5224,"triangles":10272},{"radius":0.159244,"height":0.357883,"vertices":2488,"triangles":4800},{"radius":0.158517,"height":0.358281,"vertices":1338,"triangles":2500},{"radius":0.159244,"height":0.357883,"vertices":582,"triangles":1012}],[{"radius":0.247805,"height":0.549001,"vertices":8734,"triangles":17184},{"radius":0.247778,"height":0.548378,"vertices":4216,"triangles":8148},{"radius":0.246649,"height":0.549001,"vertices":2235,"triangles":4186},{"radius":0.247778,"height":0.548378,"vertices":1026,"triangles":1792}],[{"radius":0.268029,"height":0.59103,"vertices":7204,"triangles":14160},{"radius":0.268,"height":0.590355,"vertices":3532,"triangles":6816},{"radius":0.266779,"height":0.59103,"vertices":1890,"triangles":3532},{"radius":0.268,"height":0.590355,"vertices":870,"triangles":1516}]],
+  "pear": [[{"radius":0.037,"height":0.032,"vertices":438,"triangles":864},{"radius":0.037,"height":0.032,"vertices":258,"triangles":504},{"radius":0.037,"height":0.032,"vertices":126,"triangles":240},{"radius":0.037,"height":0.032,"vertices":60,"triangles":108}],[{"radius":0.054031,"height":0.126,"vertices":646,"triangles":1272},{"radius":0.054031,"height":0.126,"vertices":322,"triangles":624},{"radius":0.054031,"height":0.126,"vertices":168,"triangles":316},{"radius":0.054031,"height":0.126,"vertices":84,"triangles":148}],[{"radius":0.108801,"height":0.35361,"vertices":3722,"triangles":7296},{"radius":0.108764,"height":0.353358,"vertices":1790,"triangles":3432},{"radius":0.108764,"height":0.35361,"vertices":994,"triangles":1840},{"radius":0.108764,"height":0.353161,"vertices":468,"triangles":804}],[{"radius":0.225649,"height":0.587617,"vertices":7846,"triangles":15360},{"radius":0.225649,"height":0.587184,"vertices":3814,"triangles":7296},{"radius":0.225649,"height":0.587617,"vertices":2136,"triangles":3940},{"radius":0.216453,"height":0.586847,"vertices":836,"triangles":1452}],[{"radius":0.268,"height":0.65214,"vertices":8610,"triangles":16800},{"radius":0.268,"height":0.651656,"vertices":4230,"triangles":8040},{"radius":0.268,"height":0.65214,"vertices":2450,"triangles":4480},{"radius":0.253103,"height":0.651279,"vertices":804,"triangles":1396}]],
+  "saffron": [[{"radius":0.037,"height":0.033,"vertices":584,"triangles":1152},{"radius":0.037,"height":0.033,"vertices":344,"triangles":672},{"radius":0.037,"height":0.033,"vertices":168,"triangles":320},{"radius":0.037,"height":0.033,"vertices":80,"triangles":144}],[{"radius":0.058037,"height":0.107106,"vertices":646,"triangles":1272},{"radius":0.058037,"height":0.107167,"vertices":322,"triangles":624},{"radius":0.058037,"height":0.106845,"vertices":168,"triangles":316},{"radius":0.058037,"height":0.106,"vertices":84,"triangles":148}],[{"radius":0.074281,"height":0.1353,"vertices":4146,"triangles":8160},{"radius":0.074281,"height":0.1353,"vertices":1974,"triangles":3816},{"radius":0.074281,"height":0.1353,"vertices":1050,"triangles":1968},{"radius":0.074281,"height":0.1353,"vertices":532,"triangles":932}],[{"radius":0.157189,"height":0.264986,"vertices":10874,"triangles":21456},{"radius":0.157189,"height":0.265019,"vertices":5510,"triangles":10728},{"radius":0.157189,"height":0.264986,"vertices":2858,"triangles":5424},{"radius":0.157189,"height":0.264729,"vertices":1380,"triangles":2468}],[{"radius":0.221151,"height":0.367,"vertices":11014,"triangles":21480},{"radius":0.221151,"height":0.367,"vertices":6886,"triangles":13224},{"radius":0.221151,"height":0.367,"vertices":3706,"triangles":6864},{"radius":0.221151,"height":0.367,"vertices":1956,"triangles":3364}]],
+  "star": [[{"radius":0.037,"height":0.034,"vertices":196,"triangles":384},{"radius":0.037,"height":0.034,"vertices":118,"triangles":228},{"radius":0.037,"height":0.034,"vertices":59,"triangles":110},{"radius":0.037,"height":0.034,"vertices":30,"triangles":52}],[{"radius":0.06202,"height":0.105346,"vertices":646,"triangles":1272},{"radius":0.06202,"height":0.105431,"vertices":322,"triangles":624},{"radius":0.06202,"height":0.105163,"vertices":168,"triangles":316},{"radius":0.06202,"height":0.10415,"vertices":84,"triangles":148}],[{"radius":0.110359,"height":0.244817,"vertices":6404,"triangles":12552},{"radius":0.110359,"height":0.243715,"vertices":3068,"triangles":5880},{"radius":0.110359,"height":0.244817,"vertices":1708,"triangles":3160},{"radius":0.110359,"height":0.243715,"vertices":804,"triangles":1380}],[{"radius":0.199645,"height":0.401116,"vertices":11000,"triangles":21492},{"radius":0.199645,"height":0.399226,"vertices":7472,"triangles":14436},{"radius":0.199466,"height":0.401116,"vertices":3985,"triangles":7462},{"radius":0.199339,"height":0.399226,"vertices":1798,"triangles":3140}],[{"radius":0.233964,"height":0.470317,"vertices":11056,"triangles":21492},{"radius":0.233964,"height":0.470317,"vertices":9592,"triangles":18564},{"radius":0.233559,"height":0.472566,"vertices":5089,"triangles":9558},{"radius":0.233964,"height":0.470317,"vertices":2190,"triangles":3844}]],
+  "lace": [[{"radius":0.037,"height":0.031,"vertices":438,"triangles":864},{"radius":0.037,"height":0.031,"vertices":258,"triangles":504},{"radius":0.037,"height":0.031,"vertices":126,"triangles":240},{"radius":0.037,"height":0.031,"vertices":60,"triangles":108}],[{"radius":0.050033,"height":0.114,"vertices":646,"triangles":1272},{"radius":0.050033,"height":0.114,"vertices":322,"triangles":624},{"radius":0.050033,"height":0.114,"vertices":168,"triangles":316},{"radius":0.050033,"height":0.114,"vertices":84,"triangles":148}],[{"radius":0.098283,"height":0.193153,"vertices":8046,"triangles":15888},{"radius":0.098233,"height":0.193311,"vertices":3786,"triangles":7368},{"radius":0.097015,"height":0.193153,"vertices":1942,"triangles":3680},{"radius":0.098233,"height":0.190714,"vertices":560,"triangles":996}],[{"radius":0.168485,"height":0.330556,"vertices":9626,"triangles":19008},{"radius":0.1684,"height":0.330828,"vertices":4526,"triangles":8808},{"radius":0.166312,"height":0.330556,"vertices":2322,"triangles":4400},{"radius":0.1684,"height":0.329624,"vertices":668,"triangles":1188}],[{"radius":0.234007,"height":0.477154,"vertices":10870,"triangles":21456},{"radius":0.233889,"height":0.477154,"vertices":5266,"triangles":10248},{"radius":0.230988,"height":0.477154,"vertices":2702,"triangles":5120},{"radius":0.233889,"height":0.477154,"vertices":776,"triangles":1380}]],
+  "pearl": [[{"radius":0.037,"height":0.032,"vertices":584,"triangles":1152},{"radius":0.037,"height":0.032,"vertices":344,"triangles":672},{"radius":0.037,"height":0.032,"vertices":168,"triangles":320},{"radius":0.037,"height":0.032,"vertices":80,"triangles":144}],[{"radius":0.05404,"height":0.125106,"vertices":646,"triangles":1272},{"radius":0.05404,"height":0.125167,"vertices":322,"triangles":624},{"radius":0.05404,"height":0.124845,"vertices":168,"triangles":316},{"radius":0.05404,"height":0.124,"vertices":84,"triangles":148}],[{"radius":0.107842,"height":0.271601,"vertices":7954,"triangles":15456},{"radius":0.107835,"height":0.271601,"vertices":4438,"triangles":8424},{"radius":0.107842,"height":0.271601,"vertices":2554,"triangles":4656},{"radius":0.107835,"height":0.271601,"vertices":1524,"triangles":2596}],[{"radius":0.176677,"height":0.431901,"vertices":9330,"triangles":18144},{"radius":0.176834,"height":0.431901,"vertices":5238,"triangles":9960},{"radius":0.176677,"height":0.431901,"vertices":2986,"triangles":5456},{"radius":0.176665,"height":0.431901,"vertices":1764,"triangles":3012}],[{"radius":0.229458,"height":0.55404,"vertices":10706,"triangles":20832},{"radius":0.229654,"height":0.55404,"vertices":6038,"triangles":11496},{"radius":0.229458,"height":0.55404,"vertices":3418,"triangles":6256},{"radius":0.229458,"height":0.55404,"vertices":2004,"triangles":3428}]],
+  "vanilla": [[{"radius":0.037,"height":0.033,"vertices":196,"triangles":384},{"radius":0.037,"height":0.033,"vertices":118,"triangles":228},{"radius":0.037,"height":0.033,"vertices":59,"triangles":110},{"radius":0.037,"height":0.033,"vertices":30,"triangles":52}],[{"radius":0.058021,"height":0.123346,"vertices":646,"triangles":1272},{"radius":0.058021,"height":0.123431,"vertices":322,"triangles":624},{"radius":0.058021,"height":0.123163,"vertices":168,"triangles":316},{"radius":0.058021,"height":0.12215,"vertices":84,"triangles":148}],[{"radius":0.103788,"height":0.401928,"vertices":4952,"triangles":9648},{"radius":0.103784,"height":0.401749,"vertices":2408,"triangles":4560},{"radius":0.103231,"height":0.401863,"vertices":1422,"triangles":2588},{"radius":0.103784,"height":0.388647,"vertices":518,"triangles":900}],[{"radius":0.171568,"height":0.633256,"vertices":8504,"triangles":16632},{"radius":0.171561,"height":0.633356,"vertices":4214,"triangles":8052},{"radius":0.170647,"height":0.633256,"vertices":2367,"triangles":4358},{"radius":0.171561,"height":0.627437,"vertices":998,"triangles":1740}],[{"radius":0.209487,"height":0.767878,"vertices":6500,"triangles":12672},{"radius":0.209479,"height":0.768,"vertices":3308,"triangles":6288},{"radius":0.208362,"height":0.767878,"vertices":1908,"triangles":3488},{"radius":0.209479,"height":0.760774,"vertices":788,"triangles":1368}]],
+  "azure": [[{"radius":0.037,"height":0.034,"vertices":438,"triangles":864},{"radius":0.037,"height":0.034,"vertices":258,"triangles":504},{"radius":0.037,"height":0.034,"vertices":126,"triangles":240},{"radius":0.037,"height":0.034,"vertices":60,"triangles":108}],[{"radius":0.062027,"height":0.102,"vertices":646,"triangles":1272},{"radius":0.062027,"height":0.102,"vertices":322,"triangles":624},{"radius":0.062027,"height":0.102,"vertices":168,"triangles":316},{"radius":0.062027,"height":0.102,"vertices":84,"triangles":148}],[{"radius":0.074281,"height":0.19556,"vertices":3146,"triangles":6192},{"radius":0.074281,"height":0.19556,"vertices":1502,"triangles":2904},{"radius":0.074281,"height":0.19556,"vertices":798,"triangles":1496},{"radius":0.074281,"height":0.19556,"vertices":404,"triangles":708}],[{"radius":0.157291,"height":0.371096,"vertices":8678,"triangles":17136},{"radius":0.157291,"height":0.371129,"vertices":4154,"triangles":8088},{"radius":0.157291,"height":0.371096,"vertices":2154,"triangles":4088},{"radius":0.157291,"height":0.370839,"vertices":1040,"triangles":1860}],[{"radius":0.245223,"height":0.494049,"vertices":10958,"triangles":21480},{"radius":0.245223,"height":0.493715,"vertices":6206,"triangles":11976},{"radius":0.245223,"height":0.493437,"vertices":3234,"triangles":6032},{"radius":0.245223,"height":0.493437,"vertices":1448,"triangles":2532}]]
 }

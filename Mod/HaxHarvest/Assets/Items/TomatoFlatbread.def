@@ -10,7 +10,7 @@
     "DisplayName": "HaxHarvest_TomatoFlatbreadName",
     "Description": "HaxHarvest_TomatoFlatbreadDescription",
     "Icon": "{G}f50191f4-e4b4-5098-9613-e65283b0dab8",
-    "MassPerUnit": 0.325,
+    "MassPerUnit": 0.5,
     "Flags": "Stackable",
     "Type": "Component",
     "DefaultMetaData": null,
