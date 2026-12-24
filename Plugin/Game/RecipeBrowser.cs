@@ -21,7 +21,10 @@ internal sealed partial class BlockSection
         readonly StackPanel cards=new(){Spacing=5},more=new(){Spacing=5,IsVisible=false},seeds=new(){Spacing=5,IsVisible=false};
         readonly WrapPanel tabs=new(),actions=new(),navigation=new();
         readonly ComboBox variety=new(){HorizontalAlignment=HorizontalAlignment.Stretch};
-        readonly Button make,eat,book,prev,next,clear,ready,mode,reclaim,trial,options;
+        readonly Button make,eat,book,prev,next,clear,reclaim,trial,options;
+        readonly Choice ready;
+        readonly Action<View> hunger;
+        readonly StackPanel hungerHost=new(),restock=new();
         readonly RecipeRow[] local;
         static RecipeRow ReadOnly(int i){
             var dish=Dish.Book[i];
@@ -49,14 +52,14 @@ internal sealed partial class BlockSection
             var title=Label(book.IsVisible?"Cookbook":storage?"Stored meals":"Processing",17);
             title.Foreground=Brushes.LightSkyBlue;
             Panel.Children.Add(title);Panel.Children.Add(tabs);
-            ready=Command("Ready only",()=>{onlyReady=!onlyReady;Reset();});
-            Panel.Children.Add(filter);Panel.Children.Add(ingredient);Panel.Children.Add(ready);
+            Panel.Children.Add(filter);Panel.Children.Add(ingredient);
+            ready=new Choice(Panel,"Products",["All","Ready only"],i=>{onlyReady=i==1;Reset();});
             Panel.Children.Add(count);Panel.Children.Add(cards);
             prev=Command("Previous",()=>Move(-1));next=Command("Next",()=>Move(1));
             navigation.Children.Add(prev);navigation.Children.Add(next);
             Panel.Children.Add(navigation);
             heading.Foreground=Brushes.LightSkyBlue;
-            Panel.Children.Add(heading);Panel.Children.Add(actions);Panel.Children.Add(description);
+            Panel.Children.Add(heading);Panel.Children.Add(actions);Panel.Children.Add(restock);Panel.Children.Add(description);
             clear=Command("Clear queue & target",()=>send(ActionId.Cancel,-1,0));
             Panel.Children.Add(clear);
             trial=Command("Propagation",()=>seeds.IsVisible=!seeds.IsVisible);
@@ -65,10 +68,10 @@ internal sealed partial class BlockSection
             seeds.Children.Add(variety);
             seeds.Children.Add(Command("Copy cartridge",()=>Breed()));
             Panel.Children.Add(seeds);
-            mode=Command("Cycle hunger mode",()=>send(ActionId.Mode,-1,0));
+            hunger=HungerRow(hungerHost,i=>send(ActionId.Mode,-1,i));
             reclaim=Command("Reclaim expired",()=>send(ActionId.Reclaim,-1,0));
             options=Command("More",()=>more.IsVisible=!more.IsVisible);
-            more.Children.Add(reclaim);more.Children.Add(mode);
+            more.Children.Add(reclaim);more.Children.Add(hungerHost);
             Panel.Children.Add(options);Panel.Children.Add(more);
             filter.SelectionChanged+=(_,_)=>Guard(Reset);
             ingredient.SelectionChanged+=(_,_)=>Guard(Reset);
@@ -120,14 +123,15 @@ internal sealed partial class BlockSection
             eat.IsVisible=hasFood||page==Page.Eat;
             tabs.IsVisible=!storage&&(book.IsVisible||hasFood||page==Page.Eat);
             make.IsEnabled=page!=Page.Make;eat.IsEnabled=page!=Page.Eat;book.IsEnabled=page!=Page.Cookbook;
-            ready.IsVisible=live&&page==Page.Make;
-            ready.Content=onlyReady?"Show all products":"Ready only";
+            ready.Row.IsVisible=live&&page==Page.Make;
+            ready.Show(onlyReady?1:0);
             clear.IsVisible=live&&state!.Cooking;
             trial.IsVisible=live&&state!.Seeds!=null;
             if(!trial.IsVisible)seeds.IsVisible=false;
             options.IsVisible=live;
             if(!live)more.IsVisible=false;
-            mode.IsVisible=live&&state!.CanChangeMode;
+            hungerHost.IsVisible=live&&state!.CanChangeMode;
+            if(live)hunger(state!);
             var byId=rows.ToDictionary(r=>r.Index);
             var choice=filter.SelectedItem as string;
             var input=ingredient.SelectedItem as string;
@@ -193,14 +197,14 @@ internal sealed partial class BlockSection
             var key=(page,selected,confirm,cook,row?.Count>0,row?.Suit>0,target,sources,details);
             if(previous==key)return;
             previous=key;
-            actions.Children.Clear();
+            actions.Children.Clear();restock.Children.Clear();
             if(row==null)return;
             int id=row.Index;
             var dish=Dish.Book[id];
             if(cook){
                 actions.Children.Add(Command("Queue 1",()=>send(ActionId.Prep,id,0)));
                 actions.Children.Add(Command("Queue 5",()=>send(ActionId.Batch,id,0)));
-                actions.Children.Add(Command(target?"Stop restocking":"Keep 5",()=>send(ActionId.Stock,id,0)));
+                new Choice(restock,"Restock",["Keep 5","Off"],i=>send(ActionId.Stock,id,1-i)).Show(target?0:1);
             }
             void Eat(ActionId source){
                 if(confirm!=(int)source){confirm=(int)source;Details();return;}

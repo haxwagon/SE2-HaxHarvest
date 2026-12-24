@@ -271,6 +271,55 @@ internal sealed partial class FarmServer
         if(suit!=null&&(second||suitRequest!=null))ShowSuit(link,suit,suitRequest,d,now);
         if(panel==null)return;
         var ids=server.SessionComponents.Components.OfType<SinglePlayerSecureEntityIdsSessionComponent>().SingleOrDefault();
+        if(panel.Members.Length>1){
+            var command=ticket!=null&&ticket.Revision==revision&&now-ticket.At is >=0 and <=750?ticket:null;
+            int ready=0,ripe=0;
+            var targets=new List<int>();
+            bool changedMode=false;
+            var reports=new List<string>();
+            foreach(var member in panel.Members){
+                if(link.Closed||Volatile.Read(ref link.Active)!=panel)return;
+                if(ids?.TryGetEntity(member.Id,null)?.TryGet<CubeBlockComponent>() is not {} targetBlock){
+                    reports.Add("Block unavailable");continue;
+                }
+                if(Check(server,targetBlock,out var input) is {} failure){reports.Add(failure);continue;}
+                var planting=Register(targetBlock);
+                if(planting!=null){
+                    var bin=targetBlock.Entity.Components.OfType<InventoryComponent>().First(i=>i.Definition.Guid==Content.Bins[targetBlock.Definition.Guid].Harvest);
+                    HarvestBins.Sync(bin,planting,d.Produce);
+                    planting.Picked=(i,s)=>Picked(targetBlock,bin,i,s,d);
+                    if(command?.Action==ActionId.Harvest){
+                        reports.Add(Act(command,planting,bin,d));
+                        Allocate(planting,targetBlock);
+                        FarmProfiles.Write(targetBlock.Entity,planting);
+                        Publish(link,targetBlock,planting);
+                    }
+                    ripe+=planting.Slots.Count(s=>s.CanHarvest&&!s.Dead);
+                }else if(Content.Stations.ContainsKey(targetBlock.Definition.Guid)&&command!=null){
+                    if(Player==null&&!FindPlayer(server)){reports.Add("Engineer unavailable");continue;}
+                    if(command.Action==ActionId.Reclaim){
+                        reports.Add(Compost(input,d.Produce[Species.DeadMatter])??"No expired food here.");
+                    }else if(command.Action is ActionId.Prep or ActionId.Batch or ActionId.Cancel or ActionId.Stock or ActionId.Propagate or ActionId.Mode &&
+                             !labs.ContainsKey(targetBlock)&&kitchens.TryGetValue(targetBlock,out var job)){
+                        if(command.Action!=ActionId.Mode||!changedMode){
+                            ShowKitchen(targetBlock,input,member,command,d,group:true);
+                            if(command.Action==ActionId.Mode)changedMode=true;
+                            reports.Add(notice);
+                        }
+                    }
+                }
+                if(kitchens.TryGetValue(targetBlock,out var kitchen))targets.Add(kitchen.Target);
+                ready++;
+            }
+            if(command!=null){
+                revision++;
+                notice=string.Join("\n",reports.GroupBy(r=>r).Take(4).Select(g=>$"{g.Count()} × {g.Key}"));
+                SaveCook(server);
+            }
+            panel.Snapshot=new($"{ready}/{panel.Members.Length} ready"+(ripe>0?$" · {ripe} ripe":"")+"\n"+notice,
+                revision,Enabled:ready>0,Hunger:hunger.Mode,Creative:creativeWorld,Targets:targets.ToArray());
+            return;
+        }
         if(ids?.TryGetEntity(panel.Id,null)?.TryGet<CubeBlockComponent>() is not {} block){
             panel.Snapshot=new("Select a completed block.");revision++;return;
         }

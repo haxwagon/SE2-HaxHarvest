@@ -13,7 +13,7 @@ From this folder in PowerShell 7 run `.\Play.ps1`. This starts the native-power 
 3. At zero g, check the pod in the Control Panel. Lettuce takes 12 simulation minutes and 0.75 kg of ice. **Tend +1** adds a leaf after five seconds with that plot selected. Resume interrupted work by selecting it again.
 4. At maturity press **Harvest**. Move the resulting six leaves, or seven if tended, into the Kitchen. The cartridge stays in place. The plot restarts when the entire output stack is collected.
 5. In the Kitchen, open **This station → Ready only** and select **First harvest salad**. Choose **Queue 1** three times. Each salad takes two leaves and one minute. Close the panel and let it run. Eat here or move one serving into your backpack and confirm **Eat** on the character inventory screen.
-6. Creative pauses hunger by default. Use **More → Cycle hunger mode** in a food station to enable Standard. Check the remaining effect time, save partway through the next crop and reload a copy. See [the acceptance checklist](TASKS.md).
+6. Creative pauses hunger by default. Use **More → Hunger → Standard** in a food station to enable Standard. Check the remaining effect time, save partway through the next crop and reload a copy. See [the acceptance checklist](TASKS.md).
 
 ### Launch choices
 
@@ -206,3 +206,8 @@ Harvest advertises compatible input and output IDs for 40 inventories on 25 bloc
 ## License
 
 Original HaxHarvest work is available under the [MIT license](LICENSE). Retain the [Keen prototype notice](licenses/Keen-prototype.txt) for the bundled helpers. The game, SDK, referenced game assets and external dependencies keep their own terms.
+
+
+## Control panel groups
+
+Harvest ripe crops across selected growers. Multiple kitchens offer their shared recipes, queue commands and Keep 5 or Off for the selected recipe. Off preserves a different recipe target. Hunger applies to your engineer once. Prep counters can also copy a cartridge per selected counter. Mixed means the selected blocks have different settings. Choose a value to apply it to the group.

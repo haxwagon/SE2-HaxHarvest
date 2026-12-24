@@ -42,13 +42,10 @@ internal sealed partial class BlockSection
         }
         // The stock MethodButton template constrains height and clips long labels.
         static Button Choice(string text,Action click,bool active=false){
-            var button=new Button{
-                Content=Label(text,16),HorizontalAlignment=HorizontalAlignment.Stretch,
-                HorizontalContentAlignment=HorizontalAlignment.Stretch,
-                Padding=new Thickness(12,9),MinHeight=42,Height=double.NaN,MaxHeight=double.PositiveInfinity,
-                Background=Brush.Parse(active?"#136359":"#203B4C"),Foreground=Brushes.White
-            };
-            button.Click+=(_,_)=>Guard(click);
+            var button=TerminalRow.ActionButton("",click);
+            button.Content=Label(text,16);
+            button.MinHeight=42;
+            if(active)button.Background=Brush.Parse("#136359");
             return button;
         }
         Button Add(string text,Action click,bool active=false){

@@ -148,7 +148,7 @@ internal sealed partial class FarmServer
         return $"{spec.Name} · {line.Name} cartridge ready.";
     }
 
-    void ShowKitchen(CubeBlockComponent block,InventoryComponent bag,Selection panel,CommandTicket? request,Items d)
+    void ShowKitchen(CubeBlockComponent block,InventoryComponent bag,Selection panel,CommandTicket? request,Items d,bool group=false)
     {
         var job=kitchens[block];
         var station=Content.Stations[block.Definition.Guid];
@@ -160,8 +160,9 @@ internal sealed partial class FarmServer
             if(request.Action==ActionId.Cancel){
                 job.Clear();notice="Orders and target cleared. Unused ingredients stay here.";
             }else if(request.Action==ActionId.Mode){
-                hunger.Mode=hunger.Mode switch{Difficulty.Standard=>Difficulty.Expedition,
-                    Difficulty.Expedition when creativeWorld=>Difficulty.Creative,_=>Difficulty.Standard};
+                if(request.Choice==(int)Difficulty.Creative&&creativeWorld)hunger.Mode=Difficulty.Creative;
+                else if(request.Choice==(int)Difficulty.Standard)hunger.Mode=Difficulty.Standard;
+                else if(request.Choice==(int)Difficulty.Expedition)hunger.Mode=Difficulty.Expedition;
                 notice=hunger.Mode==Difficulty.Creative?"Hunger paused.":"Hunger enabled.";
             }else if(request.Action==ActionId.Reclaim){
                 notice=Compost(bag,d.Produce[Species.DeadMatter])??"No expired food here.";
@@ -173,13 +174,16 @@ internal sealed partial class FarmServer
                     notice=Eat(request.Action==ActionId.Eat?bag:suit,d,i);
                 else if(dish.CanMake(station)){
                     if(request.Action==ActionId.Stock){
-                        job.SetTarget(i);notice=job.Target<0?"Auto production off.":"Restock to five here · novice quality, no XP.";
+                        if((job.Target==i)!=(request.Choice==1))job.SetTarget(i);
+                        notice=job.Target==i?"Restock to five here · novice quality, no XP.":
+                            job.Target<0?"Auto production off.":"Still restocking "+Dish.Book[job.Target].Recipe.Name;
                     }else if(request.Action is ActionId.Prep or ActionId.Batch)
                         notice=job.Add(i,request.Action==ActionId.Batch?5:1)?$"Queued {dish.Recipe.Name}.":"Queue limit reached.";
                 }
             }
             FarmProfiles.StationState(block.Entity,job,cooling.GetValueOrDefault(block));
         }
+        if(group)return;
         string status=job.Count>0?$"{job.Count} queued · {Dish.Book[job.Current].Recipe.Name} · {job.State}":"Ready";
         if(job.Target>=0)status+=$"\nKeep 5 · {Dish.Book[job.Target].Recipe.Name}";
         if(station==Station.Locker)status=$"Chilled · {bag.Definition.MaxStacks} stacks · ¼ speed except rations · {Kitchen.Backup(compact)/60} min backup";
@@ -250,6 +254,6 @@ internal sealed partial class FarmServer
         }
         FarmProfiles.Flush(bag.Entity);
         panel.Snapshot=new($"{hunger.Summary}\n{status}\n{notice}",revision,Enabled:true,Cooking:job.Count>0||job.Target>=0,
-            Machine:station,Recipes:rows.ToArray(),Seeds:seeds,CanChangeMode:true,Compact:compact,Target:job.Target);
+            Machine:station,Recipes:rows.ToArray(),Seeds:seeds,CanChangeMode:true,Compact:compact,Target:job.Target,Hunger:hunger.Mode,Creative:creativeWorld);
     }
 }

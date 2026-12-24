@@ -59,6 +59,77 @@ internal sealed partial class BlockSection
         Draw();
         return new StackPanel{Children={open,items}};
     }
+    static Action<View> HungerRow(Panel parent,Action<int> set){
+        var normal=new Choice(parent,"Hunger",["Standard","Expedition"],i=>set(i==0?0:2));
+        var creative=new Choice(parent,"Hunger",["Standard","Expedition","Creative"],i=>set(i==0?0:i==1?2:1));
+        normal.Row.IsVisible=creative.Row.IsVisible=false;
+        return v=>{
+            normal.Row.IsVisible=!v.Creative;creative.Row.IsVisible=v.Creative;
+            var row=v.Creative?creative:normal;
+            row.Row.IsEnabled=v.Enabled;
+            row.Show(v.Hunger==Difficulty.Standard?0:v.Hunger==Difficulty.Expedition?1:2);
+        };
+    }
+    Control CreateGroup(){
+        var blocks=selected!.Select(b=>b.VisualsDetailModel!.BlockDefinition!.Guid).ToArray();
+        var members=selected!.Select(b=>new Selection(b.Model.EntityId)).ToArray();
+        var item=selection=members[0];
+        item.Members=members;
+        var info=Label("Reading selected blocks…");
+        var body=new StackPanel{Spacing=6,Children={Label($"Harvest · {members.Length} blocks",19),info}};
+        var buttons=new WrapPanel();
+        Action<View>? refreshModes=null;
+        void Send(ActionId action,int index=-1,int choice=0){
+            if(!Matches()||bound==null||bound!=Hooks.Current||bound.Closed||Volatile.Read(ref bound.Active)!=item)return;
+            var state=item.Snapshot;
+            if(!state.Enabled)return;
+            Interlocked.CompareExchange(ref item.Pending,new CommandTicket(action,state.Revision,Environment.TickCount64,index,choice),null);
+        }
+        if(blocks.All(Content.IsGrower)){
+            buttons.Children.Add(Command("Harvest ripe",()=>Send(ActionId.Harvest)));
+        }else if(blocks.All(Content.Stations.ContainsKey)){
+            var stations=blocks.Select(b=>Content.Stations[b]).Distinct().ToArray();
+            if(!stations.Contains(Station.Genetics)){
+                var recipes=EquipmentGuide.Products[stations[0]].Where(i=>stations.All(m=>EquipmentGuide.Products[m].Contains(i))).ToArray();
+                if(recipes.Length>0){
+                    var pick=new ComboBox{ItemsSource=recipes.Select(i=>Dish.Book[i].Recipe.Name).ToArray(),SelectedIndex=0,
+                        HorizontalAlignment=HorizontalAlignment.Stretch};
+                    body.Children.Add(Label("Recipes shared by every station · quantities per station",14));
+                    body.Children.Add(pick);
+                    void Recipe(string name,ActionId op)=>buttons.Children.Add(Command(name,()=>{
+                        if((uint)pick.SelectedIndex<recipes.Length)Send(op,recipes[pick.SelectedIndex]);
+                    }));
+                    Recipe("Queue 1",ActionId.Prep);Recipe("Queue 5",ActionId.Batch);
+                    var keep=new Choice(body,"Restock",["Keep 5","Off"],i=>{
+                        if((uint)pick.SelectedIndex<recipes.Length)Send(ActionId.Stock,recipes[pick.SelectedIndex],1-i);
+                    });
+                    void RefreshTarget(View v){
+                        keep.Row.IsEnabled=v.Enabled;
+                        keep.Show((uint)pick.SelectedIndex<recipes.Length?Common(v.Targets??[],id=>id==recipes[pick.SelectedIndex]?0:1):-1);
+                    }
+                    pick.SelectionChanged+=(_,_)=>Guard(()=>RefreshTarget(item.Snapshot));
+                    refreshModes+=RefreshTarget;
+                }
+                if(stations.All(m=>EquipmentGuide.Products[m].Length>0))
+                    buttons.Children.Add(Command("Clear queue & target",()=>Send(ActionId.Cancel)));
+                if(stations.All(m=>m==Station.Prep)){
+                    var crop=new ComboBox{ItemsSource=Crops.All.Select(c=>c.Name).ToArray(),SelectedIndex=0,
+                        HorizontalAlignment=HorizontalAlignment.Stretch};
+                    body.Children.Add(Label("Propagation · one copy per counter",14));
+                    body.Children.Add(crop);
+                    buttons.Children.Add(Command("Copy cartridge",()=>{
+                        if((uint)crop.SelectedIndex<Crops.All.Length)Send(ActionId.Propagate,(int)Crops.All[crop.SelectedIndex].Id);
+                    }));
+                }
+                refreshModes+=HungerRow(body,i=>Send(ActionId.Mode,-1,i));
+            }
+            buttons.Children.Add(Command("Reclaim expired",()=>Send(ActionId.Reclaim)));
+        }
+        body.Children.Add(buttons);
+        if(buttons.Children.Count==0)body.Children.Add(Label("No shared production controls. Select a block to see its details.",14));
+        update=()=>{info.Text=item.Snapshot.Text;buttons.IsEnabled=item.Snapshot.Enabled;refreshModes?.Invoke(item.Snapshot);};
+        return body;
+    }
     Control Create(EntityId id,Guid definition)
     {
         var item=selection=new(id);
